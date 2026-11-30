@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나드로 AI 비서실">
+<meta name="description" content="나드로 AI 비서실 — 암호로 잠금 해제하는 개인 비서 보드">
+<title>🔒 나드로 AI 비서실</title>
+<style>
+  :root{
+    --bg:#F4F1EB;
+    --card:#FFFFFF;
+    --ink:#1D1A15;
+    --ink-2:#494338;
+    --muted:#8C8477;
+    --line:#EDE7DC;
+    --line-2:#F4EFE6;
+    --orange:#F08200;
+    --orange-deep:#D96F00;
+    --orange-soft:#FFF1DA;
+    --green:#12996B;
+    --green-soft:#E3F6ED;
+    --blue:#2F7BE8;
+    --blue-soft:#E8F0FF;
+    --amber:#C97708;
+    --amber-soft:#FFF2DA;
+    --red:#DE464B;
+    --red-soft:#FFE9E9;
+    --violet:#7350E8;
+    --violet-soft:#EFEAFF;
+    --gray:#6E6659;
+    --gray-soft:#F1ECE4;
+    --shadow:0 12px 34px rgba(88,66,32,.07), 0 2px 6px rgba(88,66,32,.04);
+    --shadow-sm:0 4px 14px rgba(88,66,32,.06);
+    --r-xl:32px;
+    --r-lg:26px;
+    --r-md:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 460px at 12% -8%, #FFF7E9 0%, rgba(255,247,233,0) 62%),
+      radial-gradient(800px 420px at 96% 4%, #EFF6FF 0%, rgba(239,246,255,0) 60%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  h1,h2,h3,h4,p,dl,dd{margin:0}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 56px}
+
+  /* ── Header ─────────────────────────── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:4px 2px 20px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{
+    width:46px;height:46px;flex:0 0 46px;border-radius:15px;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,#FFB24D,#F28500);
+    color:#fff;font-weight:800;font-size:21px;letter-spacing:-.04em;
+    box-shadow:0 8px 18px rgba(242,133,0,.28), inset 0 1px 0 rgba(255,255,255,.45);
+    font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    padding-bottom:2px;
+  }
+  .brand-txt h1{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .brand-txt p{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:-.01em}
+  .topmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .datepill{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px;font-size:13.5px;font-weight:700;color:var(--ink-2);
+    box-shadow:var(--shadow-sm);white-space:nowrap;
+  }
+  .sync{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;
+  }
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#25C089;box-shadow:0 0 0 0 rgba(37,192,137,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,192,137,.45)}
+    70%{box-shadow:0 0 0 7px rgba(37,192,137,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,192,137,0)}
+  }
+
+  /* ── Hero ───────────────────────────── */
+  .hero{
+    position:relative;border-radius:var(--r-xl);overflow:hidden;
+    background:linear-gradient(148deg,#FFFDF8 0%,#FFF7E9 44%,#FCEDD7 100%);
+    border:1px solid #F7E8D2;
+    box-shadow:0 18px 44px rgba(120,84,30,.08);
+    padding:34px 34px 30px;
+    display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+    gap:14px;align-items:center;
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero::before{width:340px;height:340px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(255,196,110,.32),rgba(255,196,110,0) 70%)}
+  .hero::after{width:280px;height:280px;left:-90px;bottom:-140px;background:radial-gradient(circle,rgba(255,219,160,.28),rgba(255,219,160,0) 70%)}
+  .hero-copy{position:relative;z-index:2;min-width:0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.9);border:1px solid #F5E6D0;border-radius:999px;
+    padding:7px 14px;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    color:#DD7A00;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:linear-gradient(150deg,#FFC24D,#F28600)}
+  .hero h2{
+    margin-top:16px;font-size:clamp(27px,3.5vw,40px);line-height:1.26;
+    font-weight:800;letter-spacing:-.045em;color:#231F19;
+  }
+  .hero-sub{
+    margin-top:14px;font-size:14.5px;line-height:1.68;color:#6B6154;
+    max-width:46ch;letter-spacing:-.01em;word-break:keep-all;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.94);border:1px solid #F3E5CF;border-radius:999px;
+    padding:10px 15px;font-size:13px;font-weight:700;color:#4C443A;
+    box-shadow:0 3px 10px rgba(140,100,40,.07);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    text-align:left;
+  }
+  .chip:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(140,100,40,.12);border-color:#EBD7B7}
+  .chip:active{transform:translateY(0)}
+  .hero-art{position:relative;z-index:1;min-width:0}
+  .hero-art img{
+    display:block;width:100%;height:auto;
+    transform:scale(1.04);
+    transform-origin:50% 55%;
+    filter:drop-shadow(0 16px 22px rgba(176,124,58,.10));
+  }
+
+  /* ── Stats ──────────────────────────── */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:16px 16px 15px;display:flex;gap:12px;align-items:flex-start;
+    box-shadow:var(--shadow-sm);
+  }
+  .stat-ico{
+    width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+    font-size:20px;background:var(--gray-soft);
+  }
+  .stat-ico.green{background:var(--green-soft)}
+  .stat-ico.blue{background:var(--blue-soft)}
+  .stat-ico.amber{background:var(--amber-soft)}
+  .stat-ico.orange{background:var(--orange-soft)}
+  .stat-body{min-width:0}
+  .stat-label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-value{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.25;margin-top:1px}
+  .stat-value span{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .stat-note{font-size:11.5px;color:#A09788;margin-top:2px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ── Section heads ──────────────────── */
+  .sec{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px 12px}
+  .sec-head h3{font-size:17px;font-weight:800;letter-spacing:-.03em}
+  .sec-head .hint{font-size:12px;color:var(--muted);letter-spacing:-.01em;text-align:right}
+  .count-pill{
+    display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+  }
+
+  /* ── Team rooms ─────────────────────── */
+  .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .room{
+    position:relative;text-align:left;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--r-lg);padding:17px 16px 15px;
+    box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    display:flex;flex-direction:column;gap:0;overflow:hidden;
+  }
+  .room::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--tint,#eee);
+    opacity:0;transition:opacity .18s ease;
+  }
+  .room:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(88,66,32,.1)}
+  .room[aria-pressed="true"]{border-color:var(--tint);box-shadow:0 0 0 2px color-mix(in srgb,var(--tint) 30%,#fff), 0 12px 26px rgba(88,66,32,.1)}
+  .room[aria-pressed="true"]::after{opacity:1}
+  .room-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .room-emoji{
+    width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:color-mix(in srgb,var(--tint) 14%,#fff);
+    border:1px solid color-mix(in srgb,var(--tint) 22%,#fff);
+  }
+  .room-count{
+    background:var(--gray-soft);color:#6E6659;border-radius:999px;
+    font-size:11.5px;font-weight:800;padding:4px 9px;
+  }
+  .room h4{font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:12px}
+  .room-tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--tint);margin-top:3px;
+  }
+  .room-desc{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+  .room-now{
+    margin-top:auto;padding-top:11px;font-size:11.5px;font-weight:700;color:#6B6155;
+    display:flex;align-items:center;gap:6px;
+  }
+  .cat .short{display:none}
+  .room-now i{width:6px;height:6px;border-radius:50%;background:var(--tint);flex:0 0 6px}
+
+  /* ── Filters ────────────────────────── */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow);
+  }
+  .filters{padding:12px;display:flex;gap:10px;align-items:center}
+  .cats{display:flex;gap:6px;background:#F7F3EC;border-radius:999px;padding:5px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{
+    flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;color:#6E6659;
+    white-space:nowrap;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .cat b{font-weight:800;font-size:11.5px;color:#9A9184}
+  .cat:hover{color:var(--ink)}
+  .cat[aria-pressed="true"]{background:#241F19;color:#fff;box-shadow:0 6px 14px rgba(36,31,25,.22)}
+  .cat[aria-pressed="true"] b{color:#FFC98A}
+  .search{
+    display:flex;align-items:center;gap:9px;background:#F7F3EC;border:1px solid transparent;
+    border-radius:999px;padding:0 16px;height:46px;flex:0 0 270px;transition:background .18s,border-color .18s;
+  }
+  .search:focus-within{background:#fff;border-color:#E7D9C2}
+  .search svg{flex:0 0 16px;color:#A79C8A}
+  .search input{
+    border:0;background:none;outline:none;font:inherit;font-size:13.5px;width:100%;color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .search input::placeholder{color:#A79C8A}
+
+  .room-banner{
+    display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:11px 12px 11px 16px;
+    border-radius:16px;background:var(--orange-soft);border:1px solid #F7E2C0;
+    font-size:13px;font-weight:700;color:#8A4E00;
+  }
+  .room-banner .rb-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .room-banner button{
+    flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:800;color:#8A4E00;
+    background:rgba(255,255,255,.75);border-radius:999px;padding:6px 11px;
+  }
+  .room-banner.hidden{display:none}
+
+  /* ── List ───────────────────────────── */
+  .list{margin-top:14px;display:grid;gap:14px}
+  .group{}
+  .group-head{display:flex;align-items:center;gap:8px;padding:0 6px 8px}
+  .group-head h4{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .group-head .g-count{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:auto}
+  .group-body{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+  .item + .item{border-top:1px solid var(--line-2)}
+  .item{transition:background .18s ease}
+  .item.is-open{background:#FEFCF8}
+  .item-row{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;width:100%;text-align:left;transition:background .15s ease}
+  .item-row:hover{background:#FCF9F3}
+  .check{
+    width:23px;height:23px;flex:0 0 23px;border-radius:50%;border:2px solid #DCD4C6;
+    margin-top:2px;display:grid;place-items:center;transition:all .16s ease;background:#fff;
+  }
+  .check:hover{border-color:#C4B8A4}
+  .check svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:all .16s ease;color:#fff}
+  .item.is-done .check{background:#12996B;border-color:#12996B}
+  .item.is-done .check svg{opacity:1;transform:scale(1)}
+  .item.is-done .item-title{color:#A79F91;text-decoration:line-through;text-decoration-thickness:1.5px}
+  .item.is-done .item-emoji{filter:grayscale(1);opacity:.55}
+  .item-emoji{font-size:21px;line-height:1.2;flex:0 0 28px;text-align:center;margin-top:1px}
+  .item-main{flex:1;min-width:0}
+  .item-title{font-size:14.5px;font-weight:700;letter-spacing:-.025em;line-height:1.42;color:var(--ink)}
+  .item-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;border-radius:8px;
+    padding:3px 8px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    background:var(--gray-soft);color:var(--gray);
+  }
+  .badge.green{background:var(--green-soft);color:var(--green)}
+  .badge.blue{background:var(--blue-soft);color:var(--blue)}
+  .badge.amber{background:var(--amber-soft);color:var(--amber)}
+  .badge.red{background:var(--red-soft);color:var(--red)}
+  .badge.violet{background:var(--violet-soft);color:var(--violet)}
+  .badge.orange{background:var(--orange-soft);color:var(--orange-deep)}
+  .item-meta{font-size:11.5px;color:#958B7C;font-weight:600;letter-spacing:-.01em}
+  .chev{
+    flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    color:#B3A995;background:#F7F3EC;margin-top:0;transition:transform .2s ease,background .2s ease;
+  }
+  .chev svg{width:14px;height:14px}
+  .item.is-open .chev{transform:rotate(180deg);background:#F1E9DC;color:#8B7A5E}
+  .item-body{display:none;padding:0 16px 16px 67px}
+  .item.is-open .item-body{display:block;animation:fadeIn .22s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .detail{
+    background:#FBF7F0;border:1px solid #F2EADA;border-radius:16px;padding:14px 16px;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;
+  }
+  .detail div{min-width:0}
+  .detail dt{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#B0A492;margin-bottom:3px}
+  .detail dd{font-size:12.5px;color:#5C5347;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+  .empty{
+    text-align:center;padding:44px 20px;color:var(--muted);font-size:13.5px;
+    background:#fff;border:1px dashed #E3D9C7;border-radius:var(--r-lg);
+  }
+  .empty b{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px}
+
+  /* ── Data panel ─────────────────────── */
+  .data-panel{margin-top:30px;padding:22px;border-radius:var(--r-lg)}
+  .data-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .data-top .d-ico{
+    width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:var(--blue-soft);
+    display:grid;place-items:center;font-size:19px;
+  }
+  .data-top h3{font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+  .data-top p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.6;max-width:70ch;letter-spacing:-.01em}
+  .data-top p code{background:#F4EFE6;border-radius:5px;padding:1px 5px;font-size:11.5px;color:#8A5A20;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .data-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:800;color:var(--ink-2);
+    box-shadow:0 2px 6px rgba(88,66,32,.05);transition:all .16s ease;
+  }
+  .btn:hover{border-color:#DCCDB4;transform:translateY(-1px)}
+  .btn.primary{background:#241F19;color:#fff;border-color:#241F19}
+  .btn.primary:hover{background:#332C24}
+  .btn svg{width:14px;height:14px}
+  .code{
+    margin-top:14px;background:#241F19;border-radius:14px;padding:14px 16px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.75;color:#C9BFB0;
+    white-space:pre;
+  }
+  .code .k{color:#FFB861}.code .s{color:#9FD8A7}.code .c{color:#7E7568}
+  .data-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#9A9184;font-weight:600}
+
+  footer{margin-top:32px;text-align:center;font-size:11.5px;color:#A79E90;line-height:1.8;letter-spacing:-.01em}
+  footer b{color:#7C7365}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#241F19;color:#fff;border-radius:999px;padding:12px 20px;font-size:13px;font-weight:700;
+    box-shadow:0 14px 30px rgba(20,15,8,.28);opacity:0;pointer-events:none;transition:all .24s ease;z-index:50;
+    max-width:calc(100% - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .flash{animation:flash 1.4s ease}
+  @keyframes flash{0%,100%{background-color:transparent}20%,60%{background-color:#FFF3DC}}
+
+  /* ── Responsive ─────────────────────── */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding:26px 22px 10px;gap:10px}
+    .hero-art{order:2;margin-top:2px}
+    .hero-sub{max-width:none}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters{flex-direction:column;align-items:stretch;gap:8px}
+    .search{flex:none;width:100%}
+    .detail{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding:16px 14px 44px}
+    .topbar{padding:2px 2px 14px;gap:10px}
+    .logo{width:40px;height:40px;flex-basis:40px;border-radius:13px;font-size:18px}
+    .brand-txt h1{font-size:17px}
+    .brand-txt p{font-size:11px}
+    .datepill{padding:7px 12px;font-size:12px}
+    .sync{font-size:11px}
+    .hero{border-radius:26px;padding:24px 18px 6px}
+    .hero h2{font-size:27px;line-height:1.3}
+    .hero-sub{font-size:13px;line-height:1.65;margin-top:12px}
+    .chips{gap:6px;margin-top:16px}
+    .chip{font-size:12px;padding:9px 12px}
+    .stats{gap:9px;margin-top:10px}
+    .stat{padding:13px 12px;border-radius:17px;gap:9px}
+    .stat-ico{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:17px}
+    .stat-label{font-size:10.5px}
+    .stat-value{font-size:21px}
+    .stat-note{font-size:10.5px}
+    .sec{margin-top:24px}
+    .sec-head{padding:0 2px 10px}
+    .sec-head h3{font-size:15.5px}
+    .sec-head .hint{font-size:10.5px}
+    .rooms{gap:9px}
+    .room{padding:14px 13px 12px;border-radius:20px}
+    .room-emoji{width:38px;height:38px;border-radius:12px;font-size:19px}
+    .room h4{font-size:13.5px;margin-top:10px}
+    .room-desc{font-size:11px}
+    .room-now{font-size:10.5px;margin-top:8px}
+    .filters{padding:9px}
+    .cat{font-size:12px;padding:8px 11px}
+    .cat b{font-size:10.5px}
+    .cat .full{display:none}
+    .cat .short{display:inline}
+    .search{height:42px}
+    .item-row{padding:13px 12px;gap:9px}
+    .item-emoji{font-size:19px;flex-basis:24px}
+    .item-title{font-size:13.5px}
+    .item-body{padding:0 12px 14px 45px}
+    .detail{padding:12px 13px;gap:10px}
+    .data-panel{padding:18px 15px;border-radius:22px}
+    .code{font-size:10.5px;padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+
+  /* ── 잠금 화면 (lock build) ─────────────────────────── */
+  body.locked #appWrap{display:none}
+  #lockScreen{
+    position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    padding:calc(26px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(760px 420px at 14% -8%, #FFF3DE 0%, rgba(255,243,222,0) 62%),
+      radial-gradient(640px 380px at 94% 6%, #E9F2FF 0%, rgba(233,242,255,0) 60%),
+      #F4F1EB;
+    overflow:auto;-webkit-overflow-scrolling:touch;
+  }
+  #lockScreen[hidden]{display:none}
+  .lock-card{
+    width:100%;max-width:372px;background:#fff;border:1px solid #F3ECE1;border-radius:30px;
+    padding:30px 24px 20px;text-align:center;
+    box-shadow:0 26px 60px rgba(88,66,32,.13), 0 2px 6px rgba(88,66,32,.05);
+    animation:lockIn .5s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes lockIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .lock-card.shake{animation:lockShake .42s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes lockShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .lock-badge{
+    width:66px;height:66px;margin:0 auto 14px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    font-size:30px;background:linear-gradient(160deg,#FFF3DE,#FFE6C2);
+    box-shadow:0 10px 22px rgba(240,130,0,.18), inset 0 0 0 1px rgba(240,130,0,.10);
+    animation:lockFloat 4.2s ease-in-out infinite;
+  }
+  @keyframes lockFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .lock-card h2{margin:0;font-size:21px;letter-spacing:-.02em;color:var(--ink)}
+  .lock-sub{margin:8px 0 20px;font-size:12.5px;line-height:1.65;color:var(--muted);font-weight:600}
+  .lock-field{position:relative;display:block;margin:0 0 10px}
+  .lock-field input{
+    width:100%;height:54px;border-radius:16px;border:1.5px solid #EDE7DC;background:#FDFBF7;
+    padding:0 46px 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:17px;letter-spacing:.28em;text-align:center;color:var(--ink);outline:none;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .lock-field input::placeholder{letter-spacing:.02em;font-family:inherit;font-size:13px;color:#B4AB9D}
+  .lock-field input:focus{border-color:#F5B25C;background:#fff;box-shadow:0 0 0 4px rgba(240,130,0,.10)}
+  .lock-eye{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:11px;
+    font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;color:#9A9184;
+  }
+  .lock-eye:hover{background:#F6F1E8}
+  .lock-keep{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 16px;font-size:12px;color:var(--ink-2);font-weight:600;cursor:pointer}
+  .lock-keep input{
+    appearance:none;-webkit-appearance:none;width:19px;height:19px;margin:0;border-radius:6px;
+    border:1.5px solid #DED6C8;background:#fff;position:relative;cursor:pointer;flex:none;
+  }
+  .lock-keep input:checked{background:var(--orange);border-color:var(--orange)}
+  .lock-keep input:checked::after{
+    content:"";position:absolute;left:6px;top:2.5px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg);
+  }
+  .lock-btn{
+    width:100%;height:52px;border-radius:16px;background:#241F19;color:#fff;
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 12px 24px rgba(36,31,25,.18);transition:transform .12s ease, background .15s ease, opacity .15s;
+  }
+  .lock-btn:hover{background:#332C24}
+  .lock-btn:active{transform:scale(.985)}
+  .lock-btn[disabled]{opacity:.6}
+  .lock-msg{min-height:18px;margin:11px 0 0;font-size:11.5px;line-height:1.5;font-weight:700;color:var(--red)}
+  .lock-msg.ok{color:var(--green)}
+  .lock-foot{margin:14px 0 0;font-size:10.5px;color:#B0A697;letter-spacing:-.01em}
+  .lock-noscript{margin-top:14px;font-size:12px;color:var(--red);font-weight:700}
+</style>
+</head>
+<body class="locked">
+<div class="wrap" id="appWrap" aria-hidden="true">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ㄴ</div>
+      <div class="brand-txt">
+        <h1>나드로 AI 비서실</h1>
+        <p id="brandSub">AI 팀 오피스</p>
+      </div>
+    </div>
+    <div class="topmeta">
+      <span class="datepill" id="todayLabel">11월 30일 월요일</span>
+      <span class="sync"><i class="live-dot"></i><span id="updatedLabel">마지막 업데이트 17:06</span></span>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i><span id="eyebrow">MONDAY · 11 / 30</span></span>
+      <h2 id="heroTitle">오늘도<br>제가 챙겨둘게요</h2>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="chips" id="heroChips"></div>
+    </div>
+    <div class="hero-art">
+      <img src="hero-office.webp" alt="나드로가 이끄는 AI 비서실 3D 아이소메트릭 오피스 — 주황색 나드로 캐릭터와 민트·블루·코랄 미니 AI 캐릭터들이 함께 일하는 모습" width="1200" height="800" decoding="async">
+    </div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="오늘의 요약"></section>
+
+  <section class="sec" aria-labelledby="teamTitle">
+    <div class="sec-head">
+      <h3 id="teamTitle">AI 비서실 팀</h3>
+      <span class="hint">방을 누르면 그 방 업무만 보여요</span>
+    </div>
+    <div class="rooms" id="rooms"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="boardTitle">
+    <div class="sec-head">
+      <h3 id="boardTitle">오늘의 정리함</h3>
+      <span class="count-pill" id="boardCount">0건</span>
+    </div>
+    <div class="panel">
+      <div class="filters">
+        <div class="cats" id="cats" role="group" aria-label="카테고리 필터"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <input id="q" type="search" placeholder="업무·일정·메모 검색" autocomplete="off" aria-label="업무·일정·메모 검색">
+        </label>
+      </div>
+    </div>
+    <div class="room-banner hidden" id="roomBanner"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="panel data-panel" aria-labelledby="dataTitle">
+    <div class="data-top">
+      <div class="d-ico" aria-hidden="true">🔗</div>
+      <div>
+        <h3 id="dataTitle">실시간 데이터 구조</h3>
+        <p>이 화면은 <b>AES-256-GCM</b>으로 잠근 <code>data.enc.json</code> 하나로 그려집니다. 아침 브리핑이나 스케줄 결과가 바뀌면 이 파일만 새로 암호화해 올리면 되고, 새로고침을 누르면 바로 반영돼요. 체크 표시는 이 브라우저에 저장됩니다.</p>
+      </div>
+    </div>
+    <div class="data-actions">
+      <button class="btn primary" id="refreshBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>
+        새로고침
+      </button>
+      <button class="btn" id="exportBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        JSON 내보내기
+      </button>
+      <button class="btn" id="importBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>
+        JSON 가져오기
+      </button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <pre class="code"><span class="c">// ai-office/data.enc.json — 복호화하면 같은 객체가 됩니다</span>
+<span class="k">const</span> OFFICE_DATA = {
+  updatedAt: <span class="s">"<ISO 시각>"</span>,
+  items: [ { id, cat, room, title, badges, detail } ]
+};</pre>
+    <div class="data-foot">
+      <span id="dataFootLeft">마지막 갱신 —</span>
+      <span id="dataFootRight">다음 자동 실행: —</span>
+    </div>
+  </section>
+
+  <footer>
+    <b>나드로 AI 비서실</b><span id="footOwner"></span> · v1.0<br>
+    매일 아침 브리핑이 이 화면의 데이터를 갱신합니다.
+  </footer>
+</div>
+
+<div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-badge" aria-hidden="true">🔒</div>
+    <h2 id="lockTitle">나드로 AI 비서실</h2>
+    <p class="lock-sub">이 보드는 암호로 잠겨 있어요.<br>8자리 비밀 암호를 입력하면 열립니다.</p>
+    <form id="lockForm" autocomplete="off" novalidate>
+      <label class="lock-field">
+        <input id="lockPw" type="password" inputmode="latin" autocomplete="current-password"
+               placeholder="비밀 암호 8자리" aria-label="비밀 암호" maxlength="64" spellcheck="false"
+               autocapitalize="none" autocorrect="off">
+        <button class="lock-eye" id="lockEye" type="button" aria-label="암호 보기" aria-pressed="false">👀</button>
+      </label>
+      <label class="lock-keep">
+        <input type="checkbox" id="lockKeep" checked>
+        <span>이 기기에서 잠금 유지</span>
+      </label>
+      <button class="lock-btn" id="lockBtn" type="submit">잠금 풀기</button>
+      <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="lock-foot">🔐 AES-256-GCM · 잠금을 유지하면 이 기기에만 열쇠가 저장돼요</p>
+    <noscript><p class="lock-noscript">자바스크립트를 켜야 잠금을 풀 수 있어요.</p></noscript>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   OFFICE_DATA — 이 객체 하나가 화면 전체를 그립니다.
+   같은 폴더의 data.json 이 있으면 새로고침 시 자동 반영됩니다.
+   ========================================================= */
+const OFFICE_DATA = {
+  /* 잠금이 풀린 뒤 data.enc.json 을 복호화해 채워집니다. */
+  version: "1.0",
+  owner: "",
+  date: "",
+  updatedAt: "",
+  nextAuto: "",
+  summary: "",
+  pins: [],
+  rooms: [],
+  cats: [],
+  items: []
+};
+
+/* =========================================================
+   앱 로직
+   ========================================================= */
+window.__officeStart = function () {
+  "use strict";
+
+  var STORE_KEY = "nadeuro-office-v1-done";
+  var DATA_KEY = "nadeuro-office-v1-data";
+
+  var state = { cat: "all", room: null, q: "", open: new Set(), done: new Set(loadDone()) };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var money = function (n) { return String(n); };
+
+  function loadDone() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function saveDone() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(state.done))); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  var WEEK = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  var EN = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+
+  function baseDate() {
+    var d = new Date(OFFICE_DATA.date + "T12:00:00+09:00");
+    return isNaN(d) ? new Date() : d;
+  }
+  function two(n) { return String(n).padStart(2, "0"); }
+
+  function headerLabels() {
+    var d = baseDate();
+    $("#todayLabel").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEK[d.getDay()];
+    $("#eyebrow").textContent = EN[d.getDay()] + " · " + two(d.getMonth() + 1) + " / " + two(d.getDate());
+    $("#updatedLabel").textContent = "마지막 업데이트 " + hhmm(OFFICE_DATA.updatedAt);
+  }
+
+  function hhmm(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "--:--";
+    return new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(d);
+  }
+  function ymdhm(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "-";
+    var p = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(d).reduce(function (a, x) { a[x.type] = x.value; return a; }, {});
+    return p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute;
+  }
+
+  function roomById(id) {
+    return OFFICE_DATA.rooms.filter(function (r) { return r.id === id; })[0];
+  }
+  function catById(id) {
+    return OFFICE_DATA.cats.filter(function (c) { return c.id === id; })[0];
+  }
+
+  function roomItems(id) {
+    return OFFICE_DATA.items.filter(function (i) { return i.room === id; });
+  }
+
+  /* ── 통계 ── */
+  var STAT_DEFS = [
+    { key: "active", icon: "🗂️", tint: "blue",  label: "진행·대기 업무", note: "발행·회신 기다리는 중" },
+    { key: "check",  icon: "🔔", tint: "amber", label: "확인 필요",     note: "오늘 안에 볼 일" },
+    { key: "auto",   icon: "🔁", tint: "orange",label: "자동 스케줄",   note: "매일 알아서 돌아가요" },
+    { key: "done",   icon: "✅", tint: "green", label: "완료·발행",     note: "오늘 마무리된 일" }
+  ];
+
+  function counts() {
+    var c = { active: 0, check: 0, auto: 0, done: 0, total: OFFICE_DATA.items.length };
+    OFFICE_DATA.items.forEach(function (i) { if (c[i.bucket] != null) c[i.bucket]++; });
+    return c;
+  }
+
+  function renderStats() {
+    var c = counts();
+    var checkedExtra = Array.from(state.done).filter(function (id) {
+      var it = OFFICE_DATA.items.filter(function (x) { return x.id === id; })[0];
+      return it && it.bucket !== "done";
+    }).length;
+
+    $("#stats").innerHTML = STAT_DEFS.map(function (s) {
+      var v = c[s.key];
+      var note = s.note;
+      if (s.key === "done" && checkedExtra) note = "체크리스트 " + checkedExtra + "건 더 완료";
+      return '' +
+        '<div class="stat">' +
+          '<div class="stat-ico ' + s.tint + '" aria-hidden="true">' + s.icon + '</div>' +
+          '<div class="stat-body">' +
+            '<p class="stat-label">' + s.label + '</p>' +
+            '<p class="stat-value">' + v + '<span>건</span></p>' +
+            '<p class="stat-note">' + esc(note) + '</p>' +
+          '</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  /* ── 팀 방 ── */
+  function renderRooms() {
+    $("#rooms").innerHTML = OFFICE_DATA.rooms.map(function (r) {
+      var n = roomItems(r.id).length;
+      return '' +
+        '<button class="room" type="button" data-room="' + r.id + '" aria-pressed="' + (state.room === r.id) + '" style="--tint:' + r.color + '">' +
+          '<div class="room-top">' +
+            '<span class="room-emoji" aria-hidden="true">' + r.emoji + '</span>' +
+            '<span class="room-count">' + n + '건</span>' +
+          '</div>' +
+          '<h4>' + esc(r.name) + '</h4>' +
+          '<p class="room-tag">' + esc(r.tool) + '</p>' +
+          '<p class="room-desc">' + esc(r.desc) + '</p>' +
+          '<p class="room-now"><i aria-hidden="true"></i>' + esc(r.now) + '</p>' +
+        '</button>';
+    }).join("");
+  }
+
+  /* ── 필터 칩 ── */
+  function catCount(id) {
+    return OFFICE_DATA.items.filter(function (i) {
+      return (id === "all" || i.cat === id) && (!state.room || i.room === state.room);
+    }).length;
+  }
+
+  function renderCats() {
+    var all = [{ id: "all", name: "전체" }].concat(OFFICE_DATA.cats);
+    $("#cats").innerHTML = all.map(function (c) {
+      var on = state.cat === c.id;
+      var shortName = c.id === "work" ? "업무" : c.id === "auto" ? "자동" : c.id === "life" ? "생활" : c.name;
+      return '<button class="cat" type="button" data-cat="' + c.id + '" aria-pressed="' + on + '">' +
+        (c.emoji ? c.emoji + " " : "") +
+        '<span class="full">' + esc(c.name) + '</span><span class="short">' + esc(shortName) + '</span>' +
+        ' <b>' + catCount(c.id) + '</b></button>';
+    }).join("");
+  }
+
+  /* ── 검색 매칭 ── */
+  function matches(it, q) {
+    if (!q) return true;
+    var r = roomById(it.room);
+    var hay = [
+      it.title, it.meta,
+      (it.badges || []).map(function (b) { return b.t; }).join(" "),
+      it.detail ? [it.detail.source, it.detail.when, it.detail.memo, it.detail.next].join(" ") : "",
+      r ? r.name + " " + r.tool + " " + r.desc : ""
+    ].join(" ").toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
+  }
+
+  function visible() {
+    var q = state.q.trim();
+    return OFFICE_DATA.items.filter(function (i) {
+      return (state.cat === "all" || i.cat === state.cat) &&
+             (!state.room || i.room === state.room) &&
+             matches(i, q);
+    });
+  }
+
+  /* ── 목록 ── */
+  function badgeHTML(b) {
+    return '<span class="badge ' + esc(b.tone || "gray") + '">' + esc(b.t) + '</span>';
+  }
+
+  function itemHTML(it) {
+    var done = state.done.has(it.id);
+    var open = state.open.has(it.id);
+    var r = roomById(it.room);
+    var d = it.detail || {};
+    return '' +
+      '<article class="item' + (done ? " is-done" : "") + (open ? " is-open" : "") + '" data-id="' + esc(it.id) + '">' +
+        '<div class="item-row">' +
+          '<button class="check" type="button" aria-pressed="' + done + '" aria-label="' + esc(it.title) + ' 완료 표시">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>' +
+          '</button>' +
+          '<span class="item-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+          '<div class="item-main">' +
+            '<h4 class="item-title">' + esc(it.title) + '</h4>' +
+            '<div class="item-badges">' +
+              (it.badges || []).map(badgeHTML).join("") +
+              '<span class="item-meta">' + esc(it.meta) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<button class="chev" type="button" aria-expanded="' + open + '" aria-label="상세 ' + (open ? "접기" : "펼치기") + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="item-body">' +
+          '<dl class="detail">' +
+            '<div><dt>출처</dt><dd>' + esc(d.source || "-") + '</dd></div>' +
+            '<div><dt>기준</dt><dd>' + esc(d.when || "-") + '</dd></div>' +
+            '<div><dt>메모</dt><dd>' + esc(d.memo || "-") + '</dd></div>' +
+            '<div><dt>다음 할 일</dt><dd>' + esc(d.next || "-") + '</dd></div>' +
+            (r ? '<div><dt>담당 방</dt><dd>' + r.emoji + " " + esc(r.name) + " · " + esc(r.tool) + '</dd></div>' : '') +
+          '</dl>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderList() {
+    var items = visible();
+    $("#boardCount").textContent = items.length + "건";
+
+    if (!items.length) {
+      $("#list").innerHTML = '<div class="empty"><b>찾는 항목이 없어요</b>검색어를 지우거나 다른 방·카테고리를 골라 보세요.</div>';
+      return;
+    }
+
+    var order = state.cat === "all" ? OFFICE_DATA.cats.map(function (c) { return c.id; }) : [state.cat];
+    var html = order.map(function (cid) {
+      var group = items.filter(function (i) { return i.cat === cid; });
+      if (!group.length) return "";
+      var c = catById(cid) || { emoji: "", name: cid };
+      var left = group.filter(function (i) { return !state.done.has(i.id); }).length;
+      return '' +
+        '<section class="group">' +
+          '<div class="group-head">' +
+            '<h4>' + (c.emoji || "") + ' ' + esc(c.name) + '</h4>' +
+            '<span class="g-count">남은 ' + left + '건 · 전체 ' + group.length + '건</span>' +
+          '</div>' +
+          '<div class="group-body">' + group.map(itemHTML).join("") + '</div>' +
+        '</section>';
+    }).join("");
+
+    $("#list").innerHTML = html;
+  }
+
+  function renderBanner() {
+    var el = $("#roomBanner");
+    if (!state.room) { el.className = "room-banner hidden"; el.innerHTML = ""; return; }
+    var r = roomById(state.room);
+    if (!r) { el.className = "room-banner hidden"; return; }
+    el.className = "room-banner";
+    el.innerHTML = '<span class="rb-text">' + r.emoji + ' <b>' + esc(r.name) + '</b> · ' + esc(r.desc) + '</span>' +
+      '<button type="button" id="clearRoom">전체 보기</button>';
+  }
+
+  function updateHero() {
+    $("#heroSub").textContent = OFFICE_DATA.summary;
+    var chips = (OFFICE_DATA.pins || []).slice(0, 3);
+    $("#heroChips").innerHTML = chips.map(function (c) {
+      return '<button class="chip" type="button" data-focus="' + c.id + '">' + esc(c.label) + '</button>';
+    }).join("");
+  }
+
+  function updateDataFoot() {
+    var c = counts();
+    $("#dataFootLeft").textContent = "마지막 갱신 " + ymdhm(OFFICE_DATA.updatedAt) + " · " + c.total + "건";
+    $("#dataFootRight").textContent = "다음 자동 실행: " + OFFICE_DATA.nextAuto;
+  }
+
+  function renderAll() {
+    headerLabels();
+    renderStats();
+    renderRooms();
+    renderCats();
+    renderBanner();
+    renderList();
+    updateDataFoot();
+  }
+
+  /* ── 상호작용 ── */
+  var toastTimer;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  function openItem(id, scroll) {
+    state.open.add(id);
+    // 필터 때문에 안 보이면 필터를 풉니다.
+    var it = OFFICE_DATA.items.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    var nowVisible = visible().some(function (x) { return x.id === id; });
+    if (!nowVisible) {
+      state.cat = "all"; state.room = null; state.q = "";
+      $("#q").value = "";
+      renderCats(); renderBanner(); renderList();
+    } else {
+      renderList();
+    }
+    var el = document.querySelector('.item[data-id="' + id + '"]');
+    if (el) {
+      el.classList.add("is-open");
+      var chev = $(".chev", el);
+      if (chev) { chev.setAttribute("aria-expanded", "true"); chev.setAttribute("aria-label", "상세 접기"); }
+      if (scroll !== false) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      }
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+
+    var chip = t.closest ? t.closest("[data-focus]") : null;
+    if (chip) { openItem(chip.getAttribute("data-focus")); return; }
+
+    var cat = t.closest ? t.closest("[data-cat]") : null;
+    if (cat) {
+      var id = cat.getAttribute("data-cat");
+      state.cat = (state.cat === id) ? "all" : id;
+      renderCats(); renderList();
+      return;
+    }
+
+    var room = t.closest ? t.closest("[data-room]") : null;
+    if (room) {
+      var rid = room.getAttribute("data-room");
+      state.room = (state.room === rid) ? null : rid;
+      renderRooms(); renderCats(); renderBanner(); renderList();
+      if (state.room) {
+        var board = $("#boardTitle");
+        board.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    var clear = t.closest ? t.closest("#clearRoom") : null;
+    if (clear) {
+      state.room = null;
+      renderRooms(); renderCats(); renderBanner(); renderList();
+      return;
+    }
+
+    var check = t.closest ? t.closest(".check") : null;
+    if (check) {
+      var itemEl = check.closest(".item");
+      var iid = itemEl.getAttribute("data-id");
+      if (state.done.has(iid)) state.done.delete(iid); else state.done.add(iid);
+      saveDone();
+      var isDone = state.done.has(iid);
+      itemEl.classList.toggle("is-done", isDone);
+      check.setAttribute("aria-pressed", isDone);
+      renderStats();
+      var g = itemEl.closest(".group");
+      if (g) {
+        var groupItems = Array.prototype.slice.call(g.querySelectorAll(".item"));
+        var left = groupItems.filter(function (x) { return !x.classList.contains("is-done"); }).length;
+        var label = $(".g-count", g);
+        if (label) label.textContent = "남은 " + left + "건 · 전체 " + groupItems.length + "건";
+      }
+      toast(isDone ? "✅ 완료로 표시했어요" : "완료 표시를 풀었어요");
+      return;
+    }
+
+    var row = t.closest ? t.closest(".item-row") : null;
+    if (row) {
+      var art = row.closest(".item");
+      var open = art.classList.toggle("is-open");
+      var c2 = $(".chev", art);
+      if (c2) { c2.setAttribute("aria-expanded", open); c2.setAttribute("aria-label", open ? "상세 접기" : "상세 펼치기"); }
+    }
+  });
+
+  var qTimer;
+  $("#q").addEventListener("input", function (e) {
+    var v = e.target.value;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      state.q = v;
+      renderList();
+    }, 120);
+  });
+
+  /* ── 새로고침 / 내보내기 / 가져오기 ── */
+  function applyData(next) {
+    if (!next || !Array.isArray(next.items)) throw new Error("items 배열이 없어요");
+    if (Array.isArray(next.rooms) && next.rooms.length) OFFICE_DATA.rooms = next.rooms;
+    if (Array.isArray(next.cats) && next.cats.length) OFFICE_DATA.cats = next.cats;
+    if (next.summary) OFFICE_DATA.summary = next.summary;
+    if (next.date) OFFICE_DATA.date = next.date;
+    if (next.updatedAt) OFFICE_DATA.updatedAt = next.updatedAt;
+    if (next.nextAuto) OFFICE_DATA.nextAuto = next.nextAuto;
+    if (Array.isArray(next.pins)) OFFICE_DATA.pins = next.pins;
+    OFFICE_DATA.items = next.items;
+    state.open.clear();
+    renderAll();
+    updateHero();
+  }
+
+  async function refresh() {
+    var msg = "최신 상태로 다시 그렸어요";
+    if (window.__officeReload) {
+      try {
+        await window.__officeReload();
+        toast("🔄 암호화 데이터를 다시 읽어 " + OFFICE_DATA.items.length + "건을 반영했어요");
+      } catch (e0) {
+        toast("⚠️ 데이터를 다시 읽지 못했어요. 잠시 후 다시 시도해 주세요.");
+      }
+      return;
+    }
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      try {
+        var res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          var json = await res.json();
+          applyData(json);
+          msg = "data.json을 읽어 " + OFFICE_DATA.items.length + "건을 반영했어요";
+        } else {
+          msg = "data.json이 없어 화면 데이터로 다시 그렸어요";
+        }
+      } catch (e2) {
+        msg = "data.json을 읽지 못해 화면 데이터로 다시 그렸어요";
+      }
+    } else {
+      msg = "파일로 열려 있어 내장 데이터로 다시 그렸어요";
+    }
+    var now = new Date();
+    if (!OFFICE_DATA.__live) $("#updatedLabel").textContent = "마지막 업데이트 " + hhmm(OFFICE_DATA.updatedAt);
+    updateDataFoot();
+    toast("🔄 " + msg);
+  }
+
+  $("#refreshBtn").addEventListener("click", refresh);
+
+  $("#exportBtn").addEventListener("click", function () {
+    var payload = {
+      version: OFFICE_DATA.version,
+      owner: OFFICE_DATA.owner,
+      date: OFFICE_DATA.date,
+      updatedAt: new Date().toISOString(),
+      nextAuto: OFFICE_DATA.nextAuto,
+      summary: OFFICE_DATA.summary,
+      rooms: OFFICE_DATA.rooms,
+      cats: OFFICE_DATA.cats,
+      items: OFFICE_DATA.items,
+      checks: Array.from(state.done)
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    var d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = "nadeuro-office-" + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast("⬇️ data.json 형식으로 내보냈어요");
+  });
+
+  $("#importBtn").addEventListener("click", function () { $("#importFile").click(); });
+
+  $("#importFile").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result));
+        if (Array.isArray(data)) data = { items: data };
+        applyData(data);
+        toast("⬆️ " + OFFICE_DATA.items.length + "건을 불러왔어요");
+      } catch (err) {
+        toast("⚠️ JSON을 읽지 못했어요: " + err.message);
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  /* ── 초기화 ── */
+  headerLabels();
+  updateHero();
+  renderAll();
+
+  // 저장해 둔 마지막 데이터가 있으면 살짝 반영 (브라우저 저장본)
+  try {
+    var saved = localStorage.getItem(DATA_KEY);
+    if (saved) {
+      var sd = JSON.parse(saved);
+      if (sd && sd.updatedAt && sd.updatedAt !== OFFICE_DATA.updatedAt) {
+        applyData(sd);
+      }
+    }
+  } catch (e3) {}
+
+  // 평문 data.json 은 읽지 않습니다. 잠금 해제 로직이 복호화한 데이터를 넣어 줍니다.
+  window.__officeApply = applyData;
+};
+</script>
+<script>
+/* =========================================================
+   나드로 AI 비서실 — 잠금 화면 & 복호화 (lock build)
+   data.enc.json (PBKDF2-SHA256 + AES-256-GCM) 을 브라우저에서 열고,
+   앱 본체는 잠금이 풀린 뒤에만 시작합니다.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var DATA_FILE = "data.enc.json";
+  var KEY_STORE = "nadeuro-office-v1-key";   // 이 기기에 저장하는 복호화 열쇠(raw, base64)
+  var KEEP_STORE = "nadeuro-office-v1-keep"; // 마지막 선택 기억
+
+  var screenEl = document.getElementById("lockScreen");
+  var cardEl = document.getElementById("lockCard");
+  var formEl = document.getElementById("lockForm");
+  var pwEl = document.getElementById("lockPw");
+  var eyeEl = document.getElementById("lockEye");
+  var keepEl = document.getElementById("lockKeep");
+  var btnEl = document.getElementById("lockBtn");
+  var msgEl = document.getElementById("lockMsg");
+  var appWrap = document.getElementById("appWrap");
+
+  var payloadCache = null;
+  var sessionKey = null;   // 이번 세션에서만 쓰는 복호화 키
+
+  /* ── 유틸 ── */
+  function b64dec(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function b64enc(buf) {
+    var bytes = new Uint8Array(buf);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function setMsg(text, ok) {
+    msgEl.textContent = text || "";
+    msgEl.className = "lock-msg" + (ok ? " ok" : "");
+  }
+
+  /* ── 암호화 파일 ── */
+  function fetchPayload(force) {
+    if (payloadCache && !force) return Promise.resolve(payloadCache);
+    return fetch(DATA_FILE + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !j.ct || !j.salt || !j.iv) throw new Error("bad payload");
+        payloadCache = j;
+        return j;
+      });
+  }
+
+  function deriveKey(password, payload) {
+    var enc = new TextEncoder();
+    return crypto.subtle
+      .importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64dec(payload.salt), iterations: payload.iter, hash: "SHA-256" },
+          base,
+          { name: "AES-GCM", length: 256 },
+          true,
+          ["decrypt"]
+        );
+      });
+  }
+
+  function decryptJson(key, payload) {
+    return crypto.subtle
+      .decrypt({ name: "AES-GCM", iv: b64dec(payload.iv) }, key, b64dec(payload.ct))
+      .then(function (buf) {
+        return JSON.parse(new TextDecoder("utf-8").decode(buf));
+      });
+  }
+
+  /* ── 이 기기 열쇠 보관 ── */
+  function storedKey() {
+    try { return localStorage.getItem(KEY_STORE); } catch (e) { return null; }
+  }
+  function clearStored() {
+    try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+  }
+  function keepStored(key) {
+    return crypto.subtle.exportKey("raw", key).then(function (raw) {
+      try { localStorage.setItem(KEY_STORE, b64enc(raw)); } catch (e) {}
+    });
+  }
+  function importStored(raw) {
+    return crypto.subtle.importKey("raw", b64dec(raw), { name: "AES-GCM" }, false, ["decrypt"]);
+  }
+
+  /* ── 화면 전환 ── */
+  function givenName(owner) {
+    owner = String(owner || "");
+    if (/^[가-힣]{3}$/.test(owner)) return owner.slice(1);
+    return owner;
+  }
+
+  function personalize(data) {
+    var given = givenName(data && data.owner);
+    var sub = document.getElementById("brandSub");
+    var hero = document.getElementById("heroTitle");
+    var foot = document.getElementById("footOwner");
+    if (sub) sub.textContent = given ? given + " 님 전용 · AI 팀 오피스" : "AI 팀 오피스";
+    if (hero) hero.innerHTML = given ? given + " 님, 오늘도<br>제가 챙겨둘게요" : "오늘도<br>제가 챙겨둘게요";
+    if (foot) foot.textContent = given ? " · " + given + " 님 전용" : "";
+  }
+
+  function openBoard(data, key) {
+    sessionKey = key;
+    document.body.classList.remove("locked");
+    if (appWrap) appWrap.removeAttribute("aria-hidden");
+    screenEl.hidden = true;
+    if (window.__officeStart) { try { window.__officeStart(); } catch (e) {} window.__officeStart = null; }
+    if (window.__officeApply) window.__officeApply(data);
+    personalize(data);
+  }
+
+  /* ── 잠금 해제 ── */
+  function unlockWithPassword(password) {
+    return fetchPayload(true).then(function (payload) {
+      return deriveKey(password, payload).then(function (key) {
+        return decryptJson(key, payload).then(function (data) {
+          openBoard(data, key);
+          try { localStorage.setItem(KEEP_STORE, keepEl.checked ? "1" : "0"); } catch (e) {}
+          if (keepEl.checked) return keepStored(key);
+          clearStored();
+        });
+      });
+    });
+  }
+
+  function busy(on) {
+    btnEl.disabled = on;
+    btnEl.textContent = on ? "확인 중…" : "잠금 풀기";
+  }
+
+  function wrongPassword() {
+    setMsg("암호가 맞지 않아요. 다시 한 번 확인해 주세요 🌱");
+    cardEl.classList.remove("shake");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("shake");
+    pwEl.value = "";
+    pwEl.focus();
+  }
+
+  formEl.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw = (pwEl.value || "").trim();
+    if (!pw) { setMsg("암호를 입력해 주세요."); pwEl.focus(); return; }
+    setMsg("");
+    busy(true);
+    unlockWithPassword(pw).then(function () {
+      // 성공하면 화면이 이미 바뀌어 있어요.
+    }).catch(function (err) {
+      busy(false);
+      if (err && (err.name === "OperationError" || err.name === "DataError")) wrongPassword();
+      else if (!window.crypto || !crypto.subtle) setMsg("보안 연결(https)에서만 열 수 있어요.");
+      else setMsg("데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+    });
+  });
+
+  eyeEl.addEventListener("click", function () {
+    var show = pwEl.type === "password";
+    pwEl.type = show ? "text" : "password";
+    eyeEl.textContent = show ? "🙈" : "👀";
+    eyeEl.setAttribute("aria-pressed", show ? "true" : "false");
+    eyeEl.setAttribute("aria-label", show ? "암호 가리기" : "암호 보기");
+    pwEl.focus();
+  });
+
+  /* ── 새로고침: 암호화 파일을 다시 읽어 반영 ── */
+  window.__officeReload = function () {
+    if (!sessionKey) return Promise.reject(new Error("locked"));
+    return fetchPayload(true).then(function (payload) {
+      return decryptJson(sessionKey, payload).then(function (data) {
+        window.__officeApply(data);
+        personalize(data);
+        return data;
+      });
+    });
+  };
+
+  /* ── 첫 진입 ── */
+  function boot() {
+    if (!(window.crypto && crypto.subtle)) {
+      setMsg("이 브라우저에서는 잠금을 열 수 없어요.");
+      return;
+    }
+    try {
+      if (localStorage.getItem(KEEP_STORE) === "0") keepEl.checked = false;
+    } catch (e) {}
+
+    var raw = storedKey();
+    if (!raw) { pwEl.focus({ preventScroll: true }); return; }
+
+    setMsg("이 기기에 저장된 열쇠로 여는 중…", true);
+    fetchPayload()
+      .then(function (payload) {
+        return importStored(raw).then(function (key) {
+          return decryptJson(key, payload).then(function (data) {
+            openBoard(data, key);
+          });
+        });
+      })
+      .catch(function () {
+        clearStored();
+        setMsg("");
+        pwEl.focus({ preventScroll: true });
+      });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
