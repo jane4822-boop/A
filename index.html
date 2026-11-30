@@ -891,6 +891,7 @@ window.__officeStart = function () {
 
     out += '<g class="char-body ' + anim + '" style="transform-box:fill-box;transform-origin:50% 100%">';
     out += '<ellipse cx="0" cy="0" rx="' + (g.half + 9) + '" ry="4.6" fill="#0F172A" opacity=".10"/>';
+    out += '<g fill="' + shade(c, .78) + '"><rect x="-15" y="-7" width="12" height="7" rx="3.5"/><rect x="3" y="-7" width="12" height="7" rx="3.5"/></g>';
 
     var armL, armR, armLcls = "", armRcls = "";
     if (st === "working") { armL = [-g.half - 9, -30]; armR = [g.half + 9, -30]; armLcls = "w-type"; armRcls = "w-type b"; }
