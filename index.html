@@ -109,6 +109,13 @@
   .status-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .status-top b{font-size:12.5px;font-weight:600;color:var(--ink-2)}
   .status-top .checked{font-size:11.5px;color:var(--muted-2);white-space:nowrap}
+  .status-top .live-tag{display:inline-flex;align-items:center;gap:4px;margin-left:5px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#34C759;background:rgba(52,199,89,.12);border-radius:999px;padding:2px 6px;vertical-align:1px}
+  .status-top .live-tag i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse 2.6s infinite}
+  .status-top .live-tag.stale{color:#FF9500;background:rgba(255,149,0,.14)}
+  .sync-meta{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #dataSyncAt{font-size:11.5px;font-weight:600;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+  #dataSyncAt.stale{color:var(--orange)}
+  #gjCard2{margin-top:12px}
   .pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{
     display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;
@@ -510,8 +517,11 @@
 
   <section class="card status" aria-label="연동 상태와 지금 하는 일">
     <div class="status-top">
-      <b>연동 상태</b>
-      <span class="checked" id="liveCheckedAt">확인 —</span>
+      <b>연동 상태 <span class="live-tag" id="liveTag"><i aria-hidden="true"></i>LIVE</span></b>
+      <span class="sync-meta">
+        <span id="dataSyncAt">데이터 갱신 —</span>
+        <span class="checked" id="liveCheckedAt">확인 —</span>
+      </span>
     </div>
     <div class="pills" id="linkPills"></div>
     <div class="livework" id="liveWork"></div>
@@ -531,7 +541,7 @@
     </div>
     <div class="hero-stage">
       <div id="stage" class="stage"></div>
-      <p class="stage-cap">캐릭터나 책상을 누르면 그 방 일만 보여요</p>
+      <p class="stage-cap">캐릭터나 책상을 누르면 그 피클 일만 보여요</p>
     </div>
   </section>
 
@@ -539,18 +549,19 @@
 
   <section class="sec" aria-labelledby="teamTitle">
     <div class="sec-head">
-      <h2 id="teamTitle">AI 비서실 팀</h2>
-      <span class="hint">방마다 진행률 · 방을 누르면 그 방 업무만</span>
+      <h2 id="teamTitle">피클 비서실 팀</h2>
+      <span class="hint">피클마다 진행률 · 누르면 그 피클 일만</span>
     </div>
     <div class="rooms" id="rooms"></div>
   </section>
 
   <section class="sec" aria-labelledby="gjTitle">
     <div class="sec-head">
-      <h2 id="gjTitle">하부 피클 작업 현황</h2>
+      <h2 id="gjTitle">1·2호 피클 작업 현황</h2>
       <span class="hint" id="gjHint">넘긴 일 · 상대 회신 · 남은 결정</span>
     </div>
     <div class="gj" id="gjCard"></div>
+    <div class="gj" id="gjCard2"></div>
   </section>
 
   <section class="sec" aria-labelledby="boardTitle">
@@ -613,7 +624,7 @@
 
   <footer>
     <b id="footBrand">나드로 AI 비서실</b> · <span id="footOwner"></span><br>
-    매일 아침 브리핑이 이 화면의 데이터를 갱신합니다.
+    하루 다섯 번(10·13·16·19·22시) 자동 갱신되고, 새 데이터는 30초 안에 이 화면에 반영돼요.
   </footer>
 </div>
 
@@ -680,6 +691,8 @@ const OFFICE_DATA = {
   stages: ["요청", "작업중", "확인대기", "완료"],
   links: [],
   live: null,
+  subpickle: null,
+  subpickles: [],
   rooms: [],
   cats: [],
   items: []
@@ -795,7 +808,9 @@ window.__officeStart = function () {
     close: "M6 6l12 12M18 6 6 18",
     chevron: "m7 10 5 5 5-5",
     external: "M14 4.2h5.8V10M19.8 4.2 12 12M17.8 13.8v5.4H4.8V6.4h5.4",
-    copy: "M8.6 8.6h10.8v10.8H8.6zM5.4 15.4H4.6V4.6h10.8v.8"
+    copy: "M8.6 8.6h10.8v10.8H8.6zM5.4 15.4H4.6V4.6h10.8v.8",
+    heart: "M12 20.2s-7.4-4.6-7.4-9.6a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 5-7.4 9.6-7.4 9.6z",
+    handshake: "M2.8 12.4l3.4-3.4 2.8 2.8M14.8 8.8l3 3 3.4-3.4M6.2 12.4l3 3M9.2 15.4l2.4 2.4 2.6-2.6 1.6 1.6 2.6-2.6"
   };
   function iconSVG(name, color) {
     var d = ICONS[name] || ICONS.doc;
@@ -808,6 +823,7 @@ window.__officeStart = function () {
   /* ── 자음 캐릭터 ──────────────────────────── */
   var GLYPH = {
     "ㄴ": { d: "M-20 -72 L-20 -18 L24 -18", sw: 17, face: [2, -48], half: 22 },
+    "ㄷ": { d: "M24 -72 L-24 -72 L-24 -18 L24 -18", sw: 17, face: [-2, -45], half: 22 },
     "ㄱ": { d: "M-24 -72 L20 -72 L20 -18", sw: 17, face: [-5, -46], half: 22 },
     "ㄹ": { d: "M-24 -74 L18 -74 L18 -44 L-24 -44 L-24 -14 L24 -14", sw: 16, face: [0, -59], half: 22 },
     "ㅅ": { d: "M-1 -74 L-26 -14 M-1 -74 L26 -14", sw: 16, face: [0, -42], half: 20 },
@@ -967,7 +983,7 @@ window.__officeStart = function () {
     var p0 = iso(-L, -L, 0), p1 = iso(L, -L, 0), p2 = iso(L, L, 0), p3 = iso(-L, L, 0);
     var vb = compact ? "104 26 496 392" : "62 20 580 400";
     var out = [];
-    out.push('<svg viewBox="' + vb + '" role="img" aria-label="AI 비서실 3D 오피스 — 방마다 자음 캐릭터가 움직입니다">');
+    out.push('<svg viewBox="' + vb + '" role="img" aria-label="피클 비서실 3D 오피스 — 피클마다 자음 캐릭터가 움직입니다">');
     out.push('<defs>' +
       '<linearGradient id="gTop" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F3F8"/></linearGradient>' +
       '<linearGradient id="gSideR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E7EE"/><stop offset="1" stop-color="#D3D8E2"/></linearGradient>' +
@@ -1050,15 +1066,38 @@ window.__officeStart = function () {
     var days = ["일", "월", "화", "수", "목", "금", "토"];
     $("#dateLabel").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
     var g = givenName(OFFICE_DATA.owner);
-    $("#brandSub").textContent = g ? g + " 님 전용 · AI 팀 오피스" : "AI 팀 오피스";
+    $("#brandSub").textContent = g ? g + " 님 전용 · 피클 비서실" : "피클 비서실";
     $("#heroTitle").innerHTML = (g ? esc(g) + " 님,<br>" : "") + "오늘도 제가 챙겨둘게요";
     $("#eyebrow").textContent = "오늘의 비서실";
     $("#footOwner").textContent = OFFICE_DATA.owner || "";
+  }
+  function relTime(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    var s = Math.round((Date.now() - t) / 1000);
+    if (s < 0) s = 0;
+    if (s < 60) return "방금";
+    if (s < 3600) return Math.round(s / 60) + "분 전";
+    if (s < 86400) return Math.round(s / 3600) + "시간 전";
+    return Math.round(s / 86400) + "일 전";
+  }
+  function stampData() {
+    var iso = OFFICE_DATA.updatedAt;
+    var t = new Date(iso).getTime();
+    var stale = isNaN(t) ? false : (Date.now() - t) > 3 * 3600 * 1000;
+    var el = $("#dataSyncAt");
+    if (el) {
+      el.textContent = "데이터 " + hhmm(iso) + " 갱신" + (relTime(iso) ? " · " + relTime(iso) : "");
+      el.classList.toggle("stale", stale);
+    }
+    var tag = $("#liveTag");
+    if (tag) tag.classList.toggle("stale", stale);
   }
   function stampCheck() {
     var d = new Date();
     $("#liveCheckedAt").textContent = "확인 " + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
     $("#checkedLabel").textContent = "확인 " + two(d.getHours()) + ":" + two(d.getMinutes());
+    stampData();
   }
 
   function renderLinks() {
@@ -1073,7 +1112,7 @@ window.__officeStart = function () {
     var lw = $("#liveWork");
     var live = OFFICE_DATA.live;
     if (live && live.label) {
-      lw.innerHTML = '<i class="lw-dot" aria-hidden="true"></i><span>지금 작업 중 · <b>' + esc(live.label) + '</b></span>' +
+      lw.innerHTML = '<i class="lw-dot" aria-hidden="true"></i><span>' + (pct(live.progress) >= 100 ? '방금 마무리 · ' : '지금 작업 중 · ') + '<b>' + esc(live.label) + '</b></span>' +
         '<span class="bar" style="--g:#FF9500"><i style="width:' + pct(live.progress) + '%"></i></span>' +
         '<span class="pct">' + pct(live.progress) + '% · ' + esc(live.stage || "") + '</span>';
     } else {
@@ -1118,42 +1157,46 @@ window.__officeStart = function () {
   function itemById(id) { return OFFICE_DATA.items.filter(function (x) { return x.id === id; })[0]; }
 
   function renderGJ() {
-    var sp = OFFICE_DATA.subpickle;
-    var el = $("#gjCard");
-    if (!sp) { el.innerHTML = ""; el.style.display = "none"; return; }
-    el.style.display = "";
-    var room = roomById(sp.room) || { id: sp.room, color: "#34C759", char: "ㄱ", name: sp.name, desc: "" };
-    var items = roomItems(sp.room);
-    var p = roomProgress(sp.room);
-    el.style.setProperty("--gj", room.color || "#34C759");
-    $("#gjHint").textContent = sp.handle + " · " + (sp.since || "");
+    var list = OFFICE_DATA.subpickles || (OFFICE_DATA.subpickle ? [OFFICE_DATA.subpickle] : []);
+    ["#gjCard", "#gjCard2"].forEach(function (sel, idx) {
+      var el = $(sel);
+      if (!el) return;
+      var sp = list[idx];
+      if (!sp) { el.innerHTML = ""; el.style.display = "none"; return; }
+      el.style.display = "";
+      var room = roomById(sp.room) || { id: sp.room, color: "#34C759", char: "ㄱ", name: sp.name, desc: "" };
+      var items = roomItems(sp.room);
+      var p = roomProgress(sp.room);
+      el.style.setProperty("--gj", room.color || "#34C759");
+      if (idx === 0) $("#gjHint").textContent = sp.handle + " · " + (sp.since || "");
 
-    var rows = items.map(function (it) {
-      var prog = pct(it.progress);
-      var q = "";
-      if (it.url) q += '<a class="q" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">바로 열기</a>';
-      else if (it.artifact) q += '<button class="q" type="button" data-artifact="' + esc(it.id) + '">결과물 보기</button>';
-      return '<div class="gj-row" data-focus="' + esc(it.id) + '" role="button" tabindex="0">' +
-        tile(it.icon || "doc", it.color || room.color, 34) +
-        '<div class="gj-main">' +
-          '<div class="gj-t"><h4>' + esc(it.title) + '</h4><b class="num">' + prog + '%</b></div>' +
-          '<p class="gj-s">' + esc(it.summary || "") + '</p>' +
-          '<div class="bar" style="--g:' + (it.color || room.color) + '"><i style="width:' + prog + '%"></i></div>' +
-          '<div class="gj-foot"><span class="stage-chip">' + esc(it.stage || "") + '</span><span class="gj-s" style="margin:0">' + esc(it.meta || "") + '</span><span class="q">' + q + '</span></div>' +
+      var rows = items.map(function (it) {
+        var prog = pct(it.progress);
+        var q = "";
+        if (it.url) q += '<a class="q" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">바로 열기</a>';
+        else if (it.artifact) q += '<button class="q" type="button" data-artifact="' + esc(it.id) + '">결과물 보기</button>';
+        return '<div class="gj-row" data-focus="' + esc(it.id) + '" role="button" tabindex="0">' +
+          tile(it.icon || "doc", it.color || room.color, 34) +
+          '<div class="gj-main">' +
+            '<div class="gj-t"><h4>' + esc(it.title) + '</h4><b class="num">' + prog + '%</b></div>' +
+            '<p class="gj-s">' + esc(it.summary || "") + '</p>' +
+            '<div class="bar" style="--g:' + (it.color || room.color) + '"><i style="width:' + prog + '%"></i></div>' +
+            '<div class="gj-foot"><span class="stage-chip">' + esc(it.stage || "") + '</span><span class="gj-s" style="margin:0">' + esc(it.meta || "") + '</span><span class="q">' + q + '</span></div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      el.innerHTML =
+        '<div class="gj-head">' +
+          '<span class="gj-av" aria-hidden="true">' + charAvatar(room) + '</span>' +
+          '<div class="gj-title"><h3>' + esc(sp.name) + ' <span>' + esc(sp.handle) + '</span></h3>' +
+            '<p>' + esc(sp.status) + ' · ' + esc(sp.statusNote || "") + ' · ' + esc(sp.since || "") + '</p></div>' +
+          '<span class="gj-state"><i aria-hidden="true"></i>' + esc(sp.status) + '</span>' +
         '</div>' +
-      '</div>';
-    }).join("");
-
-    el.innerHTML =
-      '<div class="gj-head">' +
-        '<span class="gj-av" aria-hidden="true">' + charAvatar(room) + '</span>' +
-        '<div class="gj-title"><h3>' + esc(sp.name) + ' <span>' + esc(sp.handle) + '</span></h3>' +
-          '<p>' + esc(sp.status) + ' · ' + esc(sp.statusNote || "") + ' · ' + esc(sp.since || "") + '</p></div>' +
-        '<span class="gj-state"><i aria-hidden="true"></i>' + esc(sp.status) + '</span>' +
-      '</div>' +
-      '<p class="gj-note">' + esc(sp.note || "") + '</p>' +
-      '<div class="gj-bar"><div class="bar" style="--g:' + (room.color || "#34C759") + '"><i style="width:' + p + '%"></i></div><b class="num">' + p + '%</b></div>' +
-      '<div class="gj-list">' + rows + '</div>';
+        '<p class="gj-note">' + esc(sp.note || "") + '</p>' +
+        '<div class="gj-bar"><div class="bar" style="--g:' + (room.color || "#34C759") + '"><i style="width:' + p + '%"></i></div><b class="num">' + p + '%</b></div>' +
+        '<div class="gj-list">' + rows + '</div>';
+    });
   }
 
   /* ── 보드 ─────────────────────────────────── */
@@ -1256,7 +1299,7 @@ window.__officeStart = function () {
     var items = visible();
     $("#boardCount").textContent = items.length + "건 · 평균 " + meanPct(items) + "%";
     if (!items.length) {
-      $("#list").innerHTML = '<div class="empty"><b>찾는 항목이 없어요</b>검색어를 지우거나 다른 방·카테고리를 골라 보세요.</div>';
+      $("#list").innerHTML = '<div class="empty"><b>찾는 항목이 없어요</b>검색어를 지우거나 다른 피클·카테고리를 골라 보세요.</div>';
       return;
     }
     var order = state.cat === "all" ? (OFFICE_DATA.cats || []).map(function (c) { return c.id; }) : [state.cat];
@@ -1503,6 +1546,20 @@ window.__officeStart = function () {
       toast(autoOn ? "30초마다 자동으로 새로 확인할게요" : "자동 새로고침을 멈췄어요");
     });
 
+    /* 앱을 다시 열 때·화면이 돌아올 때 바로 새 데이터를 확인 (실시간 체감) */
+    var lastSoft = 0;
+    function softRefresh() {
+      if (!autoOn) return;
+      var t = Date.now();
+      if (t - lastSoft < 4000) return;
+      lastSoft = t;
+      refresh(false);
+    }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) softRefresh(); });
+    window.addEventListener("focus", softRefresh);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) softRefresh(); });
+    window.addEventListener("online", softRefresh);
+
     var qTimer;
     $("#q").addEventListener("input", function (e) {
       var v = e.target.value;
@@ -1515,7 +1572,7 @@ window.__officeStart = function () {
         version: OFFICE_DATA.version, owner: OFFICE_DATA.owner, date: OFFICE_DATA.date,
         updatedAt: new Date().toISOString(), nextAuto: OFFICE_DATA.nextAuto, summary: OFFICE_DATA.summary,
         stages: OFFICE_DATA.stages, links: OFFICE_DATA.links, live: OFFICE_DATA.live,
-        subpickle: OFFICE_DATA.subpickle, pins: OFFICE_DATA.pins, rooms: OFFICE_DATA.rooms,
+        subpickle: OFFICE_DATA.subpickle, subpickles: OFFICE_DATA.subpickles, pins: OFFICE_DATA.pins, rooms: OFFICE_DATA.rooms,
         cats: OFFICE_DATA.cats, items: OFFICE_DATA.items, checks: Array.from(state.done)
       };
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1663,7 +1720,7 @@ window.__officeStart = function () {
 
   function applyData(next) {
     if (!next || !Array.isArray(next.items)) throw new Error("items 배열이 없어요");
-    ["owner", "date", "updatedAt", "nextAuto", "summary", "pins", "stages", "links", "live", "subpickle", "rooms", "cats"].forEach(function (k) {
+    ["owner", "date", "updatedAt", "nextAuto", "summary", "pins", "stages", "links", "live", "subpickle", "subpickles", "rooms", "cats"].forEach(function (k) {
       if (next[k] != null) OFFICE_DATA[k] = next[k];
     });
     OFFICE_DATA.items = next.items;
@@ -1819,7 +1876,7 @@ window.__officeStart = function () {
     var sub = document.getElementById("brandSub");
     var hero = document.getElementById("heroTitle");
     var foot = document.getElementById("footOwner");
-    if (sub) sub.textContent = given ? given + " 님 전용 · AI 팀 오피스" : "AI 팀 오피스";
+    if (sub) sub.textContent = given ? given + " 님 전용 · 피클 비서실" : "피클 비서실";
     if (hero) hero.innerHTML = given ? given + " 님, 오늘도<br>제가 챙겨둘게요" : "오늘도<br>제가 챙겨둘게요";
     if (foot) foot.textContent = given ? " · " + given + " 님 전용" : "";
   }
