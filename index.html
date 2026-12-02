@@ -113,7 +113,8 @@
   .livework .lw-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 8px}
   .livework b{font-weight:750}
   .livework .lp{margin-left:auto;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:14px 18px 2px;border-top:1px solid var(--line-2)}
+  .pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:14px 18px 2px;border-top:1px solid var(--line-2);
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
   .pills::-webkit-scrollbar{display:none}
   .pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--fill);font-size:13.5px;font-weight:650;color:var(--ink-2);white-space:nowrap}
   .pill i{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
@@ -279,7 +280,7 @@
 
   /* ── 반응형 ───────────────────────────────── */
   @media (min-width:821px){
-    .pills{flex-wrap:wrap;overflow:visible}
+    .pills{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
   }
   @media (max-width:820px){
     .gjs{grid-template-columns:1fr}
@@ -509,7 +510,7 @@
     <p id="sheetSummary"></p>
     <div class="sheet-path" id="sheetPath"></div>
     <div class="sheet-acts">
-      <button class="btn primary" id="sheetCopy" type="button">파일 다시 보내달라 복사</button>
+      <button class="btn primary" id="sheetCopy" type="button">파일 재전송 요청 복사</button>
       <a class="btn" id="sheetOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>바로 열기</a>
     </div>
   </div>
@@ -1017,24 +1018,23 @@ window.__officeStart = function () {
     var t = ($("#tmTitle").value || "").trim();
     var b = ($("#tmBody").value || "").trim();
     if (!t) return null;
-    var out = ["나드로, 새 일 하나 부탁해요.", "", "• 할 일: " + t];
+    var out = ["나드로, 새 일 부탁해요.", "• 할 일: " + t];
     if (b) out.push("• 내용: " + b);
-    out.push("• 시킨 때: " + nowStamp(), "", "끝나면 비서실 보드에 진행률이랑 단계도 같이 올려줘.");
+    out.push("시킨 때: " + nowStamp(), "끝나면 비서실 보드에 진행률도 올려줘.");
     return out.join("\n");
   }
   function composeFollow(it) {
     var b = ($("#tmBody").value || "").trim();
     var d = it.detail || {};
-    var out = ["나드로, 이어서 부탁해요.", "", "• 일: " + it.title, "• 지금 상태: " + pct(it.progress) + "% · " + (it.stage || ""),
-      "• 출처: " + (it.source || "피클"), "• 다음 할 일: " + (d.next || "-")];
-    if (b) out.push("• 추가로 부탁할 일: " + b);
-    out.push("", "진행률이랑 단계도 비서실 보드에 갱신해 줘.");
+    var out = ["나드로, 이어서 부탁해요.", "• 일: " + it.title, "• 지금: " + pct(it.progress) + "% · " + (it.stage || ""),
+      "• 다음: " + (d.next || "-")];
+    if (b) out.push("• 추가: " + b);
+    out.push("진행률도 보드에 갱신해 줘.");
     return out.join("\n");
   }
   function composeArtifact(it) {
     var art = it.artifact || {};
-    return ["나드로, 예전에 만든 결과물 파일 다시 보내줘.", "", "• 작업: " + it.title, "• 파일: " + (art.path || "-"),
-      "• 요약: " + (art.summary || it.summary || "-")].join("\n");
+    return ["나드로, 결과물 파일 다시 보내줘.", "• 작업: " + it.title, "• 파일: " + (art.path || "-")].join("\n");
   }
   var taskMode = null;
   function setTaskMode(id) {
