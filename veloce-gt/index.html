@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#05060a" />
+<title>VELOCE GT</title>
+<link rel="stylesheet" href="css/hud.css" />
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-pos">
+      <div class="pos-big"><span id="posNum">1</span><span class="pos-of">/<span id="posTot">6</span></span></div>
+      <div class="pos-label">POSITION</div>
+    </div>
+    <div class="hud-lap">
+      <div class="lap-line"><span id="lapNum">1</span>/<span id="lapTot">3</span> LAP</div>
+      <div class="lap-time" id="raceTime">0:00.000</div>
+      <div class="lap-best" id="bestLap">BEST —</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-credits"><span class="ic">◆</span><span id="hudCredits">0</span></div>
+      <div class="hud-takedowns"><span class="tk-ic">☠</span><span id="hudTakedowns">0</span> TAKEDOWN</div>
+      <canvas id="minimap" width="150" height="150"></canvas>
+    </div>
+  </div>
+
+  <div class="hud-center">
+    <div id="toast" class="toast"></div>
+    <div id="combo" class="combo"></div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="nitro-block">
+      <div class="nitro-head">
+        <span class="nitro-title">NITRO</span>
+        <span class="nitro-stage" id="nitroStage">STAGE I</span>
+      </div>
+      <div class="nitro-bar" id="nitroBar">
+        <div class="nitro-fill" id="nitroFill"></div>
+        <div class="nitro-perfect" id="nitroPerfect"></div>
+        <div class="nitro-ticks"></div>
+      </div>
+      <div class="nitro-hint" id="nitroHint">SPACE / NITRO 버튼</div>
+    </div>
+
+    <div class="speedo">
+      <svg id="speedoSvg" viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="spdGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00e5ff" />
+            <stop offset="55%" stop-color="#8affff" />
+            <stop offset="80%" stop-color="#ff2fd0" />
+            <stop offset="100%" stop-color="#ffd34d" />
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="98" class="dial-bg" />
+        <circle cx="110" cy="110" r="98" class="dial-arc" id="dialArc" />
+        <g id="dialTicks"></g>
+        <line id="needle" x1="110" y1="110" x2="110" y2="26" class="needle" />
+        <circle cx="110" cy="110" r="7" class="needle-hub" />
+      </svg>
+      <div class="speedo-digital">
+        <span id="speedVal">0</span><span class="speed-unit">km/h</span>
+      </div>
+      <div class="gear-box"><span id="gearVal">1</span><span class="gear-label">GEAR</span></div>
+    </div>
+  </div>
+
+  <div class="rpm-strip"><div class="rpm-fill" id="rpmFill"></div></div>
+</div>
+
+<!-- ============ TOUCH CONTROLS ============ -->
+<div id="touch" class="hidden">
+  <div class="tc-left">
+    <div class="tc-btn" id="btnLeft">◀</div>
+    <div class="tc-btn" id="btnRight">▶</div>
+  </div>
+  <div class="tc-right">
+    <div class="tc-btn small" id="btnSpin">360°</div>
+    <div class="tc-btn small" id="btnDrift">DRIFT</div>
+    <div class="tc-btn nitro" id="btnNitro">NITRO</div>
+  </div>
+</div>
+
+<!-- ============ TITLE ============ -->
+<div id="screen-title" class="screen">
+  <div class="title-wrap">
+    <div class="logo">
+      <span class="logo-main">VELOCE</span><span class="logo-gt">GT</span>
+    </div>
+    <div class="tagline">NEON ASPHALT RACING</div>
+    <div class="title-hint" id="titleHint">PRESS ENTER · TAP TO START</div>
+    <div class="title-keys">
+      <span><b>↑ / W</b> 가속</span><span><b>← →</b> 조향</span><span><b>Shift</b> 드리프트</span>
+      <span><b>Space</b> 니트로</span><span><b>Q</b> 360° 스핀</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GARAGE / SETUP ============ -->
+<div id="screen-garage" class="screen hidden">
+  <div class="garage-top">
+    <div class="g-brand">VELOCE <span>GT</span></div>
+    <div class="g-credits"><span class="ic">◆</span> <span id="garageCredits">0</span> CR</div>
+    <div class="g-takedowns"><span id="garageTakedowns">0</span> TAKEDOWNS</div>
+  </div>
+
+  <div class="garage-left">
+    <div class="panel">
+      <div class="panel-title">MACHINE</div>
+      <div class="car-nav">
+        <button class="arrow" id="carPrev">◀</button>
+        <div class="car-name-wrap">
+          <div class="car-name" id="carName">VELOCE 180</div>
+          <div class="car-tag" id="carTag">스타터 스포츠 쿠페</div>
+        </div>
+        <button class="arrow" id="carNext">▶</button>
+      </div>
+      <div class="car-desc" id="carDesc"></div>
+      <div class="stats" id="carStats"></div>
+      <div class="tuning" id="tuning">
+        <div class="tune-row" data-k="engine"><span>엔진</span><div class="tune-pips" id="tuneEngine"></div><button class="tune-btn" data-k="engine">+</button></div>
+        <div class="tune-row" data-k="tires"><span>타이어</span><div class="tune-pips" id="tuneTires"></div><button class="tune-btn" data-k="tires">+</button></div>
+        <div class="tune-row" data-k="nitro"><span>니트로</span><div class="tune-pips" id="tuneNitro"></div><button class="tune-btn" data-k="nitro">+</button></div>
+      </div>
+      <div class="car-action">
+        <button class="buy hidden" id="carBuy">구매</button>
+        <div class="owned hidden" id="carOwned">OWNED</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="garage-right">
+    <div class="panel">
+      <div class="panel-title">CIRCUIT</div>
+      <div class="tracks" id="trackList"></div>
+      <button class="start" id="startRace">START RACE</button>
+      <div class="lap-select"><span>LAPS</span>
+        <button class="lap-opt" data-laps="2">2</button>
+        <button class="lap-opt active" data-laps="3">3</button>
+        <button class="lap-opt" data-laps="5">5</button>
+      </div>
+    </div>
+  </div>
+  <div class="garage-hint">← → 차량 · ↑↓ 트랙 · Enter 출발</div>
+</div>
+
+<!-- ============ RESULT ============ -->
+<div id="screen-result" class="screen hidden">
+  <div class="result-panel">
+    <div class="res-title" id="resTitle">FINISH</div>
+    <div class="res-pos" id="resPos">1st</div>
+    <div class="res-grid" id="resGrid"></div>
+    <div class="res-buttons">
+      <button id="btnRetry">RETRY</button>
+      <button id="btnGarage">GARAGE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAUSE ============ -->
+<div id="screen-pause" class="screen hidden">
+  <div class="pause-panel">
+    <div class="res-title">PAUSED</div>
+    <div class="res-buttons column">
+      <button id="btnResume">RESUME</button>
+      <button id="btnQuit">QUIT TO GARAGE</button>
+    </div>
+  </div>
+</div>
+
+<div id="rotate">
+  <div class="rot-icon">⟳</div>
+  <div class="rot-text">가로로 돌려 주세요</div>
+  <div class="rot-sub">VELOCE GT는 가로 모드에 최적화되어 있습니다</div>
+</div>
+
+<div id="loading" class="screen">
+  <div class="load-inner"><div class="load-logo">VELOCE GT</div><div class="load-bar"><i></i></div><div class="load-text">엔진 예열 중…</div></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/track.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/post.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
