@@ -8,8 +8,6 @@ import * as THREE from 'three';
 
 const WALK_SPEED = 4.8;
 const RUN_SPEED = 10.5;
-const CAR_TOP = 47;          // m/s ≈ 170 km/h
-const CAR_ACCEL = 11.5;
 const CAR_BRAKE = 26;
 const CAR_REVERSE = 9;
 const CAR_DRAG = 0.42;
@@ -22,20 +20,31 @@ export class Player {
     this.extent = o.extent;
     this.position = new THREE.Vector3(o.spawn.x, 0, o.spawn.z);
     this.yaw = o.spawnYaw ?? 0;
-    this.pitch = -0.04;
-    this.mode = 'walk';          // 'walk' | 'car'
-    this.camMode = 'third';      // 'third' | 'first'
-    this.speed = 0;              // current forward speed (m/s)
+    this.pitch = -0.09;
+    this.zoom = 1;
+    this.ads = false;
+    this.mode = 'walk'; // 'walk' | 'car'
+    this.camMode = 'third'; // 'third' | 'first'
+    this.speed = 0; // current forward speed (m/s)
     this.velocity = new THREE.Vector3();
     this.keys = new Set();
     this.pointerLocked = false;
-    this.touch = { stick: { active: false, id: null, x0: 0, y0: 0, x: 0, y: 0 }, look: { active: false, id: null, x: 0, y: 0 } };
-    this.mobile = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    this.touch = {
+      stick: { active: false, id: null, x0: 0, y0: 0, x: 0, y: 0 },
+      look: { active: false, id: null, x: 0, y: 0 },
+    };
+    this.mobile =
+      matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
     this.enabled = true;
     this._onKeyDown = (e) => {
       const code = e.code;
       this.keys.add(code);
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) e.preventDefault();
+      if (
+        ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(
+          code,
+        )
+      )
+        e.preventDefault();
     };
     this._onKeyUp = (e) => this.keys.delete(e.code);
     window.addEventListener('keydown', this._onKeyDown);
@@ -43,15 +52,25 @@ export class Player {
 
     this._onMouseMove = (e) => {
       if (!this.pointerLocked) return;
-      this.yaw -= e.movementX * 0.0022;
-      this.pitch = THREE.MathUtils.clamp(this.pitch - e.movementY * 0.0019, -1.2, 1.05);
+      if (this.mode === 'walk')
+        this.yaw -= e.movementX * 0.0022 * this.sensitivity;
+      this.pitch = THREE.MathUtils.clamp(
+        this.pitch - e.movementY * 0.0019 * this.sensitivity,
+        -1.2,
+        1.05,
+      );
     };
     this._onPointerLockChange = () => {
       this.pointerLocked = document.pointerLockElement === this.domElement;
       document.body.classList.toggle('locked', this.pointerLocked);
     };
     this.domElement.addEventListener('click', () => {
-      if (!this.mobile && !this.pointerLocked && this.domElement.requestPointerLock) this.domElement.requestPointerLock();
+      if (
+        !this.mobile &&
+        !this.pointerLocked &&
+        this.domElement.requestPointerLock
+      )
+        this.domElement.requestPointerLock();
     });
     document.addEventListener('mousemove', this._onMouseMove);
     document.addEventListener('pointerlockchange', this._onPointerLockChange);
@@ -70,11 +89,22 @@ export class Player {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       if (x < half() && !this.touch.stick.active) {
-        this.touch.stick = { active: true, id: e.pointerId, x0: x, y0: y, x, y };
+        this.touch.stick = {
+          active: true,
+          id: e.pointerId,
+          x0: x,
+          y0: y,
+          x,
+          y,
+        };
       } else if (!this.touch.look.active) {
         this.touch.look = { active: true, id: e.pointerId, x, y };
       }
-      try { el.setPointerCapture?.(e.pointerId); } catch (_) { /* synthetic pointer */ }
+      try {
+        el.setPointerCapture?.(e.pointerId);
+      } catch (_) {
+        /* synthetic pointer */
+      }
       document.body.classList.add('touch-active');
     });
     el.addEventListener('pointermove', (e) => {
@@ -86,16 +116,31 @@ export class Player {
       } else if (this.touch.look.active && this.touch.look.id === e.pointerId) {
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        this.yaw -= (x - this.touch.look.x) * 0.0055;
-        this.pitch = THREE.MathUtils.clamp(this.pitch - (y - this.touch.look.y) * 0.0045, -1.2, 1.05);
+        if (this.mode === 'walk')
+          this.yaw -= (x - this.touch.look.x) * 0.0055 * this.sensitivity;
+        this.pitch = THREE.MathUtils.clamp(
+          this.pitch - (y - this.touch.look.y) * 0.0045 * this.sensitivity,
+          -1.2,
+          1.05,
+        );
         this.touch.look.x = x;
         this.touch.look.y = y;
       }
     });
     const end = (e) => {
-      if (this.touch.stick.id === e.pointerId) this.touch.stick = { active: false, id: null, x0: 0, y0: 0, x: 0, y: 0 };
-      if (this.touch.look.id === e.pointerId) this.touch.look = { active: false, id: null, x: 0, y: 0 };
-      if (!this.touch.stick.active && !this.touch.look.active) document.body.classList.remove('touch-active');
+      if (this.touch.stick.id === e.pointerId)
+        this.touch.stick = {
+          active: false,
+          id: null,
+          x0: 0,
+          y0: 0,
+          x: 0,
+          y: 0,
+        };
+      if (this.touch.look.id === e.pointerId)
+        this.touch.look = { active: false, id: null, x: 0, y: 0 };
+      if (!this.touch.stick.active && !this.touch.look.active)
+        document.body.classList.remove('touch-active');
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -117,13 +162,18 @@ export class Player {
       side += THREE.MathUtils.clamp(dx, -1, 1);
     }
     const l = Math.hypot(fwd, side);
-    if (l > 1) { fwd /= l; side /= l; }
+    if (l > 1) {
+      fwd /= l;
+      side /= l;
+    }
     return { fwd, side };
   }
 
+  get sensitivity() {
+    return this.ads ? 0.57 / this.zoom : 1;
+  }
   toggleMode() {
-    this.mode = this.mode === 'walk' ? 'car' : 'walk';
-    this.speed = 0;
+    this.city?.board();
     return this.mode;
   }
 
@@ -145,12 +195,20 @@ export class Player {
       this.position.x += (-sin * this.speed + cos * strafe) * dt;
       this.position.z += (-cos * this.speed - sin * strafe) * dt;
     } else {
+      const { top, accel, turn } = this.ride;
       const throttle = fwd;
-      if (throttle > 0) this.speed += CAR_ACCEL * throttle * dt;
-      else if (throttle < 0) this.speed += (this.speed > 0 ? -CAR_BRAKE : CAR_REVERSE) * dt;
-      else this.speed -= Math.sign(this.speed) * Math.min(Math.abs(this.speed), CAR_DRAG * 12 * dt + Math.abs(this.speed) * CAR_DRAG * dt);
-      this.speed = THREE.MathUtils.clamp(this.speed, -CAR_REVERSE, CAR_TOP);
-      const steerRate = 1.35 * Math.min(1, Math.abs(this.speed) / 9);
+      if (throttle > 0) this.speed += accel * throttle * dt;
+      else if (throttle < 0)
+        this.speed += (this.speed > 0 ? -CAR_BRAKE : -CAR_REVERSE) * dt;
+      else
+        this.speed -=
+          Math.sign(this.speed) *
+          Math.min(
+            Math.abs(this.speed),
+            CAR_DRAG * 12 * dt + Math.abs(this.speed) * CAR_DRAG * dt,
+          );
+      this.speed = THREE.MathUtils.clamp(this.speed, -CAR_REVERSE, top);
+      const steerRate = turn * Math.min(1, Math.abs(this.speed) / 9);
       this.yaw -= side * steerRate * dt * Math.sign(this.speed || 1);
       const sin = Math.sin(this.yaw);
       const cos = Math.cos(this.yaw);
@@ -160,41 +218,50 @@ export class Player {
 
     // keep the player inside the extracted area
     const e = this.extent;
-    this.position.x = THREE.MathUtils.clamp(this.position.x, e.minX + 40, e.maxX - 40);
-    this.position.z = THREE.MathUtils.clamp(this.position.z, e.minZ + 40, e.maxZ - 40);
+    this.position.x = THREE.MathUtils.clamp(
+      this.position.x,
+      e.minX + 40,
+      e.maxX - 40,
+    );
+    this.position.z = THREE.MathUtils.clamp(
+      this.position.z,
+      e.minZ + 40,
+      e.maxZ - 40,
+    );
 
     const ground = this.terrain.heightAt(this.position.x, this.position.z);
     const immersive = this.mode === 'car' ? 1.15 : 1.72;
     this.position.y = Math.max(ground, 0.2) + immersive;
     this._updateCamera(dt);
+    this.city?.update(dt);
   }
 
   _updateCamera() {
-    const cam = this.camera;
-    const target = new THREE.Vector3(
-      this.position.x + Math.sin(this.yaw) * Math.cos(this.pitch) * 4,
-      this.position.y + Math.sin(this.pitch) * 4,
-      this.position.z + Math.cos(this.yaw) * Math.cos(this.pitch) * 4,
+    const c = this.camera,
+      car = this.mode === 'car',
+      first = this.camMode === 'first' && !this.ads;
+    const pitch = THREE.MathUtils.clamp(
+      this.pitch + (this.kick || 0) * 0.025,
+      -1.2,
+      1,
     );
-    if (this.camMode === 'first') {
-      cam.position.copy(this.position);
-      cam.lookAt(target);
-      cam.fov = this.mode === 'car' ? 76 : 72;
-    } else {
-      const dist = this.mode === 'car' ? 11.5 : 7.2;
-      const height = this.mode === 'car' ? 4.4 : 3.1;
-      const back = new THREE.Vector3(Math.sin(this.yaw), 0, Math.cos(this.yaw));
-      cam.position.set(
-        this.position.x + back.x * dist,
-        this.position.y + height,
-        this.position.z + back.z * dist,
+    c.rotation.set(pitch, this.yaw, 0, 'YXZ');
+    c.position.copy(this.position);
+    if (!first) {
+      c.position.y += car ? 1.9 : this.ads ? 0.02 : 0.34;
+      c.translateX(car ? 0 : this.ads ? 0.54 : 0.72);
+      c.translateZ(car ? this.ride.length + 5 : this.ads ? 1.22 : 4.15);
+      c.position.y = Math.max(
+        c.position.y,
+        this.terrain.heightAt(c.position.x, c.position.z) + 0.55,
       );
-      const ground = this.terrain.heightAt(cam.position.x, cam.position.z) + 1.2;
-      if (cam.position.y < ground) cam.position.y = ground;
-      cam.lookAt(this.position.x, this.position.y + 0.9, this.position.z);
-      cam.fov = this.mode === 'car' ? 68 : 62;
+    } else if (car) c.position.y += this.ride.height * 0.65;
+    const fov = this.ads ? 42 / this.zoom : car ? 68 : first ? 72 : 62;
+    if (c.fov !== fov) {
+      c.fov = fov;
+      c.updateProjectionMatrix();
     }
-    cam.updateProjectionMatrix();
+    c.updateMatrixWorld();
   }
 
   teleport(x, z, yaw = this.yaw) {
@@ -214,7 +281,11 @@ export class Player {
     return {
       mode: this.mode,
       camMode: this.camMode,
-      pos: { x: +this.position.x.toFixed(1), y: +this.position.y.toFixed(1), z: +this.position.z.toFixed(1) },
+      pos: {
+        x: +this.position.x.toFixed(1),
+        y: +this.position.y.toFixed(1),
+        z: +this.position.z.toFixed(1),
+      },
       yaw: +this.yaw.toFixed(3),
       pitch: +this.pitch.toFixed(3),
       speed: +this.speed.toFixed(2),
@@ -228,6 +299,9 @@ export class Player {
     window.removeEventListener('keydown', this._onKeyDown);
     window.removeEventListener('keyup', this._onKeyUp);
     document.removeEventListener('mousemove', this._onMouseMove);
-    document.removeEventListener('pointerlockchange', this._onPointerLockChange);
+    document.removeEventListener(
+      'pointerlockchange',
+      this._onPointerLockChange,
+    );
   }
 }

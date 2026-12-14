@@ -58,6 +58,15 @@ vec3 linearToSRGB(vec3 c) {
 
 void main() {
   vec3 hdr = texture2D(tDiffuse, vUv).rgb;
+  // Small HDR highlight kernel before exposure and filmic compression.
+  vec3 bloom = vec3(0.);
+  for(int i=0;i<12;i++){
+    float a=float(i)*2.39996;
+    float r=1.0+float(i)*0.65;
+    vec3 tap=texture2D(tDiffuse,vUv+vec2(cos(a),sin(a))*r/uResolution).rgb;
+    bloom+=clamp(tap-vec3(1.25),vec3(0.),vec3(9.))/(1.+r);
+  }
+  hdr+=bloom*.095;
   vec3 c = hdr * uExposure;
   if (uMode == 1) c = aces(c);
   else if (uMode == 2) c = filmic(c);

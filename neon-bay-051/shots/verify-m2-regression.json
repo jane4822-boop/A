@@ -1,0 +1,73 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [],
+  "regression": {
+    "Digit1": "morning",
+    "Digit1_expect": "morning",
+    "Digit2": "day",
+    "Digit2_expect": "day",
+    "Digit3": "sunset",
+    "Digit3_expect": "sunset",
+    "Digit4": "night",
+    "Digit4_expect": "night",
+    "tonemap": [
+      "ACES",
+      "Filmic"
+    ],
+    "camera": [
+      "third",
+      "first"
+    ],
+    "help": [
+      false,
+      true
+    ],
+    "langs": {
+      "en": {
+        "locale": "en",
+        "title": "NEON BAY 051 — Busan Open World · M2",
+        "sub": null,
+        "swap": "Swap",
+        "fire": "Attack",
+        "attribution": "Map data © OpenStreetMap contributors (O"
+      },
+      "ja": {
+        "locale": "ja",
+        "title": "NEON BAY 051 — 釜山オープンワールド · M2",
+        "sub": null,
+        "swap": "切替",
+        "fire": "攻撃",
+        "attribution": "地図データ © OpenStreetMap contributors (ODbL"
+      },
+      "es": {
+        "locale": "es",
+        "title": "NEON BAY 051 — Mundo abierto de Busan · M2",
+        "sub": null,
+        "swap": "Cambiar",
+        "fire": "Atacar",
+        "attribution": "Datos de mapa © OpenStreetMap contributo"
+      },
+      "pt-BR": {
+        "locale": "pt-BR",
+        "title": "NEON BAY 051 — Mundo aberto de Busan · M2",
+        "sub": null,
+        "swap": "Trocar",
+        "fire": "Atacar",
+        "attribution": "Dados de mapa © OpenStreetMap contributo"
+      },
+      "ko": {
+        "locale": "ko",
+        "title": "NEON BAY 051 — 부산 오픈월드 · M2",
+        "sub": null,
+        "swap": "전환",
+        "fire": "공격",
+        "attribution": "지도 데이터 © OpenStreetMap contributors (ODb"
+      }
+    },
+    "keyL_locale": "en",
+    "hud_time_click": "sunset"
+  },
+  "console_errors": [],
+  "warning_count": 0
+}

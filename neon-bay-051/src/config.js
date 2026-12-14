@@ -6,7 +6,7 @@
  */
 export const GAME_TITLE = 'NEON BAY 051';
 
-export const SUBTITLE = 'Busan Open World · M1';
+export const SUBTITLE = 'Busan Open World · M2';
 
 export const WORLD = {
   dataUrl: './data/world.json',

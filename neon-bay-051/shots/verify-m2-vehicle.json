@@ -1,0 +1,46 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m2_vehicle.png"
+  ],
+  "vehicle": {
+    "near": {
+      "d": 0,
+      "type": 4,
+      "label": "Fists  ·  City Bus  [V]",
+      "boardBtn": "Enter"
+    },
+    "enter": {
+      "mode": "car",
+      "riding": true,
+      "type": 4,
+      "boardBtn": "Exit",
+      "output": "City Bus"
+    },
+    "drive": {
+      "mode": "car",
+      "kmh": 19.4,
+      "pos": {
+        "x": 646.3,
+        "y": 2,
+        "z": 50.5
+      },
+      "hud": "19 km/h",
+      "hud_pos": "x 646 · z 50 m",
+      "place": "Marine City"
+    },
+    "exit": {
+      "mode": "walk",
+      "riding": false,
+      "boardBtn": "Enter",
+      "pos": {
+        "x": 649.4,
+        "y": 2.6,
+        "z": 60.8
+      }
+    }
+  },
+  "console_errors": [],
+  "warning_count": 0
+}

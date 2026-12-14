@@ -1,3 +1,4 @@
+import {City} from './city.js';
 /**
  * NEON BAY 051 — boot.
  * Real Busan coordinates (OSM ODbL) + VWorld 건물 실측 + render-pipeline M1.
@@ -52,6 +53,7 @@ async function boot() {
 
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   const pipeline = new RenderPipeline(renderer, scene, camera, {
+    samples: matchMedia('(pointer: coarse)').matches ? 0 : 4,
     preset: RENDER.preset,
     tonemap: RENDER.tonemap === 'filmic' ? 2 : 1,
     exposure: RENDER.exposure,
@@ -81,6 +83,7 @@ async function boot() {
     onLocale: () => { applyTitle(); hud.refresh(); },
   });
 
+  player.city = new City(player,scene,data,pipeline,hud);
   const setTime = (name) => {
     pipeline.setPreset(name);
     hud.refresh();

@@ -1,0 +1,159 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m2_mobile.png"
+  ],
+  "boot": {
+    "mode": "walk",
+    "camMode": "third",
+    "pos": {
+      "x": -1860,
+      "y": 2.1,
+      "z": 120
+    },
+    "yaw": -1.35,
+    "pitch": -0.09,
+    "speed": 0,
+    "kmh": 0,
+    "pointerLocked": false,
+    "mobile": true
+  },
+  "viewport": {
+    "w": 844,
+    "h": 390,
+    "dpr": 2
+  },
+  "layout": {
+    "items": [
+      {
+        "sel": "#hud .hud-top",
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 62,
+        "visible": true
+      },
+      {
+        "sel": "#hud .hud-left",
+        "x": 12,
+        "y": 55,
+        "w": 140,
+        "h": 75,
+        "visible": true
+      },
+      {
+        "sel": "#hud .hud-right",
+        "x": 702,
+        "y": 88,
+        "w": 130,
+        "h": 44,
+        "visible": true
+      },
+      {
+        "sel": "#hud .hud-hint",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "visible": false
+      },
+      {
+        "sel": "#hud .hud-footer",
+        "x": 545,
+        "y": 52,
+        "w": 287,
+        "h": 27.5,
+        "visible": true
+      },
+      {
+        "sel": ".m2 output",
+        "x": 362,
+        "y": 355,
+        "w": 120.1,
+        "h": 29,
+        "visible": true
+      },
+      {
+        "sel": ".m2 nav",
+        "x": 676,
+        "y": 262,
+        "w": 152,
+        "h": 116,
+        "visible": true
+      },
+      {
+        "sel": "#hud .hud-times",
+        "x": 443.7,
+        "y": 14,
+        "w": 239.1,
+        "h": 34,
+        "visible": true
+      }
+    ],
+    "buttons": [
+      {
+        "id": "#swap",
+        "x": 676,
+        "y": 262,
+        "w": 72,
+        "h": 54,
+        "label": "전환",
+        "visible": true
+      },
+      {
+        "id": "#aim",
+        "x": 756,
+        "y": 262,
+        "w": 72,
+        "h": 54,
+        "label": "조준",
+        "visible": true
+      },
+      {
+        "id": "#board",
+        "x": 676,
+        "y": 324,
+        "w": 72,
+        "h": 54,
+        "label": "탑승",
+        "visible": true
+      },
+      {
+        "id": "#fire",
+        "x": 756,
+        "y": 324,
+        "w": 72,
+        "h": 54,
+        "label": "공격",
+        "visible": true
+      }
+    ],
+    "button_overlaps": [],
+    "button_panel_overlaps": [],
+    "out_of_screen": [],
+    "vw": 844,
+    "vh": 390
+  },
+  "tap_fire": {
+    "chain": 0,
+    "cool": 0
+  },
+  "tap_swap": true,
+  "tap_aim": true,
+  "stick": {
+    "before": {
+      "x": -1858.8,
+      "y": 2.2,
+      "z": 124.6
+    },
+    "after": {
+      "x": -1855.3,
+      "y": 2.2,
+      "z": 124.2
+    },
+    "moved_m": 3.9
+  },
+  "console_errors": [],
+  "warning_count": 0
+}

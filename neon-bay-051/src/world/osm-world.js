@@ -204,9 +204,9 @@ function buildRoads(roads, terrain) {
   const mat = new THREE.MeshStandardMaterial({
     map: asphaltTexture(),
     vertexColors: true,
-    roughness: 0.9,
+    roughness: 0.52,
     metalness: 0.02,
-    envMapIntensity: 0.25,
+    envMapIntensity: 0.68,
     polygonOffset: true,
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,

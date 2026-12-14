@@ -1,0 +1,263 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m2_pc.png"
+  ],
+  "boot": {
+    "title": "NEON BAY 051 — Busan Open World · M2",
+    "locale": "en",
+    "time": "day",
+    "tonemap": "ACES",
+    "exposure": 1.1,
+    "sunDir": {
+      "x": 0.017,
+      "y": 0.875,
+      "z": 0.485
+    },
+    "iblGenerations": 1,
+    "iblLastMs": 28,
+    "player": {
+      "mode": "walk",
+      "camMode": "third",
+      "pos": {
+        "x": -1860,
+        "y": 2.1,
+        "z": 120
+      },
+      "yaw": -1.35,
+      "pitch": -0.09,
+      "speed": 0,
+      "kmh": 0,
+      "pointerLocked": false,
+      "mobile": false
+    },
+    "world": {
+      "buildings": 29346,
+      "roads": 5543,
+      "coastSegments": 27,
+      "bridges": 18,
+      "terrainVerts": 38809,
+      "bridgeInfo": {
+        "name": "광안대로",
+        "length": 3605,
+        "towers": 2,
+        "cables": 16,
+        "edgeLights": 2
+      },
+      "drawCalls": 5
+    },
+    "drawCalls": 1,
+    "triangles": 2,
+    "frames": 29
+  },
+  "title": "NEON BAY 051 — Busan Open World · M2",
+  "webgl2": true,
+  "fleet": {
+    "total": 48,
+    "types": {
+      "0": 10,
+      "1": 9,
+      "2": 10,
+      "3": 10,
+      "4": 9
+    },
+    "distinct": 5,
+    "missing": [],
+    "onRoad": 48,
+    "sample": [
+      {
+        "type": 0,
+        "len": 4.45,
+        "pos": [
+          -1864.3,
+          0.6,
+          116.1
+        ],
+        "visible": true
+      },
+      {
+        "type": 2,
+        "len": 4.96,
+        "pos": [
+          -1821,
+          0.6,
+          64.7
+        ],
+        "visible": true
+      },
+      {
+        "type": 1,
+        "len": 4.82,
+        "pos": [
+          -1734.7,
+          0.6,
+          30.4
+        ],
+        "visible": true
+      },
+      {
+        "type": 3,
+        "len": 4.72,
+        "pos": [
+          -1811.4,
+          0.7,
+          56.1
+        ],
+        "visible": true
+      },
+      {
+        "type": 2,
+        "len": 4.96,
+        "pos": [
+          -1440.2,
+          0.7,
+          81.1
+        ],
+        "visible": false
+      },
+      {
+        "type": 4,
+        "len": 10.8,
+        "pos": [
+          -891.8,
+          0.1,
+          -82.8
+        ],
+        "visible": false
+      },
+      {
+        "type": 3,
+        "len": 4.72,
+        "pos": [
+          -1445.5,
+          0.7,
+          72.5
+        ],
+        "visible": false
+      },
+      {
+        "type": 0,
+        "len": 4.45,
+        "pos": [
+          -1490.6,
+          0.6,
+          -65.6
+        ],
+        "visible": false
+      },
+      {
+        "type": 4,
+        "len": 10.8,
+        "pos": [
+          -1291.3,
+          0,
+          27.6
+        ],
+        "visible": false
+      },
+      {
+        "type": 1,
+        "len": 4.82,
+        "pos": [
+          -1338.6,
+          0.7,
+          -115.7
+        ],
+        "visible": false
+      },
+      {
+        "type": 0,
+        "len": 4.45,
+        "pos": [
+          -1057.1,
+          0.4,
+          90.5
+        ],
+        "visible": false
+      },
+      {
+        "type": 2,
+        "len": 4.96,
+        "pos": [
+          -1154.3,
+          2.4,
+          -215.4
+        ],
+        "visible": false
+      }
+    ]
+  },
+  "fleet_labels": "Fists  ·  Coupe  4 m",
+  "setup": {
+    "type": 0,
+    "dist": 6,
+    "pos": [
+      -1871.9580989484646,
+      122.71800817954103
+    ],
+    "yaw": -0.8628392493030029
+  },
+  "melee_combo": [
+    {
+      "chain": 0,
+      "armed": false,
+      "cool": 0.35
+    },
+    {
+      "chain": 1,
+      "armed": false,
+      "cool": 0.35
+    },
+    {
+      "chain": 2,
+      "armed": false,
+      "cool": 0.55
+    }
+  ],
+  "weapon": {
+    "armed": {
+      "armed": true,
+      "gunVisible": true
+    },
+    "fired": {
+      "kick": 1,
+      "cool": 0.21,
+      "flash": true,
+      "hit": -4.25,
+      "label": "Pistol  ·  Coupe  8 m"
+    }
+  },
+  "ads": {
+    "before": {
+      "ads": false,
+      "zoom": 1,
+      "fov": 62
+    },
+    "after_middle_click": {
+      "ads": true,
+      "zoom": 1,
+      "fov": 42
+    },
+    "wheel_up": {
+      "ads": true,
+      "zoom": 1.25,
+      "fov": 33.6
+    },
+    "wheel_down": {
+      "ads": true,
+      "zoom": 1,
+      "fov": 42
+    }
+  },
+  "pc_nav_display": "none",
+  "render": {
+    "calls": 1,
+    "tris": 2,
+    "textures": 7,
+    "geometries": 32
+  },
+  "fps_swiftshader": 0.3,
+  "console_errors": [],
+  "warning_count": 0
+}
