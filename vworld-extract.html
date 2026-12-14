@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VWorld extractor (NEON BAY 051)</title>
+<style>
+  body{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:14px;margin:0;background:#0f1116;color:#dfe6ff}
+  h3{margin:0 0 8px;font-size:15px;color:#7cf}
+  #st{padding:8px;background:#182033;border-left:3px solid #2c5;border-radius:4px;white-space:pre-wrap;margin:0 0 10px}
+  #log{white-space:pre-wrap;color:#8fa;margin:0}
+  a.dl{display:block;font-size:18px;padding:10px 12px;background:#ffd60a;color:#111;margin:8px 0;border-radius:6px;text-decoration:none;max-width:520px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<h3>VWorld extractor · NEON BAY 051</h3>
+<div id="st">idle — key 없음: URL에 <code>#k=...</code> 를 붙여 주세요</div>
+<pre id="log"></pre>
+<div id="dls"></div>
+<script>
+/* One-off data extractor. The API key is read from the URL fragment (#k=...) and is
+   never part of this file. Sequential requests only, with backoff. */
+const V = {
+  base: 'https://api.vworld.kr/req/data',
+  search: 'https://api.vworld.kr/req/search',
+  domain: 'jane4822-boop.github.io'
+};
+const P = new URLSearchParams(location.hash.slice(1));
+V.key = P.get('k') || '';
+
+const S = { done:false, started:false, requests:0, errors:[], tiles:[], counts:{}, files:[], landmarks:{}, bbox:null, step:null };
+window.__vw = S;
+
+const $st = document.getElementById('st'), $log = document.getElementById('log'), $dls = document.getElementById('dls');
+const setst = s => { $st.textContent = s; };
+const log = s => { $log.textContent = s; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+function tiles(bbox, sx, sy){
+  const out = [], [x0,y0,x1,y1] = bbox;
+  for (let x = x0; x < x1 - 1e-9; x = +(x + sx).toFixed(6)) {
+    for (let y = y0; y < y1 - 1e-9; y = +(y + sy).toFixed(6)) {
+      out.push([x, y, Math.min(+(x + sx).toFixed(6), x1), Math.min(+(y + sy).toFixed(6), y1)]);
+    }
+  }
+  return out;
+}
+
+function roundGeom(g){
+  if (!g || !g.coordinates) return null;
+  const walk = c => (Array.isArray(c[0]) ? c.map(walk) : [r6(c[0]), r6(c[1])]);
+  return { type: g.type, coordinates: walk(g.coordinates) };
+}
+
+async function api(url, tries = 4){
+  for (let a = 0; a < tries; a++){
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      const j = await r.json();
+      S.requests++;
+      const resp = j.response || {};
+      if (resp.status === 'OK' || resp.status === 'NOT_FOUND') return resp;
+      const code = (resp.error || {}).code;
+      S.errors.push({ code, text: (resp.error || {}).text, url });
+      if (code === 'INVALID_RANGE' || code === 'INCORRECT_KEY' || code === 'PARAM_REQUIRED') return resp;
+    } catch (e) {
+      S.errors.push({ err: String(e), url });
+    }
+    await sleep(1200 * (a + 1));
+  }
+  return { status: 'ERROR' };
+}
+
+async function extract(layer, bbox, step, cols, keep, tag){
+  const tl = tiles(bbox, step, step);
+  const seen = new Set();
+  const lines = [];
+  for (let ti = 0; ti < tl.length; ti++){
+    const b = tl[ti];
+    let page = 1, total = 0, got = 0, pages = 0, ok = true;
+    while (page <= 80){
+      const url = `${V.base}?service=data&request=GetFeature&data=${layer}`
+        + `&key=${V.key}&domain=${V.domain}&format=json&crs=EPSG:4326`
+        + `&geometry=true&attribute=true&size=1000&page=${page}`
+        + `&columns=${cols}&geomFilter=BOX(${b.join(',')})`;
+      const resp = await api(url);
+      if (resp.status === 'NOT_FOUND') { ok = true; break; }
+      if (resp.status !== 'OK') { ok = false; break; }
+      total = +(resp.record && resp.record.total || 0);
+      const fs = (resp.result && resp.result.featureCollection && resp.result.featureCollection.features) || [];
+      pages++;
+      for (const f of fs){
+        if (seen.has(f.id)) continue;
+        seen.add(f.id);
+        const p = {};
+        for (const k of keep) if (f.properties && f.properties[k] != null && f.properties[k] !== '') p[k] = f.properties[k];
+        lines.push(JSON.stringify({ i: f.id, g: roundGeom(f.geometry), p }));
+        got++;
+      }
+      setst(`${tag} · 타일 ${ti + 1}/${tl.length} · page ${page} · 누적 ${lines.length}건`);
+      if (fs.length === 0 || page * 1000 >= total) break;
+      page++;
+      await sleep(110);
+    }
+    S.tiles.push({ layer, box: b, total, pages, got, ok });
+    if (!ok) log(`실패 타일 ${layer} ${b.join(',')}`);
+    await sleep(140);
+  }
+  S.counts[layer] = lines.length;
+  return lines;
+}
+
+function dl(name, text){
+  const a = document.createElement('a');
+  a.className = 'dl';
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' }));
+  a.download = name;
+  a.textContent = `⬇ ${name} (${(text.length / 1024 / 1024).toFixed(1)} MB)`;
+  $dls.appendChild(a);
+  S.files.push({ name, bytes: text.length });
+}
+
+(async () => {
+  if (S.started) return;
+  S.started = true;
+  if (!V.key){ setst('NO KEY — URL 목록에 #k=인증키 를 붙여 다시 열어 주세요'); return; }
+  try {
+    const bbox = (P.get('bbox') || '129.09,35.13,129.19,35.18').split(',').map(Number);
+    const step = +(P.get('step') || 0.02);
+    S.bbox = bbox; S.step = step;
+    setst(`시작 · bbox=${bbox.join(',')} · 타일 ${step}°`);
+
+    const spbd = await extract('LT_C_SPBD', bbox, step,
+      'bd_mgt_sn,buld_nm,gro_flo_co,rd_nm,gu', ['bd_mgt_sn','buld_nm','gro_flo_co','rd_nm','gu'], 'SPBD(외곽선)');
+    dl('vw-spbd.ndjson', spbd.join('\n'));
+    log('SPBD 완료 ' + spbd.length + '건');
+
+    const bi = await extract('LT_C_BLDGINFO', bbox, step,
+      'bld_nm,grnd_flr,ugrnd_flr,height,usability,archarea,totalarea,useapr_day',
+      ['bld_nm','grnd_flr','ugrnd_flr','height','usability','archarea','totalarea','useapr_day'], 'BLDGINFO(높이)');
+    dl('vw-bldginfo.ndjson', bi.join('\n'));
+    log('BLDGINFO 완료 ' + bi.length + '건');
+
+    const roads = await extract('LT_L_SPRD', bbox, step, 'rn', ['rn'], 'SPRD(도로)');
+    dl('vw-roads.ndjson', roads.join('\n'));
+
+    for (const q of ['광안대교','광안리해수욕장','마린시티','해운대해수욕장','해운대역','동백섬','누리마루APEC하우스','벡스코','민락수변공원','부산시립미술관']){
+      const u = `${V.search}?service=search&request=search&version=2.0&crs=EPSG:4326&size=3`
+        + `&query=${encodeURIComponent(q)}&type=place&format=json&key=${V.key}&domain=${V.domain}`;
+      try {
+        const j = await (await fetch(u, { cache: 'no-store' })).json();
+        S.requests++;
+        const items = (j.response && j.response.result && j.response.result.items) || [];
+        S.landmarks[q] = items.map(it => ({
+          title: it.title, lon: +(it.point && it.point.x), lat: +(it.point && it.point.y),
+          addr: (it.address && (it.address.road || it.address.parcel)) || ''
+        }));
+      } catch (e) { S.errors.push({ err: String(e), url: u }); }
+      await sleep(120);
+    }
+
+    dl('vw-meta.json', JSON.stringify({
+      bbox, step, tiles: S.tiles, counts: S.counts, errors: S.errors.filter(e => e.code || e.err),
+      requests: S.requests, landmarks: S.landmarks
+    }, null, 1));
+
+    S.done = true;
+    setst(`DONE · 요청 ${S.requests}회 · ` + JSON.stringify(S.counts) + ` · 실패 ${S.tiles.filter(t => !t.ok).length}타일`);
+    log(`완료. 아래 파일을 순서대로 내려받으세요. ${new Date().toISOString()}`);
+  } catch (e) {
+    S.err = String(e);
+    setst('FAIL ' + e);
+  }
+})();
+</script>
+</body>
+</html>
