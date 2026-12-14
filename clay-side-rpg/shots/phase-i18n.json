@@ -1,0 +1,176 @@
+{
+ "checks": [
+  {
+   "name": "i18n ko",
+   "ok": true,
+   "detail": {
+    "lv": "Lv 1",
+    "s1": "회오리",
+    "s2": "충격파",
+    "wave": "웨이브"
+   }
+  },
+  {
+   "name": "runtime language switch (key 2 → en)",
+   "ok": true,
+   "detail": {
+    "hp": "120 / 120",
+    "lv": "Lv 1",
+    "skill1": "Whirl",
+    "skill2": "Shock",
+    "toast": "1 웨이브 · 점토 슬라임"
+   }
+  },
+  {
+   "name": "console clean (ko)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "i18n en",
+   "ok": true,
+   "detail": {
+    "lv": "Lv 1",
+    "s1": "Whirl",
+    "s2": "Shock",
+    "wave": "Wave"
+   }
+  },
+  {
+   "name": "console clean (en)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "i18n ja",
+   "ok": true,
+   "detail": {
+    "lv": "Lv 1",
+    "s1": "つむじ",
+    "s2": "衝撃",
+    "wave": "ウェーブ"
+   }
+  },
+  {
+   "name": "console clean (ja)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "i18n es",
+   "ok": true,
+   "detail": {
+    "lv": "Nv 1",
+    "s1": "Remolino",
+    "s2": "Onda",
+    "wave": "Oleada"
+   }
+  },
+  {
+   "name": "console clean (es)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "i18n pt-BR",
+   "ok": true,
+   "detail": {
+    "lv": "Nv 1",
+    "s1": "Redemoinho",
+    "s2": "Choque",
+    "wave": "Onda"
+   }
+  },
+  {
+   "name": "console clean (pt-BR)",
+   "ok": true,
+   "detail": 0
+  }
+ ],
+ "langs": {
+  "ko": {
+   "want": {
+    "lv": "Lv 1",
+    "s1": "회오리",
+    "s2": "충격파",
+    "wave": "웨이브"
+   },
+   "got": {
+    "lv": "Lv 1",
+    "s1": "회오리",
+    "s2": "충격파",
+    "wave": "웨이브"
+   },
+   "html_lang": "ko",
+   "ok": true
+  },
+  "en": {
+   "want": {
+    "lv": "Lv 1",
+    "s1": "Whirl",
+    "s2": "Shock",
+    "wave": "Wave"
+   },
+   "got": {
+    "lv": "Lv 1",
+    "s1": "Whirl",
+    "s2": "Shock",
+    "wave": "Wave"
+   },
+   "html_lang": "en",
+   "ok": true
+  },
+  "ja": {
+   "want": {
+    "lv": "Lv 1",
+    "s1": "つむじ",
+    "s2": "衝撃",
+    "wave": "ウェーブ"
+   },
+   "got": {
+    "lv": "Lv 1",
+    "s1": "つむじ",
+    "s2": "衝撃",
+    "wave": "ウェーブ"
+   },
+   "html_lang": "ja",
+   "ok": true
+  },
+  "es": {
+   "want": {
+    "lv": "Nv 1",
+    "s1": "Remolino",
+    "s2": "Onda",
+    "wave": "Oleada"
+   },
+   "got": {
+    "lv": "Nv 1",
+    "s1": "Remolino",
+    "s2": "Onda",
+    "wave": "Oleada"
+   },
+   "html_lang": "es",
+   "ok": true
+  },
+  "pt-BR": {
+   "want": {
+    "lv": "Nv 1",
+    "s1": "Redemoinho",
+    "s2": "Choque",
+    "wave": "Onda"
+   },
+   "got": {
+    "lv": "Nv 1",
+    "s1": "Redemoinho",
+    "s2": "Choque",
+    "wave": "Onda"
+   },
+   "html_lang": "pt-BR",
+   "ok": true
+  }
+ },
+ "shots": [
+  "shots/05-i18n-en.png"
+ ],
+ "console_errors": []
+}

@@ -1,0 +1,650 @@
+{
+  "title": "TIDEBLADE: CLAYSIDE",
+  "build": "M1 · 1st MVP",
+  "time": "2026-12-15 02:23:23",
+  "phases": {
+    "shots": {
+      "checks": [
+        {
+          "name": "webgl2 available",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "title constant is GAME_TITLE",
+          "ok": true,
+          "detail": "TIDEBLADE: CLAYSIDE"
+        },
+        {
+          "name": "title screen visible",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "korean locale from ?lang=ko",
+          "ok": true,
+          "detail": "ko"
+        },
+        {
+          "name": "game starts on key press",
+          "ok": true,
+          "detail": "playing"
+        },
+        {
+          "name": "title overlay hidden",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "keyboard move (ArrowRight)",
+          "ok": true,
+          "detail": "x -16.5 -> -14.96"
+        },
+        {
+          "name": "jump leaves the ground",
+          "ok": true,
+          "detail": "peak y=1.42"
+        },
+        {
+          "name": "attack combo lands hits",
+          "ok": true,
+          "detail": "streak=3 kills=1"
+        },
+        {
+          "name": "enemy defeated in combat",
+          "ok": true,
+          "detail": "kills=1 hits=3"
+        },
+        {
+          "name": "whirlwind spends MP + starts cooldown",
+          "ok": true,
+          "detail": "mp 100 -> 75, cd=4.1, state=whirl"
+        },
+        {
+          "name": "shockwave spends MP + starts cooldown",
+          "ok": true,
+          "detail": "mp 80 -> 48, cd=5.4, state=wave"
+        },
+        {
+          "name": "dash moves the hero faster than walking",
+          "ok": true,
+          "detail": "x -14.9 -> -12.24"
+        },
+        {
+          "name": "boss spawns with a full HP bar",
+          "ok": true,
+          "detail": {
+            "hp": 900,
+            "max": 900,
+            "alive": true,
+            "x": -3.24
+          }
+        },
+        {
+          "name": "skills damage the boss",
+          "ok": true,
+          "detail": "boss hp 900 -> 841"
+        },
+        {
+          "name": "auto-hunt toggles on",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "language hotkey 3 → ja",
+          "ok": true,
+          "detail": "ja"
+        },
+        {
+          "name": "time-of-day cycles the pipeline",
+          "ok": true,
+          "detail": "sunset"
+        },
+        {
+          "name": "console errors == 0",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "page exceptions == 0",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "console errors == 0 (full quality)",
+          "ok": true,
+          "detail": null
+        }
+      ],
+      "shots": [
+        "shots/01-title.png",
+        "shots/02-combat.png",
+        "shots/03-skill-boss.png"
+      ],
+      "console_errors": [],
+      "pageerrors": [],
+      "boot": {
+        "phase": "title",
+        "lang": "ko",
+        "title": "TIDEBLADE: CLAYSIDE",
+        "wave": 0,
+        "waveState": "idle",
+        "enemies": 0,
+        "kills": 0,
+        "drops": 0,
+        "auto": false,
+        "fps": 0,
+        "frames": 10,
+        "time": "day",
+        "boss": null,
+        "hero": {
+          "x": -16.5,
+          "y": 0,
+          "onGround": true,
+          "state": "idle",
+          "facing": 1,
+          "hp": 120,
+          "mp": 100,
+          "level": 1,
+          "exp": 0,
+          "combo": 0,
+          "streak": 0,
+          "dashing": false,
+          "cdWhirl": 0,
+          "cdWave": 0,
+          "stT": 0,
+          "cIdx": 0,
+          "aDone": false,
+          "ticks": 0,
+          "pressed": "{\"jump\":false,\"attack\":false,\"skill1\":false,\"skill2\":false,\"dash\":false,\"auto\":false}"
+        },
+        "monsters": [],
+        "errors": 0,
+        "hud": {
+          "hp": "120 / 120",
+          "lv": "Lv 1",
+          "skill1": "회오리",
+          "skill2": "충격파",
+          "toast": ""
+        }
+      },
+      "combat_state": {
+        "wave": 1,
+        "enemies": 5,
+        "kills": 1,
+        "drops": 12
+      },
+      "combo": 3,
+      "boss": {
+        "hp": 841,
+        "max": 900,
+        "alive": true,
+        "x": -3.91
+      },
+      "combat_pose": {
+        "x": -10.5,
+        "y": 0,
+        "onGround": true,
+        "state": "idle",
+        "facing": 1,
+        "hp": 120,
+        "mp": 81,
+        "level": 1,
+        "exp": 0,
+        "combo": 0,
+        "streak": 15,
+        "dashing": false,
+        "cdWhirl": 3.09,
+        "cdWave": 0,
+        "stT": 0.1,
+        "cIdx": 0,
+        "aDone": false,
+        "ticks": 0,
+        "pressed": "{\"jump\":false,\"attack\":false,\"skill1\":false,\"skill2\":false,\"dash\":false,\"auto\":false}"
+      },
+      "boss_pose": {
+        "phase": "playing",
+        "lang": "ko",
+        "title": "TIDEBLADE: CLAYSIDE",
+        "wave": 1,
+        "waveState": "fighting",
+        "enemies": 7,
+        "kills": 0,
+        "drops": 0,
+        "auto": false,
+        "fps": 10,
+        "frames": 108,
+        "time": "day",
+        "boss": {
+          "hp": 789,
+          "max": 900,
+          "alive": true,
+          "x": 21.44
+        },
+        "hero": {
+          "x": 18.8,
+          "y": 0,
+          "onGround": true,
+          "state": "idle",
+          "facing": 1,
+          "hp": 120,
+          "mp": 69,
+          "level": 1,
+          "exp": 0,
+          "combo": 0,
+          "streak": 0,
+          "dashing": false,
+          "cdWhirl": 0.35,
+          "cdWave": 3.79,
+          "stT": 0.902,
+          "cIdx": 0,
+          "aDone": false,
+          "ticks": 0,
+          "pressed": "{\"jump\":false,\"attack\":false,\"skill1\":false,\"skill2\":false,\"dash\":false,\"auto\":false}"
+        },
+        "monsters": [
+          {
+            "type": "slime",
+            "hp": 2,
+            "x": -8.38,
+            "state": "idle"
+          },
+          {
+            "type": "slime",
+            "hp": 4,
+            "x": -6.68,
+            "state": "idle"
+          },
+          {
+            "type": "goblin",
+            "hp": 72,
+            "x": 0.78,
+            "state": "idle"
+          },
+          {
+            "type": "slime",
+            "hp": 58,
+            "x": -16.87,
+            "state": "idle"
+          },
+          {
+            "type": "slime",
+            "hp": 58,
+            "x": -3.87,
+            "state": "idle"
+          },
+          {
+            "type": "slime",
+            "hp": 58,
+            "x": -17.81,
+            "state": "idle"
+          },
+          {
+            "type": "boss",
+            "hp": 789,
+            "x": 21.44,
+            "state": "attack"
+          }
+        ],
+        "errors": 0,
+        "hud": {
+          "hp": "120 / 120",
+          "lv": "Lv 1",
+          "skill1": "회오리",
+          "skill2": "충격파",
+          "toast": "회오리 · MP"
+        }
+      }
+    },
+    "i18n": {
+      "checks": [
+        {
+          "name": "i18n ko",
+          "ok": true,
+          "detail": {
+            "lv": "Lv 1",
+            "s1": "회오리",
+            "s2": "충격파",
+            "wave": "웨이브"
+          }
+        },
+        {
+          "name": "runtime language switch (key 2 → en)",
+          "ok": true,
+          "detail": {
+            "hp": "120 / 120",
+            "lv": "Lv 1",
+            "skill1": "Whirl",
+            "skill2": "Shock",
+            "toast": "1 웨이브 · 점토 슬라임"
+          }
+        },
+        {
+          "name": "console clean (ko)",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "i18n en",
+          "ok": true,
+          "detail": {
+            "lv": "Lv 1",
+            "s1": "Whirl",
+            "s2": "Shock",
+            "wave": "Wave"
+          }
+        },
+        {
+          "name": "console clean (en)",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "i18n ja",
+          "ok": true,
+          "detail": {
+            "lv": "Lv 1",
+            "s1": "つむじ",
+            "s2": "衝撃",
+            "wave": "ウェーブ"
+          }
+        },
+        {
+          "name": "console clean (ja)",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "i18n es",
+          "ok": true,
+          "detail": {
+            "lv": "Nv 1",
+            "s1": "Remolino",
+            "s2": "Onda",
+            "wave": "Oleada"
+          }
+        },
+        {
+          "name": "console clean (es)",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "i18n pt-BR",
+          "ok": true,
+          "detail": {
+            "lv": "Nv 1",
+            "s1": "Redemoinho",
+            "s2": "Choque",
+            "wave": "Onda"
+          }
+        },
+        {
+          "name": "console clean (pt-BR)",
+          "ok": true,
+          "detail": 0
+        }
+      ],
+      "langs": {
+        "ko": {
+          "want": {
+            "lv": "Lv 1",
+            "s1": "회오리",
+            "s2": "충격파",
+            "wave": "웨이브"
+          },
+          "got": {
+            "lv": "Lv 1",
+            "s1": "회오리",
+            "s2": "충격파",
+            "wave": "웨이브"
+          },
+          "html_lang": "ko",
+          "ok": true
+        },
+        "en": {
+          "want": {
+            "lv": "Lv 1",
+            "s1": "Whirl",
+            "s2": "Shock",
+            "wave": "Wave"
+          },
+          "got": {
+            "lv": "Lv 1",
+            "s1": "Whirl",
+            "s2": "Shock",
+            "wave": "Wave"
+          },
+          "html_lang": "en",
+          "ok": true
+        },
+        "ja": {
+          "want": {
+            "lv": "Lv 1",
+            "s1": "つむじ",
+            "s2": "衝撃",
+            "wave": "ウェーブ"
+          },
+          "got": {
+            "lv": "Lv 1",
+            "s1": "つむじ",
+            "s2": "衝撃",
+            "wave": "ウェーブ"
+          },
+          "html_lang": "ja",
+          "ok": true
+        },
+        "es": {
+          "want": {
+            "lv": "Nv 1",
+            "s1": "Remolino",
+            "s2": "Onda",
+            "wave": "Oleada"
+          },
+          "got": {
+            "lv": "Nv 1",
+            "s1": "Remolino",
+            "s2": "Onda",
+            "wave": "Oleada"
+          },
+          "html_lang": "es",
+          "ok": true
+        },
+        "pt-BR": {
+          "want": {
+            "lv": "Nv 1",
+            "s1": "Redemoinho",
+            "s2": "Choque",
+            "wave": "Onda"
+          },
+          "got": {
+            "lv": "Nv 1",
+            "s1": "Redemoinho",
+            "s2": "Choque",
+            "wave": "Onda"
+          },
+          "html_lang": "pt-BR",
+          "ok": true
+        }
+      },
+      "shots": [
+        "shots/05-i18n-en.png"
+      ],
+      "console_errors": []
+    },
+    "mobile": {
+      "checks": [
+        {
+          "name": "virtual pad visible on 844×390",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "touch button present: left",
+          "ok": true,
+          "detail": {
+            "x": 12,
+            "y": 322,
+            "width": 58,
+            "height": 58
+          }
+        },
+        {
+          "name": "touch button present: right",
+          "ok": true,
+          "detail": {
+            "x": 80,
+            "y": 322,
+            "width": 58,
+            "height": 58
+          }
+        },
+        {
+          "name": "touch button present: jump",
+          "ok": true,
+          "detail": {
+            "x": 542,
+            "y": 332,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "name": "touch button present: attack",
+          "ok": true,
+          "detail": {
+            "x": 762,
+            "y": 310,
+            "width": 70,
+            "height": 70
+          }
+        },
+        {
+          "name": "touch button present: skill1",
+          "ok": true,
+          "detail": {
+            "x": 652,
+            "y": 332,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "name": "touch button present: skill2",
+          "ok": true,
+          "detail": {
+            "x": 707,
+            "y": 332,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "name": "touch button present: dash",
+          "ok": true,
+          "detail": {
+            "x": 597,
+            "y": 332,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "name": "touch start",
+          "ok": true,
+          "detail": "playing"
+        },
+        {
+          "name": "touch pad moves the hero",
+          "ok": true,
+          "detail": "x -16.5 -> -12.5"
+        },
+        {
+          "name": "touch jump works",
+          "ok": true,
+          "detail": "peak y=1.62"
+        },
+        {
+          "name": "touch attack lands hits",
+          "ok": true,
+          "detail": "streak=12 kills=3"
+        },
+        {
+          "name": "touch skill spends MP",
+          "ok": true,
+          "detail": "mp 104 -> 78"
+        },
+        {
+          "name": "console errors == 0 (mobile)",
+          "ok": true,
+          "detail": 0
+        }
+      ],
+      "shots": [
+        "shots/04-mobile.png"
+      ],
+      "state": {
+        "phase": "playing",
+        "lang": "ko",
+        "title": "TIDEBLADE: CLAYSIDE",
+        "wave": 1,
+        "waveState": "clear",
+        "enemies": 1,
+        "kills": 4,
+        "drops": 51,
+        "auto": false,
+        "fps": 15,
+        "frames": 108,
+        "time": "day",
+        "boss": null,
+        "hero": {
+          "x": -12.05,
+          "y": 0,
+          "onGround": true,
+          "state": "idle",
+          "facing": 1,
+          "hp": 144,
+          "mp": 108,
+          "level": 3,
+          "exp": 11,
+          "combo": 2,
+          "streak": 15,
+          "dashing": false,
+          "cdWhirl": 3.04,
+          "cdWave": 0,
+          "stT": 0.2,
+          "cIdx": 2,
+          "aDone": true,
+          "ticks": 29,
+          "pressed": "{\"jump\":false,\"attack\":false,\"skill1\":false,\"skill2\":false,\"dash\":false,\"auto\":false}"
+        },
+        "monsters": [
+          {
+            "type": "slime",
+            "hp": -13,
+            "x": -7.98,
+            "state": "dead"
+          }
+        ],
+        "errors": 0,
+        "hud": {
+          "hp": "144 / 144",
+          "lv": "Lv 3",
+          "skill1": "회오리",
+          "skill2": "충격파",
+          "toast": "웨이브 클리어!"
+        }
+      },
+      "console_errors": []
+    }
+  },
+  "screenshots": [
+    "shots/01-title.png",
+    "shots/02-combat.png",
+    "shots/03-skill-boss.png",
+    "shots/05-i18n-en.png",
+    "shots/04-mobile.png"
+  ],
+  "console_errors_total": 0,
+  "ok": true
+}

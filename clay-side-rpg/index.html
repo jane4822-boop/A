@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="application-name" content="TIDEBLADE: CLAYSIDE" />
+<meta name="description" content="TIDEBLADE: CLAYSIDE — 3D clay diorama side-view action RPG (1st MVP)" />
+<meta property="og:title" content="TIDEBLADE: CLAYSIDE" />
+<meta property="og:description" content="3D clay diorama side-view action RPG · 1st MVP" />
+<meta name="theme-color" content="#20334a" />
+<title>TIDEBLADE: CLAYSIDE</title>
+<link rel="stylesheet" href="./src/hud.css" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- ───────────────────────── HUD ───────────────────────── -->
+<div id="hud" aria-hidden="false">
+  <div class="hud-top">
+    <div class="card player">
+      <div class="avatar"><span id="avatar-lv">1</span></div>
+      <div class="col">
+        <div class="name-row">
+          <b id="hero-name">Tideblade</b>
+          <span class="lv" id="hero-lv">Lv 1</span>
+        </div>
+        <div class="bar hp" id="bar-hp"><i></i><span class="t" id="txt-hp">120 / 120</span></div>
+        <div class="bar mp" id="bar-mp"><i></i><span class="t" id="txt-mp">100 / 100</span></div>
+        <div class="bar exp" id="bar-exp"><i></i></div>
+      </div>
+    </div>
+
+    <div class="card wave">
+      <span class="lab" data-i18n="hud.wave">웨이브</span>
+      <b id="wave-num">1 / 3</b>
+      <span class="lab" id="enemy-lab" data-i18n="hud.enemies">남은 적</span>
+      <b id="enemy-num">3</b>
+    </div>
+
+    <div class="hud-actions">
+      <div class="drops" title="drops"><span class="drop-ico"></span><b id="drop-num">0</b></div>
+      <button class="ico-btn" id="btn-time" title="time">☀</button>
+      <button class="ico-btn" id="btn-mute" title="sound">♪</button>
+      <div class="langs" id="langs"></div>
+    </div>
+  </div>
+
+  <div class="boss" id="bossbar" hidden>
+    <span class="boss-name" id="boss-name">CLAY COLOSSUS</span>
+    <div class="bar boss-bar"><i id="boss-fill"></i></div>
+  </div>
+
+  <div class="combo" id="combo" hidden><b id="combo-num">0</b><span data-i18n="msg.combo">콤보</span></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="hud-bottom">
+    <div class="keys" id="keys-hint">
+      <span><kbd>←</kbd><kbd>→</kbd> <em data-i18n="ctl.move">이동</em></span>
+      <span><kbd>Space</kbd> <em data-i18n="ctl.jump">점프</em></span>
+      <span><kbd>J</kbd> <em data-i18n="ctl.attack">공격</em></span>
+      <span><kbd>K</kbd><kbd>L</kbd> <em data-i18n="ctl.skill1">스킬</em></span>
+      <span><kbd>Shift</kbd> <em data-i18n="ctl.dash">대시</em></span>
+      <span><kbd>F</kbd> <em data-i18n="ctl.auto">자동</em></span>
+    </div>
+
+    <div class="skills" id="skills">
+      <div class="skill" data-act="skill1" id="sk-whirl">
+        <div class="cd" id="cd-whirl"></div>
+        <span class="k">K</span>
+        <span class="glyph whirl"></span>
+        <span class="nm" data-i18n="skill.whirl">회오리</span>
+        <span class="cost">26</span>
+      </div>
+      <div class="skill" data-act="skill2" id="sk-wave">
+        <div class="cd" id="cd-wave"></div>
+        <span class="k">L</span>
+        <span class="glyph wave"></span>
+        <span class="nm" data-i18n="skill.wave">충격파</span>
+        <span class="cost">34</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- touch pads (shown on coarse pointers / small landscape screens) -->
+  <div class="pads" id="pads">
+    <div class="dpad">
+      <div class="pad-btn l" data-act="left"><span>◀</span></div>
+      <div class="pad-btn r" data-act="right"><span>▶</span></div>
+    </div>
+    <div class="acts">
+      <div class="pad-btn small" data-act="jump"><span data-i18n="ctl.jump">점프</span></div>
+      <div class="pad-btn small" data-act="dash"><span data-i18n="ctl.dash">대시</span></div>
+      <div class="pad-btn small sk" data-act="skill1"><span data-i18n="skill.whirl">회오리</span></div>
+      <div class="pad-btn small sk" data-act="skill2"><span data-i18n="skill.wave">충격파</span></div>
+      <div class="pad-btn atk" data-act="attack"><span data-i18n="ctl.attack">공격</span></div>
+    </div>
+    <div class="pad-btn auto" id="btn-auto" data-act="auto"><span data-i18n="hud.auto">자동</span></div>
+  </div>
+</div>
+
+<div id="popups"></div>
+<div id="flash"></div>
+
+<!-- ─────────────────────── title screen ─────────────────────── -->
+<div id="title">
+  <div class="title-panel">
+    <div class="tag" data-i18n="title.tag">CLAY DIORAMA ACTION RPG</div>
+    <h1 id="boot-title">TIDEBLADE: CLAYSIDE</h1>
+    <div class="sub" data-i18n="title.subtitle">물결초원 · 1차 MVP</div>
+    <button id="btn-start" class="start"><span data-i18n="title.start">모험 시작</span></button>
+    <div class="ctl-grid">
+      <div><span class="k"><kbd>←</kbd><kbd>→</kbd></span><em data-i18n="ctl.move">이동</em></div>
+      <div><span class="k"><kbd>Space</kbd></span><em data-i18n="ctl.jump">점프</em></div>
+      <div><span class="k"><kbd>J</kbd></span><em data-i18n="ctl.attack">공격</em></div>
+      <div><span class="k"><kbd>K</kbd></span><em data-i18n="ctl.skill1">회오리</em></div>
+      <div><span class="k"><kbd>L</kbd></span><em data-i18n="ctl.skill2">충격파</em></div>
+      <div><span class="k"><kbd>Shift</kbd></span><em data-i18n="ctl.dash">대시</em></div>
+    </div>
+    <div class="title-foot">
+      <div class="langs big" id="langs-title"></div>
+      <span class="built" data-i18n="title.built">render-pipeline 재사용 · WebGL2</span>
+    </div>
+  </div>
+  <div class="hint" id="title-hint" data-i18n="title.hintKey">아무 키나 누르세요</div>
+</div>
+
+<!-- ─────────────────────── result overlay ─────────────────────── -->
+<div id="result" hidden>
+  <div class="result-panel">
+    <div class="res-tag" id="res-tag">M1</div>
+    <h2 id="res-title">Victory</h2>
+    <div class="res-stats">
+      <div><span data-i18n="hud.lv">Lv</span><b id="res-lv">1</b></div>
+      <div><span data-i18n="hud.drops">물방울</span><b id="res-drops">0</b></div>
+      <div><span data-i18n="hud.enemies">남은 적</span><b id="res-kills">0</b></div>
+    </div>
+    <button id="btn-retry" class="start"><span data-i18n="msg.retry">다시 도전</span></button>
+  </div>
+</div>
+
+<noscript>이 페이지는 WebGL2와 JavaScript가 필요합니다.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

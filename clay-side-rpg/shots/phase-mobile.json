@@ -1,0 +1,165 @@
+{
+ "checks": [
+  {
+   "name": "virtual pad visible on 844×390",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "touch button present: left",
+   "ok": true,
+   "detail": {
+    "x": 12,
+    "y": 322,
+    "width": 58,
+    "height": 58
+   }
+  },
+  {
+   "name": "touch button present: right",
+   "ok": true,
+   "detail": {
+    "x": 80,
+    "y": 322,
+    "width": 58,
+    "height": 58
+   }
+  },
+  {
+   "name": "touch button present: jump",
+   "ok": true,
+   "detail": {
+    "x": 542,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch button present: attack",
+   "ok": true,
+   "detail": {
+    "x": 762,
+    "y": 310,
+    "width": 70,
+    "height": 70
+   }
+  },
+  {
+   "name": "touch button present: skill1",
+   "ok": true,
+   "detail": {
+    "x": 652,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch button present: skill2",
+   "ok": true,
+   "detail": {
+    "x": 707,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch button present: dash",
+   "ok": true,
+   "detail": {
+    "x": 597,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch start",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "touch pad moves the hero",
+   "ok": true,
+   "detail": "x -16.5 -> -12.5"
+  },
+  {
+   "name": "touch jump works",
+   "ok": true,
+   "detail": "peak y=1.62"
+  },
+  {
+   "name": "touch attack lands hits",
+   "ok": true,
+   "detail": "streak=12 kills=3"
+  },
+  {
+   "name": "touch skill spends MP",
+   "ok": true,
+   "detail": "mp 104 -> 78"
+  },
+  {
+   "name": "console errors == 0 (mobile)",
+   "ok": true,
+   "detail": 0
+  }
+ ],
+ "shots": [
+  "shots/04-mobile.png"
+ ],
+ "state": {
+  "phase": "playing",
+  "lang": "ko",
+  "title": "TIDEBLADE: CLAYSIDE",
+  "wave": 1,
+  "waveState": "clear",
+  "enemies": 1,
+  "kills": 4,
+  "drops": 51,
+  "auto": false,
+  "fps": 15,
+  "frames": 108,
+  "time": "day",
+  "boss": null,
+  "hero": {
+   "x": -12.05,
+   "y": 0,
+   "onGround": true,
+   "state": "idle",
+   "facing": 1,
+   "hp": 144,
+   "mp": 108,
+   "level": 3,
+   "exp": 11,
+   "combo": 2,
+   "streak": 15,
+   "dashing": false,
+   "cdWhirl": 3.04,
+   "cdWave": 0,
+   "stT": 0.2,
+   "cIdx": 2,
+   "aDone": true,
+   "ticks": 29,
+   "pressed": "{\"jump\":false,\"attack\":false,\"skill1\":false,\"skill2\":false,\"dash\":false,\"auto\":false}"
+  },
+  "monsters": [
+   {
+    "type": "slime",
+    "hp": -13,
+    "x": -7.98,
+    "state": "dead"
+   }
+  ],
+  "errors": 0,
+  "hud": {
+   "hp": "144 / 144",
+   "lv": "Lv 3",
+   "skill1": "회오리",
+   "skill2": "충격파",
+   "toast": "웨이브 클리어!"
+  }
+ },
+ "console_errors": []
+}
