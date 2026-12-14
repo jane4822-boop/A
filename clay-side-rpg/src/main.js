@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import { RenderPipeline } from '../render-pipeline/index.js';
-import { GAME_TITLE, TUNE, WAVES, STAGE } from './config.js';
+import { GAME_TITLE, TUNE, WAVES, STAGE, syncLandscape, getViewportSize } from './config.js';
 import { initLang, setLang as setI18nLang, t, getLang, applyStatic } from './i18n.js';
 import { buildWorld } from './world.js';
 import { Hero } from './hero.js';
@@ -66,11 +66,12 @@ class Game {
 
   /* ───────────────────────────── setup ───────────────────────────── */
   _initRenderer() {
+    const vp = syncLandscape();
     const r = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, powerPreference: 'high-performance' });
     const pr = this.softGL ? 0.7 : Math.min(window.devicePixelRatio || 1, 1.5);
     this.pixelRatio = pr;
     r.setPixelRatio(pr);
-    r.setSize(window.innerWidth, window.innerHeight, false);
+    r.setSize(vp.w, vp.h, false);
     r.shadowMap.enabled = !this.softGL;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.toneMapping = THREE.NoToneMapping;
@@ -78,7 +79,7 @@ class Game {
     this.renderer = r;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.4, 26000);
+    this.camera = new THREE.PerspectiveCamera(42, vp.w / vp.h, 0.4, 26000);
     this.camera.position.set(-12, 2.95, 11.8);
     this.camera.lookAt(-12, 1.7, 0);
   }
@@ -104,8 +105,9 @@ class Game {
       iblResolution: lowQ ? 64 : 128,
       samples: lowQ ? 0 : 4,
     });
+    const vp = getViewportSize();
     this.rp = rp;
-    rp.setSize(window.innerWidth, window.innerHeight, this.pixelRatio);
+    rp.setSize(vp.w, vp.h, this.pixelRatio);
     rp.register(this.world.root);
 
     // the pipeline's sun doubles as the shadow caster (soft clay shadows)
@@ -151,6 +153,8 @@ class Game {
 
   _bindEvents() {
     window.addEventListener('resize', () => this._resize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this._resize(), 60));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => this._resize());
     window.addEventListener('error', (e) => this.errors.push(String(e.message)));
     window.addEventListener('unhandledrejection', (e) => this.errors.push(String(e.reason)));
     window.addEventListener('keydown', (e) => {
@@ -168,16 +172,22 @@ class Game {
   }
 
   _resize() {
-    const w = window.innerWidth, h = window.innerHeight;
-    this.camera.aspect = w / h;
+    const vp = syncLandscape();
+    this.camera.aspect = vp.w / vp.h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h, false);
-    this.rp.setSize(w, h, this.pixelRatio);
+    this.renderer.setSize(vp.w, vp.h, false);
+    this.rp.setSize(vp.w, vp.h, this.pixelRatio);
   }
 
   /* ───────────────────────────── flow ───────────────────────────── */
   start() {
     if (this.phase === 'playing') return;
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    } catch (e) { /* ignore */ }
+    this._resize();
     this.audio.resume();
     this.audio.ui();
     this.phase = 'playing';

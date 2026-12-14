@@ -79,3 +79,36 @@ export const WAVES = [
   { id: 2, key: 'wave.2', spawns: [{ type: 'slime', count: 2 }, { type: 'goblin', count: 2 }] },
   { id: 3, key: 'wave.3', boss: true },
 ];
+
+export function isTouchMobile() {
+  return (typeof window !== 'undefined') && (
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    (navigator.maxTouchPoints > 0 && Math.min(window.innerWidth, window.innerHeight) <= 900)
+  );
+}
+
+export function syncLandscape() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return { w: 1280, h: 720, rotated: false };
+  const w = window.innerWidth, h = window.innerHeight;
+  const force = isTouchMobile() && h > w;
+  const root = document.documentElement;
+  if (force) {
+    root.classList.add('force-landscape');
+    root.style.setProperty('--land-w', `${h}px`);
+    root.style.setProperty('--land-h', `${w}px`);
+    return { w: h, h: w, rotated: true };
+  }
+  root.classList.remove('force-landscape');
+  root.style.removeProperty('--land-w');
+  root.style.removeProperty('--land-h');
+  return { w, h, rotated: false };
+}
+
+export function getViewportSize() {
+  if (typeof window === 'undefined') return { w: 1280, h: 720, rotated: false };
+  const w = window.innerWidth, h = window.innerHeight;
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('force-landscape') && h > w) {
+    return { w: h, h: w, rotated: true };
+  }
+  return { w, h, rotated: false };
+}

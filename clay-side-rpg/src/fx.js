@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three';
 import { clayMaterial } from './clay.js';
+import { getViewportSize } from './config.js';
 
 const TMP = new THREE.Vector3();
 
@@ -282,7 +283,7 @@ export class FX {
     }
 
     // damage popups (screen space)
-    const w = window.innerWidth, h = window.innerHeight;
+    const { w, h } = getViewportSize();
     for (let i = this.popups.length - 1; i >= 0; i--) {
       const p = this.popups[i];
       p.life += dt;
