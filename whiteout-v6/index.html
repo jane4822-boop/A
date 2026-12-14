@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>WHITEOUT · 설원 전초기지</title>
+<style>
+@font-face{font-family:A;src:url(a.woff2)}*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#071421;color:white;font:600 16px Arial,"Apple SD Gothic Neo",sans-serif;overflow:hidden;--o:#ff721f;--m:5vw}canvas,#menu,#hud,#touch{position:fixed;inset:0;width:100%;height:100%}[hidden]{display:none!important}#menu{background:linear-gradient(0deg,#030d18db,transparent 23%),linear-gradient(90deg,#03101bc7,transparent 66%),url(key.webp) 66% center/cover}header,footer,aside,button,.row,span{display:flex;align-items:center;gap:14px}header,footer{position:absolute;left:var(--m);right:var(--m);justify-content:space-between}header{top:5%}footer{bottom:5%;border-top:1px solid #cde5ff4a;padding-top:2.6vh;font: bold 14px monospace;letter-spacing:1px}footer svg{color:var(--o)}small{font:13px monospace;color:#b4c7d6}.brand{font:18px A;letter-spacing:2px}.brand svg{height:34px;width:54px}button{font:inherit;cursor:pointer;border:0;background:none;color:white;padding:10px 0;gap:10px}button:hover{color:var(--o)}button:active{transform:scale(.96)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header button,#pause{background:#0414248c;border:1px solid #fff5;width:44px;height:44px;justify-content:center;border-radius:4px}main{position:absolute;left:7.4%;top:49%;transform:translateY(-50%)}label{display:flex;align-items:center;gap:14px;font:bold clamp(13px,1.1vw,18px) monospace;letter-spacing:4px;color:#ff853f}label:before{content:'';width:44px;border-top:3px solid}h1{font:normal min(12.1vw,19vh)/1.15 A;letter-spacing:-.024em;margin:2vh 0 1.6vh -.02em;color:#f5f8fa;mask:url(grit.png) repeat;transform:skew(-5deg)}p{color:#e3edf5;font-size:clamp(16px,1.28vw,22px);margin:0 0 5.6vh;line-height:1.65;text-shadow:0 2px 6px #081822}.primary{background:var(--o);color:#0b151a;justify-content:center;gap:16px;width:clamp(250px,21vw,350px);height:clamp(56px,7.7vh,82px);clip-path:polygon(0 0,100% 0,100% 76%,94% 100%,0 100%);font-weight:900;font-size:clamp(20px,1.65vw,28px);position:relative}.primary:after{content:'';position:absolute;right:12px;top:0;height:100%;width:21px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#531e002a 0 4px,transparent 4px 8px)}.primary:hover{background:#ff944f;color:#111}.row{margin-top:1.8vh;gap:24px}.row i{height:16px;border-right:1px solid #fff5}.row button{font-size:16px}.row svg{color:#c7dae9}
+dialog{background:#0b1a28f7;color:white;border:1px solid #678099;border-top:3px solid var(--o);padding:28px;width:min(430px,94vw);max-height:94dvh;touch-action:pan-y}dialog::backdrop{background:#020c18aa;backdrop-filter:blur(7px)}h2{margin:0 0 20px}dialog div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #fff2}dialog b{color:#ff904d}dialog button{width:100%!important;justify-content:center;margin-top:10px}input{accent-color:var(--o)}
+#hud{pointer-events:none;box-shadow:inset 0 0 13vmin #0011236b;text-shadow:0 2px 5px #123}
+/* ---- 모바일 HUD : 안전영역(safe-area) 기준 재배치, 겹침 없는 클러스터 구조 ---- */
+#touch{pointer-events:none;position:fixed;inset:0;z-index:4}
+#touch *{pointer-events:none}
+#touch button,#touch #pad{pointer-events:auto}
+#pause{pointer-events:auto;position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:40px;height:40px;opacity:.8;z-index:7}
+#touch button{position:absolute;border:1px solid #fff7;border-radius:50%;background:#0314266b;place-content:center;font:700 12px Arial;color:#dbe9f5;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);touch-action:none}
+#touch button:active,#touch button.pressed,#pause.pressed{background:#ff7a2e8c}
+#pad{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:min(30vh,150px);height:min(30vh,150px);display:grid;place-items:center;border-radius:50%;border:1px solid #fff7;background:#0314266b;z-index:5}
+#pad b{width:38%;height:38%;border-radius:50%;background:#fff9;box-shadow:0 0 12px #fff3}
+#touch #fire{width:min(26vh,124px);height:min(26vh,124px);right:calc(12px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));background:#ff752777;border-color:#ffb07a;font:900 14px Arial;letter-spacing:1px}
+#touch #lstack{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom) + min(30vh,150px));display:grid;gap:8px;justify-items:start;z-index:5}
+#touch #rstk{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom) + min(26vh,124px));display:grid;gap:8px;justify-items:end;z-index:5}
+#touch #lstack button,#touch #rstk button{position:static;width:clamp(44px,12.5vh,56px);height:clamp(44px,12.5vh,56px);font-size:11px}
+#touch #det{background:#ac2717c9;border-color:#ff9a86}
+html,body{overscroll-behavior:none}
+html.wom-rot body{transform:translateX(100vw) rotate(90deg);transform-origin:0 0;width:100vh;height:100vw;overflow:hidden}
+html.wom-rot #pause{-webkit-transform:none}
+body{height:100dvh}
+#rotate{position:fixed;inset:0;z-index:60;width:100vw;height:100dvh;max-width:none;max-height:none;min-width:0;margin:0;border:0;padding:20px;background:#03101bf3;color:#e8f2fb;touch-action:none}
+#rotate[open]{display:grid;place-content:center;justify-items:center;gap:10px;text-align:center}
+#rotate::backdrop{background:#020c18}
+#rotate svg{width:72px;height:72px;fill:none;stroke:#ff8b3d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:rotdev 2.4s ease-in-out infinite}
+@keyframes rotdev{0%,22%{transform:rotate(0)}58%,86%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate h2{margin:4px 0 0;font:800 20px Arial;letter-spacing:-.01em}
+#rotate p{margin:0;font:400 13px/1.6 Arial;color:#a9bccd}
+#rotate button{padding:12px 22px;background:#ff721f;color:#0b151a;font-weight:900;border-radius:6px;font-size:15px;gap:8px}
+#rotate button.ghost{background:#16293b;color:#cfe3f2;font-weight:700;font-size:13px;padding:9px 16px}
+@media(max-aspect-ratio:1/1){#menu{background:linear-gradient(0deg,#020f1dfc 6%,#02111f8a 54%,transparent 76%),url(key.webp) 84% top/auto 78% no-repeat}main{top:auto;bottom:14%;transform:none}h1{font-size:19vw}p{font-size:14px;margin-bottom:3vh}footer small{display:none}.brand{font-size:14px}aside{gap:6px}}
+@media(max-height:560px){header{top:3%}footer{bottom:3%;padding-top:1.5vh;font-size:12px}main{left:5%;top:51%}h1{font-size:min(11vw,17vh);margin:1vh 0}p{margin-bottom:3vh;font-size:14px}.primary{height:46px;width:220px}.row{margin-top:1vh}header button{height:36px;width:36px}}
+#touch #fire.pressed{background:#ff7622ce;box-shadow:0 0 20px #ff762277}dialog,dialog div{touch-action:pan-y} 
+
+.choice{display:grid;gap:12px}
+.choice button{margin:0;background:linear-gradient(112deg,#20384d,#102332);display:grid;justify-content:start;text-align:left;border:1px solid #506779;border-left:4px solid #7ef4ff;padding:18px;font-size:21px;gap:7px}
+.choice button:hover,.choice button:focus{border-color:var(--o);background:#253849}
+#versus{border-left-color:var(--o)}.choice small{letter-spacing:2px;color:#aeefff}#versus small,#warning{color:#ff914c}
+em{font:14px Arial;color:#cadae8}
+#pin{font:27px A;letter-spacing:4px;user-select:text}#code{width:67%;font-size:18px;padding:12px;background:#041422;border:1px solid #597185;color:#fff;user-select:text;touch-action:auto}
+#copy,#join{width:auto!important;margin:0;color:#ff9854}#join{background:#294358;padding:12px 25px}#status,#warning{display:block;margin:10px 0;line-height:1.6}
+@media(max-height:520px){dialog{padding:14px 20px}dialog div{padding:5px 0}dialog h2{font-size:20px;margin:0 0 9px}.choice button{padding:10px;gap:4px;font-size:17px}dialog button{margin-top:4px}}
+#touch .slots{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;gap:6px;z-index:5}
+#touch .slots button{position:static;width:auto;min-width:46px;height:clamp(34px,8.5vh,40px);padding:0 10px;border-radius:6px;font-size:12px;color:#cfe0ee}
+#touch .slots .chosen{background:#ff812c;color:#081526;border-color:#ff812c}
+@media(orientation:portrait){#touch .slots{top:calc(56px + env(safe-area-inset-top))}#pad{width:min(24vh,128px);height:min(24vh,128px)}#touch #lstack{bottom:calc(24px + env(safe-area-inset-bottom) + min(24vh,128px))}#touch #fire{width:min(20vh,104px);height:min(20vh,104px)}#touch #rstk{bottom:calc(26px + env(safe-area-inset-bottom) + min(20vh,104px))}}
+</style><body><canvas id="world"></canvas><canvas id="hud" hidden></canvas>
+<div id="menu"><canvas id="storm"></canvas><header><span class="brand"><svg viewBox="0 0 60 36" stroke="none" style="stroke:none"><path fill="white" d="M0 32 19 2l6 10-5 8-1-3-9 15zm15 0L34 2l19 30H42l-8-14-9 14Z"/><path fill="#ff731a" d="m29 32 5-8 5 8z"/></svg>POLAR UNIT</span><aside><button id="sound" aria-label="음향 전환"></button><button id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></aside></header>
+<main><label>OPERATION　/　V5 · AFTERSHOCK</label><h1>WHITEOUT</h1><p>황혼의 전초기지에서 드론을 막거나 친구와 대결하세요.</p>
+<button class="primary" id="start"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>작전 시작</button>
+<section class="row"><button id="guide"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="15" rx="2"/><path d="M5 9h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M5 12h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M8 16h8"/></svg>조작법</button><i></i><button id="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M10 2h4l.6 2.4L17 6l2.5-.6 2 3.5-1.8 2v2.2l1.8 2-2 3.5L17 18l-2.4 1.6L14 22h-4l-.6-2.4L7 18l-2.5.6-2-3.5 1.8-2v-2.2l-1.8-2 2-3.5L7 6l2.4-1.6Z"/></svg>설정</button></section></main>
+<footer><span><svg viewBox="0 0 24 24"><path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>전초기지 07 <small>78°13′ N &nbsp; 15°38′ E</small></span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></svg>최고 기록 <strong id="best">0</strong></span></footer></div>
+<button id="pause" aria-label="일시정지" hidden>Ⅱ</button><div id="touch" hidden><section class="slots"><button id="slot1">소총</button><button id="slot2">로켓</button><button id="slot3">C4</button></section><div id="pad"><b></b></div><div id="lstack"><button id="jump">점프</button><button id="dash">회피</button></div><div id="rstk"><button id="zoom">조준</button><button id="refill">장전</button><button id="det">기폭</button></div><button id="fire">발사</button></div>
+<dialog id="rotate"><svg viewBox="0 0 96 96"><rect x="29" y="13" width="38" height="70" rx="7"/><path d="M12 40Q12 12 40 7M28 2l12 5-6 12"/></svg><h2>가로로 돌려 주세요</h2><p>WHITEOUT 은 가로 화면 기준으로 조작됩니다.<br>가로로 돌리면 조이스틱·사격 버튼이 자동 배치됩니다.</p><button id="land">가로 화면으로 시작</button><button id="force" class="ghost">강제 가로 모드로 바로 플레이</button><button id="pgo" class="ghost">세로 화면으로 계속하기</button></dialog>
+<dialog id="pop"></dialog><script src="bundle.js"></script><script src="upgrade.js"></script><script src="mobile.js"></script></body></html>
