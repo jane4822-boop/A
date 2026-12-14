@@ -1,0 +1,191 @@
+/**
+ * NEON BAY 051 — boot.
+ * Real Busan coordinates (OSM ODbL) + VWorld 건물 실측 + render-pipeline M1.
+ */
+import * as THREE from 'three';
+import { GAME_TITLE, SUBTITLE, WORLD, RENDER } from './config.js';
+import { initI18n, t, getLocale, setLocale, nextLocale } from './i18n.js';
+import { loadWorldData, buildWorld } from './world/osm-world.js';
+import { Player } from './controls.js';
+import { Hud } from './ui/hud.js';
+import { RenderPipeline, TIME_ORDER, TONEMAP_ORDER } from '../render-pipeline/index.js';
+
+/* -------- title constant → every title / meta tag ------------------------ */
+function applyTitle() {
+  window.__GAME_TITLE__ = GAME_TITLE;
+  document.title = `${GAME_TITLE} — ${t('ui.tagline')}`;
+  const set = (sel, attr, value) => {
+    const el = document.querySelector(sel);
+    if (el) el.setAttribute(attr, value);
+  };
+  set('meta[name="application-name"]', 'content', GAME_TITLE);
+  set('meta[name="description"]', 'content', `${GAME_TITLE} — ${t('ui.tagline')}`);
+  set('meta[property="og:title"]', 'content', GAME_TITLE);
+  set('meta[property="og:description"]', 'content', `${GAME_TITLE} — ${t('ui.tagline')}`);
+  set('meta[name="twitter:title"]', 'content', GAME_TITLE);
+  const h1 = document.getElementById('boot-title');
+  if (h1) h1.textContent = GAME_TITLE;
+  const sub = document.getElementById('boot-sub');
+  if (sub) sub.textContent = `${SUBTITLE}`;
+}
+
+const canvas = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, powerPreference: 'high-performance', alpha: false,
+  preserveDrawingBuffer: true, // keeps the last frame readable for capture tools
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, RENDER.pixelRatioCap));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.4, 42000);
+
+const clock = new THREE.Clock();
+let frames = 0;
+let elapsed = 0;
+
+async function boot() {
+  await initI18n();
+  applyTitle();
+  const boot = document.getElementById('boot');
+  const bootStatus = document.getElementById('boot-status');
+  if (bootStatus) bootStatus.textContent = t('ui.loading');
+
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  const pipeline = new RenderPipeline(renderer, scene, camera, {
+    preset: RENDER.preset,
+    tonemap: RENDER.tonemap === 'filmic' ? 2 : 1,
+    exposure: RENDER.exposure,
+  });
+  pipeline.setSize(window.innerWidth, window.innerHeight, renderer.getPixelRatio());
+
+  const data = await loadWorldData(WORLD.dataUrl);
+  const world = buildWorld(data, { extent: WORLD.extent, terrainSegments: WORLD.grid });
+  scene.add(world.root);
+  pipeline.register(world.root);
+  pipeline.onUpdate((p) => world.setEmissive(p.emissive));
+
+  const player = new Player({
+    camera,
+    terrain: world.terrain,
+    domElement: canvas,
+    extent: WORLD.extent,
+    spawn: WORLD.spawn,
+    spawnYaw: WORLD.spawnYaw,
+  });
+
+  let freeCam = false;
+  const hud = new Hud({
+    player,
+    pipeline,
+    onTime: (name) => { pipeline.setPreset(name); hud.refresh(); },
+    onLocale: () => { applyTitle(); hud.refresh(); },
+  });
+
+  const setTime = (name) => {
+    pipeline.setPreset(name);
+    hud.refresh();
+    return pipeline.presetName;
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    switch (e.code) {
+      case 'Digit1': setTime('morning'); break;
+      case 'Digit2': setTime('day'); break;
+      case 'Digit3': setTime('sunset'); break;
+      case 'Digit4': setTime('night'); break;
+      case 'KeyV': player.toggleMode(); hud.refresh(); break;
+      case 'KeyC': player.toggleCamera(); break;
+      case 'KeyT': pipeline.cycleTonemap(); hud.refresh(); break;
+      case 'KeyH': hud.toggleHelp(); break;
+      case 'KeyL': setLocale(nextLocale()).then(() => { applyTitle(); hud.refresh(); }); break;
+      default: break;
+    }
+  });
+
+  function resize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, RENDER.pixelRatioCap));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    pipeline.setSize(w, h, renderer.getPixelRatio());
+  }
+  window.addEventListener('resize', resize);
+
+  /* debug surface used by the headless verification harness */
+  const debug = {
+    ready: true,
+    state: () => ({
+      title: document.title,
+      locale: getLocale(),
+      time: pipeline.presetName,
+      tonemap: pipeline.tonemapLabel,
+      exposure: +pipeline.params.exposure.toFixed(2),
+      sunDir: { x: +pipeline.sun.sunDir.x.toFixed(3), y: +pipeline.sun.sunDir.y.toFixed(3), z: +pipeline.sun.sunDir.z.toFixed(3) },
+      iblGenerations: pipeline.stats.generations,
+      iblLastMs: pipeline.stats.lastGenerationMs,
+      player: player.state(),
+      world: world.stats,
+      drawCalls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      frames,
+    }),
+    setTime: (name) => { pipeline.setPreset(name, { animate: false }); hud.refresh(); return pipeline.presetName; },
+    cycleTime: (d) => { pipeline.cycleTime(d); hud.refresh(); return pipeline.presetName; },
+    setTonemap: (mode) => { pipeline.setTonemap(mode); hud.refresh(); return pipeline.tonemapLabel; },
+    placeAt: (x, z, yaw) => { player.teleport(x, z, yaw); return player.state(); },
+    mode: (m) => { player.setMode(m); hud.refresh(); return player.mode; },
+    camera: (m) => { player.camMode = m; return player.camMode; },
+    lang: async (l) => { await setLocale(l); applyTitle(); hud.refresh(); return getLocale(); },
+    aerial: (opts = {}) => {
+      freeCam = true;
+      const p = opts.position ?? [900, 3300, 5200];
+      const target = opts.target ?? [-300, 0, -300];
+      camera.position.set(p[0], p[1], p[2]);
+      camera.lookAt(target[0], target[1], target[2]);
+      camera.fov = opts.fov ?? 56;
+      camera.updateProjectionMatrix();
+      return { position: p, target };
+    },
+    ground: () => {
+      freeCam = false;
+      player.teleport(player.position.x, player.position.z, player.yaw);
+      return player.state();
+    },
+    look: (yaw, pitch) => { player.yaw = yaw; player.pitch = pitch ?? player.pitch; player.update(0.016); return player.state(); },
+    press: (keys) => { keys.forEach((k) => player.keys.add(k)); return [...player.keys]; },
+    release: (keys) => { keys.forEach((k) => player.keys.delete(k)); return [...player.keys]; },
+    step: (dt) => { player.update(dt); return player.state(); },
+    frames: () => frames,
+    fps: () => hud.fps,
+    helpVisible: () => !hud.el.sheet.hidden,
+  };
+
+  window.NB051 = { THREE, renderer, scene, camera, pipeline, player, world, hud, debug, GAME_TITLE, TIME_ORDER, TONEMAP_ORDER };
+
+  if (boot) {
+    boot.classList.add('done');
+    setTimeout(() => boot.remove(), 700);
+  }
+
+  function frame() {
+    const dt = Math.min(0.05, clock.getDelta());
+    elapsed += dt;
+    if (!freeCam) player.update(dt);
+    world.setSeaTime(elapsed);
+    pipeline.update(dt);
+    pipeline.render();
+    hud.update(dt);
+    frames++;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+boot().catch((err) => {
+  console.error('[NEON BAY 051] boot failed', err);
+  const status = document.getElementById('boot-status');
+  if (status) status.textContent = `boot error: ${err.message}`;
+});

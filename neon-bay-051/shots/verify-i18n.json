@@ -1,0 +1,56 @@
+{
+  "console": [],
+  "errors": [],
+  "locales": {
+    "ko": {
+      "locale": "ko",
+      "htmlLang": "ko",
+      "title": "NEON BAY 051 — 부산 오픈월드 · M1",
+      "sunset": "노을",
+      "place": "위치",
+      "attribution": "지도 데이터 © OpenStreetMap contributors (ODbL 1.0) · 건물 실측 VWorld",
+      "time": "day"
+    },
+    "en": {
+      "locale": "en",
+      "htmlLang": "en",
+      "title": "NEON BAY 051 — Busan Open World · M1",
+      "sunset": "Sunset",
+      "place": "Location",
+      "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0) · building survey VWorld",
+      "time": "day"
+    },
+    "ja": {
+      "locale": "ja",
+      "htmlLang": "ja",
+      "title": "NEON BAY 051 — 釜山オープンワールド · M1",
+      "sunset": "夕焼け",
+      "place": "現在地",
+      "attribution": "地図データ © OpenStreetMap contributors (ODbL 1.0) · 建物実測 VWorld",
+      "time": "day"
+    },
+    "es": {
+      "locale": "es",
+      "htmlLang": "es",
+      "title": "NEON BAY 051 — Mundo abierto de Busan · M1",
+      "sunset": "Atardecer",
+      "place": "Ubicación",
+      "attribution": "Datos de mapa © OpenStreetMap contributors (ODbL 1.0) · edificios VWorld",
+      "time": "day"
+    },
+    "pt-BR": {
+      "locale": "pt-BR",
+      "htmlLang": "pt-BR",
+      "title": "NEON BAY 051 — Mundo aberto de Busan · M1",
+      "sunset": "Pôr do sol",
+      "place": "Local",
+      "attribution": "Dados de mapa © OpenStreetMap contributors (ODbL 1.0) · edifícios VWorld",
+      "time": "day"
+    }
+  },
+  "toggle": {
+    "before": "pt-BR",
+    "after": "ko"
+  },
+  "ok": true
+}

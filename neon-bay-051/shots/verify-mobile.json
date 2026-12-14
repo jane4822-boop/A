@@ -1,0 +1,42 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "shots/mobile-landscape.png",
+    "shots/mobile-night.png"
+  ],
+  "boot": {
+    "mode": "walk",
+    "camMode": "third",
+    "pos": {
+      "x": -1860,
+      "y": 2.1,
+      "z": 120
+    },
+    "yaw": -1.35,
+    "pitch": -0.04,
+    "speed": 0,
+    "kmh": 0,
+    "pointerLocked": false,
+    "mobile": true
+  },
+  "stick": {
+    "before": {
+      "x": -1860,
+      "y": 2.1,
+      "z": 120
+    },
+    "after": {
+      "x": -1853.1,
+      "y": 2.2,
+      "z": 118.4
+    },
+    "moved_m": 8.5
+  },
+  "look": {
+    "yaw_before": -1.35,
+    "yaw_after": -1.68,
+    "delta": 0.33
+  },
+  "hud_time": "night"
+}

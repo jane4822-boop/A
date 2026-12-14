@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="application-name" content="NEON BAY 051" />
+<meta name="description" content="NEON BAY 051 — Busan Open World · M1" />
+<meta property="og:title" content="NEON BAY 051" />
+<meta property="og:description" content="NEON BAY 051 — Busan Open World · M1" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NEON BAY 051" />
+<meta name="theme-color" content="#05070c" />
+<title>NEON BAY 051</title>
+<link rel="stylesheet" href="./src/ui/hud.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-eyebrow">BUSAN · OPEN WORLD · M1</div>
+    <h1 id="boot-title">NEON BAY 051</h1>
+    <div class="boot-sub" id="boot-sub">Busan Open World · M1</div>
+    <div class="boot-bar"><span></span></div>
+    <div class="boot-status" id="boot-status">월드 데이터 불러오는 중…</div>
+    <div class="boot-attribution">지도 데이터 © OpenStreetMap contributors (ODbL 1.0) · 건물 실측 VWorld</div>
+  </div>
+</div>
+
+<div id="hud"></div>
+
+<noscript>이 페이지는 WebGL2 JavaScript가 필요합니다.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

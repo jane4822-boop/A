@@ -1,0 +1,11 @@
+{
+  "buildings": 29346,
+  "roads_osm": 5040,
+  "roads_vworld_extra": 503,
+  "roads_vworld_deduped": 2159,
+  "coast_segments": 27,
+  "bridges": 18,
+  "landmarks": 9,
+  "json_bytes": 1747674,
+  "roads_total": 5543
+}

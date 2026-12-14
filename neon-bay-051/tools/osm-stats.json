@@ -1,0 +1,13 @@
+{
+  "ways": 3905330,
+  "coast_ways": 27,
+  "road_ways": 5040,
+  "bridge_ways": 61,
+  "building_ways": 13697,
+  "buildings_kept": 13697,
+  "coast_segments": 27,
+  "roads": 5040,
+  "bridges": 61,
+  "labels": 12,
+  "json_bytes": 973626
+}
