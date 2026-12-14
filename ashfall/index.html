@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0d0e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>ASHFALL — Meridian / Survival</title>
+<link rel="stylesheet" href="css/hud.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="ASHFALL 3D zombie survival"></canvas>
+
+  <!-- ============ in-game HUD ============ -->
+  <div id="hud" class="hud" aria-hidden="false">
+    <div id="damage-overlay" class="damage-overlay"></div>
+    <div id="grade-overlay" class="grade-overlay"></div>
+
+    <div class="hud-top-left">
+      <div class="panel health-panel">
+        <div class="panel-label"><span data-i18n="health">체력</span><span id="health-value">100</span></div>
+        <div class="health-bar"><div id="health-fill" class="health-fill"></div>
+          <div class="health-ticks"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="status-row"><span id="status-text" class="status-text"></span></div>
+      </div>
+    </div>
+
+    <div class="hud-top-center">
+      <div class="wave-block">
+        <div class="wave-label"><span data-i18n="wave">웨이브</span> <b id="wave-num">1</b></div>
+        <div class="wave-enemies"><span id="wave-remain">0</span> <span data-i18n="remaining">잔존</span></div>
+        <div class="wave-track"><div id="wave-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="score-block">
+        <div class="score-line"><span data-i18n="score">점수</span> <b id="score-value">0</b></div>
+        <div class="score-line small"><span data-i18n="kills">처치</span> <b id="kills-value">0</b></div>
+      </div>
+      <button id="btn-pause" class="icon-btn" data-ui="1" aria-label="pause">❚❚</button>
+    </div>
+
+    <div id="crosshair" class="crosshair">
+      <span class="ch-line ch-t"></span>
+      <span class="ch-line ch-b"></span>
+      <span class="ch-line ch-l"></span>
+      <span class="ch-line ch-r"></span>
+      <span class="ch-dot"></span>
+      <span id="hitmarker" class="hitmarker"><i></i><i></i></span>
+      <div id="zoom-meter" class="zoom-meter"><i></i><i></i><i></i></div>
+    </div>
+
+    <div id="killfeed" class="killfeed"></div>
+    <div id="dmg-layer" class="dmg-layer"></div>
+    <div id="toast" class="toast"><div class="toast-main"></div><div class="toast-sub"></div></div>
+    <div id="intermission" class="intermission"><div class="int-label"></div><div class="int-timer"></div></div>
+
+    <div class="hud-bottom-right">
+      <div class="panel weapon-panel">
+        <div class="weapon-name" id="weapon-name">AR-6 RIFLE</div>
+        <div class="ammo-line">
+          <span id="ammo-mag" class="ammo-mag">30</span>
+          <span class="ammo-sep">/</span>
+          <span id="ammo-reserve" class="ammo-reserve">210</span>
+        </div>
+        <div id="reload-bar" class="reload-bar"><i></i></div>
+        <div class="weapon-slots">
+          <span class="slot" data-w="rifle">1<i>RIFLE</i></span>
+          <span class="slot" data-w="shotgun">2<i>SG</i></span>
+          <span class="slot" data-w="rocket">3<i>RL</i></span>
+          <span class="slot" data-w="grenade">4<i>Nade</i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-left">
+      <div class="hint-row desktop-hints">
+        <span><b>WASD</b> <i data-i18n="hintMove">이동</i></span>
+        <span><b>WHEEL</b> <i data-i18n="hintAim">줌</i></span>
+        <span><b>R</b> <i data-i18n="hintReload">재장전</i></span>
+        <span><b>G</b> <i data-i18n="hintGrenade">수류탄</i></span>
+        <span><b>SPACE</b> <i>ROLL</i></span>
+      </div>
+    </div>
+
+    <div id="touch-ui" class="touch-ui">
+      <div id="stick-base" class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
+      <div class="touch-right">
+        <button id="btn-fire" class="touch-btn fire" data-ui="1"><span data-i18n="hintFire">발사</span></button>
+        <button id="btn-aim" class="touch-btn small" data-ui="1">ZOOM</button>
+        <button id="btn-reload" class="touch-btn small" data-ui="1" data-i18n="reload">재장전</button>
+        <button id="btn-swap" class="touch-btn small" data-ui="1" data-i18n="hintSwitch">무기</button>
+        <button id="btn-nade" class="touch-btn small" data-ui="1">G</button>
+      </div>
+    </div>
+    <div id="fps" class="fps">60</div>
+  </div>
+
+  <!-- ============ loader ============ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-tag">MERIDIAN / SURVIVAL</div>
+      <div class="loader-title" id="loader-title">ASHFALL</div>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <div class="loader-text" data-i18n="loadingWorld">생존 구역 동기화 중</div>
+    </div>
+  </div>
+
+  <!-- ============ title / menu ============ -->
+  <div id="menu" class="menu hidden">
+    <div class="menu-left">
+      <div class="menu-crumb"><i class="pulse"></i><span id="menu-crumb">MERIDIAN / SURVIVAL</span><em></em></div>
+      <h1 class="menu-title" id="menu-title">ASHFALL</h1>
+      <div class="menu-meta"><span data-i18n="singlePlayer">싱글 플레이어</span><span class="solo" data-i18n="solo">솔로</span></div>
+      <p class="menu-tagline" id="menu-tagline">DEAD AIR · 64 HOURS AFTER THE FALL</p>
+
+      <div class="menu-actions">
+        <button id="btn-start" class="btn btn-primary" data-ui="1"><span data-i18n="start">생존 시작</span><b>▶</b></button>
+        <div class="menu-secondary">
+          <button id="btn-lang" class="btn btn-ghost" data-ui="1"><span data-i18n="language">언어</span><b id="lang-label">한국어</b></button>
+          <button id="btn-sound" class="btn btn-ghost" data-ui="1"><span data-i18n="soundOn">소리</span><b id="sound-label">ON</b></button>
+        </div>
+      </div>
+
+      <div class="menu-manual">
+        <div class="manual-title" data-i18n="howtoTitle">생존 지침</div>
+        <ul id="manual-list"></ul>
+        <div class="manual-mobile" data-i18n="mobile"></div>
+      </div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-stats">
+        <div class="stat"><b id="menu-best">0</b><span data-i18n="score">점수</span></div>
+        <div class="stat"><b id="menu-bestwave">0</b><span data-i18n="wave">웨이브</span></div>
+      </div>
+      <div class="menu-foot">© 2026 ASHFALL · built for MERIDIAN</div>
+    </div>
+  </div>
+
+  <!-- ============ pause ============ -->
+  <div id="pause" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-tag" data-i18n="paused">일시정지</div>
+      <div class="overlay-actions">
+        <button id="btn-resume" class="btn btn-primary" data-ui="1"><span data-i18n="resume">계속하기</span></button>
+        <button id="btn-quit" class="btn btn-ghost" data-ui="1"><span data-i18n="menu">메인 메뉴</span></button>
+      </div>
+      <div class="pause-opts">
+        <label class="opt"><span data-i18n="sens">시점 감도</span><input id="sens-range" type="range" min="0.4" max="2" step="0.05" value="1" /></label>
+        <label class="opt"><span data-i18n="quality">화질</span><button id="btn-quality" class="mini-btn" data-ui="1">HIGH</button></label>
+      </div>
+      <div class="overlay-hint" data-i18n="pausedHint">클릭하여 계속</div>
+    </div>
+  </div>
+
+  <!-- ============ game over ============ -->
+  <div id="gameover" class="overlay hidden">
+    <div class="overlay-card over-card">
+      <div class="overlay-tag failure" data-i18n="gameOver">작전 실패</div>
+      <div class="over-stats">
+        <div class="over-stat"><b id="over-wave">0</b><span data-i18n="wave">웨이브</span></div>
+        <div class="over-stat"><b id="over-kills">0</b><span data-i18n="kills">처치</span></div>
+        <div class="over-stat"><b id="over-score">0</b><span data-i18n="score">점수</span></div>
+      </div>
+      <div class="over-line" id="over-line"></div>
+      <div class="overlay-actions">
+        <button id="btn-again" class="btn btn-primary" data-ui="1"><span data-i18n="again">다시 도전</span></button>
+        <button id="btn-menu" class="btn btn-ghost" data-ui="1"><span data-i18n="menu">메인 메뉴</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate" class="rotate hidden">
+    <div class="rotate-inner">
+      <div class="rotate-icon">▭</div>
+      <div class="rotate-text">가로로 돌려 주세요 · Rotate your device</div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/post.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/props.js"></script>
+<script src="js/zombies.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/player.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
