@@ -91,6 +91,22 @@ async function boot() {
   });
 
   let freeCam = false;
+  const groundNear=camera.near;
+  function resetView(){
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    coast.invalidate();
+    renderer.setRenderTarget(null);
+    renderer.setScissorTest(false);
+    renderer.setViewport(0,0,window.innerWidth,window.innerHeight);
+    const tm=pipeline.tonemap;
+    tm.quadScene.children[0].material=tm.composite;
+    tm.uniforms.motion.value=0;
+    tm.uniforms.planes.value.set(camera.near,camera.far);
+    pipeline.fog.setCamera(camera);
+    pipeline.sky.followCamera(camera);
+    pipeline.clouds.followCamera(camera);
+  }
   const hud = new Hud({
     player,
     pipeline,
@@ -127,6 +143,7 @@ async function boot() {
     const h = window.innerHeight;
     const cap=[.78,1.05,RENDER.pixelRatioCap][level];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap,Math.sqrt([440000,980000,2800000][level]/(w*h))));
+    coast.invalidate();
     pipeline.tonemap.uniforms.quality.value=level;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -169,12 +186,15 @@ async function boot() {
       camera.position.set(p[0], p[1], p[2]);
       camera.lookAt(target[0], target[1], target[2]);
       camera.fov = opts.fov ?? 56;
-      camera.updateProjectionMatrix();
+      camera.near=THREE.MathUtils.clamp((p[1]-550)*.025,groundNear,64);
+      resetView();
       return { position: p, target };
     },
     ground: () => {
       freeCam = false;
-      player.teleport(player.position.x, player.position.z, player.yaw);
+      camera.near=groundNear;
+      player._updateCamera();
+      resetView();
       return player.state();
     },
     look: (yaw, pitch) => { player.yaw = yaw; player.pitch = pitch ?? player.pitch; player.update(0.016); return player.state(); },

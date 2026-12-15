@@ -41,7 +41,7 @@ export const TIME_PRESETS = {
     nightMix: 0, starIntensity: 0, exposure: 1.1,
     lightColor: 0xfff4e7, lightIntensity: 1.3, hemiSky: 0xbcd6f0, hemiGround: 0x3a4046, hemiIntensity: 0.38,
     ambient: 0x5a72a0, groundColor: 0x1c2f3a,
-    fogDensity: 0.0001, fogFalloff: 0.011, fogSunPower: 0.55,
+    fogDensity: 0.000065, fogFalloff: 0.011, fogSunPower: 0.55,
     cloudCoverage: 0.6, cloudOpacity: 0.82, cloudBrightness: 1.0,
     cloudSun: 0xfff4e6, cloudSky: 0xa9c9e8, cloudShadow: 0x8b99ac,
     emissive: 0,

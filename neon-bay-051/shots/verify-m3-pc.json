@@ -1,0 +1,294 @@
+{
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost"
+    },
+    {
+      "type": "log",
+      "text": "THREE.WebGLRenderer: Context Lost."
+    },
+    {
+      "type": "log",
+      "text": "THREE.WebGLRenderer: Context Restored."
+    },
+    {
+      "type": "warning",
+      "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+    },
+    {
+      "type": "warning",
+      "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+    },
+    {
+      "type": "warning",
+      "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+    },
+    {
+      "type": "warning",
+      "text": "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost"
+    },
+    {
+      "type": "log",
+      "text": "THREE.WebGLRenderer: Context Lost."
+    }
+  ],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m3_day.png",
+    "/workspace/browser/neon_bay_m3_sunset.png",
+    "/workspace/browser/neon_bay_m3_blue.png",
+    "/workspace/browser/neon_bay_m3_night.png",
+    "/workspace/browser/neon_bay_m3_night_car.png",
+    "/workspace/browser/neon_bay_m3_night_walk.png"
+  ],
+  "boot": {
+    "quality": "high",
+    "title": "NEON BAY 051 — Busan Open World · M3",
+    "locale": "en",
+    "time": "day",
+    "tonemap": "ACES",
+    "exposure": 1.1,
+    "sunDir": {
+      "x": 0.017,
+      "y": 0.875,
+      "z": 0.485
+    },
+    "iblGenerations": 1,
+    "iblLastMs": 49,
+    "player": {
+      "mode": "walk",
+      "camMode": "third",
+      "pos": {
+        "x": -1860,
+        "y": 2.1,
+        "z": 120
+      },
+      "yaw": -1.35,
+      "pitch": -0.09,
+      "speed": 0,
+      "kmh": 0,
+      "pointerLocked": false,
+      "mobile": false
+    },
+    "world": {
+      "buildings": 29346,
+      "roads": 5543,
+      "coastSegments": 27,
+      "bridges": 18,
+      "terrainVerts": 38809,
+      "bridgeInfo": {
+        "name": "광안대로",
+        "length": 3605,
+        "towers": 2,
+        "cables": 16,
+        "edgeLights": 2
+      },
+      "drawCalls": 5
+    },
+    "drawCalls": 1,
+    "triangles": 2,
+    "frames": 29
+  },
+  "title": "NEON BAY 051 — Busan Open World · M3",
+  "webgl2": true,
+  "features": {
+    "fleet": {
+      "total": 48,
+      "types": {
+        "0": 10,
+        "1": 9,
+        "2": 10,
+        "3": 10,
+        "4": 9
+      }
+    },
+    "roadBound": 48,
+    "hits": false,
+    "controls": [
+      "camera",
+      "terrain",
+      "domElement",
+      "extent",
+      "position",
+      "yaw",
+      "pitch",
+      "zoom",
+      "ads",
+      "mode",
+      "camMode",
+      "speed",
+      "velocity",
+      "keys",
+      "pointerLocked",
+      "touch",
+      "mobile",
+      "enabled",
+      "_onKeyDown",
+      "_onKeyUp",
+      "_onMouseMove",
+      "_onPointerLockChange",
+      "kick",
+      "city"
+    ],
+    "timeOrder": [
+      "morning",
+      "day",
+      "sunset",
+      "blue",
+      "night"
+    ],
+    "tonemaps": [
+      {
+        "id": 1,
+        "name": "ACES"
+      },
+      {
+        "id": 2,
+        "name": "Filmic"
+      },
+      {
+        "id": 0,
+        "name": "Linear"
+      }
+    ],
+    "pipelineVersion": "RenderPipeline"
+  },
+  "preset_day": {
+    "set": "day",
+    "night": 0,
+    "emissive": 0
+  },
+  "preset_sunset": {
+    "set": "sunset",
+    "night": 0.12,
+    "emissive": 0.5
+  },
+  "preset_blue": {
+    "set": "blue",
+    "night": 0.68,
+    "emissive": 1.38
+  },
+  "preset_night": {
+    "set": "night",
+    "night": 1,
+    "emissive": 2.1
+  },
+  "vehicle": {
+    "car": {
+      "carType": 0,
+      "pos": {
+        "x": -1862.3,
+        "y": 2.1,
+        "z": 118.1
+      }
+    },
+    "afterV": {
+      "mode": "car",
+      "camMode": "third",
+      "pos": {
+        "x": -1864.3,
+        "y": 1.6,
+        "z": 116.1
+      },
+      "yaw": -1.437,
+      "pitch": -0.12,
+      "speed": 0,
+      "kmh": 0,
+      "pointerLocked": false,
+      "mobile": false
+    }
+  },
+  "drive": {
+    "kmh": 8.6,
+    "speed": 2.4
+  },
+  "aerial_day": {
+    "p": [
+      900,
+      3300,
+      5200
+    ],
+    "y": 3300
+  },
+  "shot_failures": [
+    {
+      "name": "neon_bay_m3_aerial_day",
+      "error": "blank frame (31618 bytes)"
+    },
+    {
+      "name": "neon_bay_m3_aerial_sunset",
+      "error": "blank frame (32128 bytes)"
+    },
+    {
+      "name": "neon_bay_m3_aerial_night",
+      "error": "blank frame (32086 bytes)"
+    }
+  ],
+  "aerial_sunset": {
+    "p": [
+      900,
+      3300,
+      5200
+    ],
+    "y": 3300
+  },
+  "aerial_night": {
+    "p": [
+      900,
+      3300,
+      5200
+    ],
+    "y": 3300
+  },
+  "final": {
+    "quality": "medium",
+    "title": "NEON BAY 051 — Busan Open World · M3",
+    "locale": "en",
+    "time": "night",
+    "tonemap": "ACES",
+    "exposure": 1.45,
+    "sunDir": {
+      "x": -0.597,
+      "y": -0.242,
+      "z": -0.765
+    },
+    "iblGenerations": 9,
+    "iblLastMs": 1,
+    "player": {
+      "mode": "walk",
+      "camMode": "first",
+      "pos": {
+        "x": -1863.9,
+        "y": 2.1,
+        "z": 114.1
+      },
+      "yaw": -1.437,
+      "pitch": -0.12,
+      "speed": 0,
+      "kmh": 0,
+      "pointerLocked": false,
+      "mobile": false
+    },
+    "world": {
+      "buildings": 29346,
+      "roads": 5543,
+      "coastSegments": 27,
+      "bridges": 18,
+      "terrainVerts": 38809,
+      "bridgeInfo": {
+        "name": "광안대로",
+        "length": 3605,
+        "towers": 2,
+        "cables": 16,
+        "edgeLights": 2
+      },
+      "drawCalls": 5
+    },
+    "drawCalls": 1,
+    "triangles": 2,
+    "frames": 1415
+  },
+  "fpsSample": 60,
+  "errorCount": 0
+}

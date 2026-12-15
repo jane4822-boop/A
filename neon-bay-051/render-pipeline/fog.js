@@ -52,22 +52,17 @@ ${air}
 vec3 rpApplyHeightFog(vec3 color, vec3 worldPos) {
   vec3  toP   = worldPos - uRPFogCamPos;
   float dist  = length(toP);
-  float dy    = dist > 0.0001 ? toP.y / dist : 0.0;
-  float k     = max(uRPFogFalloff, 0.00001);
-  float base  = uRPFogDensity * exp(-k * (uRPFogCamPos.y - uRPFogBase));
-  float tau;
-  if (abs(k * dy) > 0.0005) {
-    tau = base * (1.0 - exp(-k * dy * dist)) / (k * dy);
-  } else {
-    tau = base * dist;
-  }
-  tau = min(tau, uRPFogMax);
-  float f = 1.0 - exp(-tau);
-
-  // forward scattering: fog lit by the sun when looking toward it
-  vec3  viewDir = -toP / max(dist, 0.0001);
-  float mu      = max(dot(viewDir, uRPFogSunDir), 0.0);
-  vec3  fogCol = airLight(-viewDir,uRPFogSunDir,uRPFogSunColor,bayNight);
+  // Integrate from the lower endpoint to avoid exponential overflow.
+  float k=max(uRPFogFalloff,.00001);
+  float a=max(0.,uRPFogCamPos.y-uRPFogBase);
+  float b=max(0.,worldPos.y-uRPFogBase);
+  float h=k*abs(a-b);
+  float integral=exp(-k*min(a,b))*(h<.001?1.-.5*h:(1.-exp(-h))/max(.001,h));
+  float tau=min(uRPFogDensity*dist*integral,uRPFogMax);
+  float f=1.-exp(-tau);
+  float noon=smoothstep(.22,.72,uRPFogSunDir.y)*(1.-bayNight);
+  vec3 fogCol=airLight(toP/max(dist,.0001),uRPFogSunDir,uRPFogSunColor,bayNight);
+  fogCol=mix(fogCol,vec3(.036,.074,.158),noon*.96);
   return mix(color, fogCol, f);
 }
 `;

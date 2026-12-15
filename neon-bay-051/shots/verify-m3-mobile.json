@@ -1,0 +1,62 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m3_mobile_day.png",
+    "/workspace/browser/neon_bay_m3_mobile_night.png"
+  ],
+  "boot": {
+    "quality": "medium",
+    "title": "NEON BAY 051 — Busan Open World · M3",
+    "locale": "en",
+    "time": "day",
+    "tonemap": "ACES",
+    "exposure": 1.1,
+    "sunDir": {
+      "x": 0.017,
+      "y": 0.875,
+      "z": 0.485
+    },
+    "iblGenerations": 1,
+    "iblLastMs": 47,
+    "player": {
+      "mode": "walk",
+      "camMode": "third",
+      "pos": {
+        "x": -1860,
+        "y": 2.1,
+        "z": 120
+      },
+      "yaw": -1.35,
+      "pitch": -0.09,
+      "speed": 0,
+      "kmh": 0,
+      "pointerLocked": false,
+      "mobile": true
+    },
+    "world": {
+      "buildings": 29346,
+      "roads": 5543,
+      "coastSegments": 27,
+      "bridges": 18,
+      "terrainVerts": 38809,
+      "bridgeInfo": {
+        "name": "광안대로",
+        "length": 3605,
+        "towers": 2,
+        "cables": 16,
+        "edgeLights": 2
+      },
+      "drawCalls": 5
+    },
+    "drawCalls": 1,
+    "triangles": 2,
+    "frames": 30
+  },
+  "overlap": {
+    "count": 16,
+    "overlaps": [],
+    "outside": []
+  },
+  "errorCount": 0
+}

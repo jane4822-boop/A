@@ -130,7 +130,10 @@ void main() {
   vec3 below = mix(uGroundColor, uNightHorizon, uNightMix);
   color = mix(color, below, 1.0-smoothstep(-0.08, 0.004, up));
 
-  color=mix(airLight(dir,uSunDir,uSunColor,uNightMix),color,.72*smoothstep(.0,.32,abs(dir.y))+.25*pow(max(dot(dir,uSunDir),0.),512.));
+  float noon=smoothstep(.22,.72,uSunDir.y)*(1.-uNightMix);
+  float diskMask=pow(clamp(dot(dir,uSunDir),0.,1.),512.);
+  float blend=mix(1.-.72*smoothstep(.0,.32,abs(dir.y))-.25*diskMask,.018*(1.-diskMask),noon);
+  color=mix(color,airLight(dir,uSunDir,uSunColor,uNightMix),blend);
   gl_FragColor = vec4(max(color, vec3(0.0)) * uExposure, 1.0);
 }
 `;

@@ -29,7 +29,8 @@ vec3 bayWall(vec3 base,vec3 P,vec3 N){
  float F=.13+.87*pow(1.-clamp(dot(N,V),0.,1.),4.);
  float sun=pow(max(0.,dot(R,uRPFogSunDir)),390.)*(1.-bayNight);
  vec3 glass=env*F+uRPFogSunColor*sun*3.;
- vec3 farWall=base*.59+glass*.41+vec3(.055,.037,.018)*bayNight;
+ float daylight=smoothstep(.22,.72,uRPFogSunDir.y)*(1.-bayNight);
+ vec3 farWall=base*.59+glass*mix(vec3(.41),vec3(.095,.15,.26),daylight)+vec3(.055,.037,.018)*bayNight;
  if(detail<=0.)return farWall;
  vec2 q=fract(uv),edge=min(q,1.-q);
  float seed=bayHash(floor(uv)+baySeed);
@@ -116,10 +117,13 @@ vec2 wave(vec2 p,vec2 k,float omega){
 }
 void main(){
  vec2 p=P.xz;
+ float footprint=max(length(dFdx(p)),length(dFdy(p)));
+ float range=length(cameraPosition-P);
+ float noon=smoothstep(.22,.72,uRPFogSunDir.y)*(1.-bayNight);
  vec2 swell=wave(p,vec2(.22,.14),1.2)+wave(p,vec2(-.12,.37),1.6);
  vec2 chop=wave(p,vec2(1.7,-2.1),3.4)+wave(p,vec2(3.7,.84),-4.1);
  vec2 capillary=wave(p,vec2(13.,8.),9.)+wave(p,vec2(-21.,27.),-13.);
- vec2 slope=.034*swell+.046*chop+.023*capillary;
+ vec2 slope=(.034*swell+.046*chop+.023*capillary)*(1.-smoothstep(1.,6.,footprint));
  vec3 N=normalize(vec3(slope.x,1.,slope.y));
  vec3 V=normalize(cameraPosition-P),R=reflect(-V,N);
  vec3 sky=airLight(R,uRPFogSunDir,uRPFogSunColor,bayNight);
@@ -127,13 +131,22 @@ void main(){
  vec2 st=.5+.5*clip.xy/max(.01,clip.w)+slope*vec2(.105,.19);
  vec2 edge=min(st,1.-st);
  float valid=mirrorOn*step(.01,clip.w)*smoothstep(0.,.065,min(edge.x,edge.y));
- vec3 reflection=mix(sky,texture(bayMirror,st).rgb,valid*.94);
+ vec3 reflected=sky;
+ if(valid>.001) reflected=mix(sky,texture(bayMirror,st).rgb,valid*.94);
+ vec3 filtered=min(reflected*vec3(.055,.103,.23),vec3(.19,.32,.64));
+ filtered=mix(filtered,vec3(.011,.035,.094),smoothstep(450.,2100.,range)*.94);
+ vec3 reflection=mix(reflected,filtered,noon);
  float F=.0204+.9796*pow(1.-clamp(dot(N,V),0.,1.),5.);
  float spec=clamp(dot(R,uRPFogSunDir),0.,1.);
- vec3 glitter=uRPFogSunColor*(.54*pow(spec,64.)+8.*pow(spec,1100.))*(1.-bayNight);
- vec3 deep=mix(vec3(.009,.105,.15),vec3(.001,.009,.023),bayNight);
- vec3 c=mix(deep*(1.+slope.y*2.),reflection,F)+glitter;
- result=vec4(mix(airLight(-V,uRPFogSunDir,uRPFogSunColor,bayNight),c,exp(-length(cameraPosition-P)*uRPFogDensity)),1.);
+ float fine=(1.-smoothstep(.00045,.006,fwidth(spec)))*(1.-smoothstep(.18,2.,footprint));
+ vec3 glitter=uRPFogSunColor*(.38*pow(spec,54.)+fine*5.*pow(spec,780.))*(1.-bayNight);
+ vec3 deep=mix(vec3(.016,.119,.209),vec3(.001,.009,.023),bayNight);
+ deep=mix(deep,vec3(.013,.034,.091),noon*smoothstep(90.,1800.,range));
+ vec3 c=mix(deep*(1.+slope.y*2.),reflection,max(.34,F))+glitter;
+ float farSea=smoothstep(8000.,34000.,range);
+ vec3 haze=mix(airLight(-V,uRPFogSunDir,uRPFogSunColor,bayNight),vec3(.038,.094,.224),noon);
+ float fog=mix(1.-exp(-range*uRPFogDensity),.025+.97*farSea,noon);
+ result=vec4(mix(c,haze,fog),1.);
 }`;
 
 export class Coast {
@@ -162,6 +175,11 @@ export class Coast {
   this.plane=[new T.Plane(new T.Vector3(0,1,0),-sea.position.y)];
   this.dir=new T.Vector3();
  }
+ invalidate(){
+  this.frame=0;
+  this.u.mirrorOn.value=0;
+  this.u.mirrorVP.value.identity();
+ }
  draw(level){
   const {renderer:r,scene,camera:c,sun,tonemap,sky,fog}=this.rp;
   const {u,cam:m,rt}=this,p=sun.params;
@@ -170,10 +188,13 @@ export class Coast {
   u.bayLights.value=p.emissive;
   u.bayWet.value=.28+.55*Math.min(p.emissive,1);
   tonemap.uniforms.bayNight.value=p.nightMix;
-  u.mirrorOn.value=level>0&&c.position.y>this.sea.position.y?1:0;
-  const stride=level===2?1:p.nightMix>.5?3:4;
-  if(!u.mirrorOn.value||this.frame++%stride)return;
-  const w=Math.min(level===2?896:384,Math.ceil(tonemap.width*.5));
+  if(!level||c.position.y<=this.sea.position.y||c.position.y>550){
+   this.invalidate();
+   return;
+  }
+  const stride=level===2?2:p.nightMix>.5?4:5;
+  if(this.frame++%stride)return;
+  const w=Math.min(level===2?512:320,Math.ceil(tonemap.width*.5));
   rt.setSize(w,Math.max(1,Math.round(w/c.aspect)));
   c.getWorldDirection(this.dir);
   m.position.copy(c.position);
@@ -186,13 +207,13 @@ export class Coast {
   m.projectionMatrixInverse.copy(c.projectionMatrixInverse);
   m.updateMatrixWorld();
   u.mirrorVP.value.multiplyMatrices(m.projectionMatrix,m.matrixWorldInverse);
-  const old=r.clippingPlanes;
+  const old=r.clippingPlanes,previous=r.getRenderTarget();
   try{
    r.clippingPlanes=this.plane;
    fog.setCamera(m);sky.followCamera(m);
-   r.setRenderTarget(rt);r.render(scene,m);
+   r.setRenderTarget(rt);r.render(scene,m);u.mirrorOn.value=1;
   }finally{
-   r.clippingPlanes=old;fog.setCamera(c);sky.followCamera(c);r.setRenderTarget(null);
+   r.clippingPlanes=old;fog.setCamera(c);sky.followCamera(c);r.setRenderTarget(previous);
   }
  }
  dispose(){this.rt.dispose();this.sea.material.dispose()}

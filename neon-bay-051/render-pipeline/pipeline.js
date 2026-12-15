@@ -117,7 +117,7 @@ export class RenderPipeline {
       starIntensity: p.starIntensity,
       ambient: p.ambient.getHex(),
       groundColor: p.groundColor.getHex(),
-      exposure: 1,
+      exposure: 1-.055*THREE.MathUtils.smoothstep(this.sun.sunDir.y,.22,.72),
     });
     this.clouds.setParams({
       sunDir: this.sun.sunDir,

@@ -34,8 +34,7 @@ vec3 readGlow(float d){
  return min(v,vec3(10.))*smoothstep(threshold,threshold+.34,l);
 }
 void main(){
- vec3 glow=.227027*readGlow(0.)+.316216*(readGlow(1.384615)+readGlow(-1.384615))
-          +.070270*(readGlow(3.230769)+readGlow(-3.230769));
+ vec3 glow=.4*readGlow(0.)+.3*(readGlow(1.35)+readGlow(-1.35));
  gl_FragColor=vec4(glow,1.);
 }`;
 
@@ -48,7 +47,8 @@ uniform float uVignette;
 uniform int uMode;
 uniform vec2 uResolution;
 
-uniform sampler2D depthMap,glowMap;
+uniform highp sampler2D depthMap;
+uniform sampler2D glowMap;
 uniform vec2 planes;
 uniform float motion,grainTime,quality,bayNight,focal;
 vec3 viewPoint(vec2 uv){
@@ -58,18 +58,19 @@ vec3 viewPoint(vec2 uv){
 }
 float contact(){
  vec3 p=viewPoint(vUv);
- vec3 n=normalize(cross(dFdx(p),dFdy(p)));
+ vec3 n=cross(dFdx(p),dFdy(p));
+ n*=inversesqrt(max(1e-18,dot(n,n)));
  if(p.z < -140.)return 1.;
  float occ=0.;
  float radius=clamp(.72*focal/-p.z,2.,26.);
- for(int i=0;i<8;i++){
+ for(int i=0;i<4;i++){
   float a=float(i)*2.399963;
   vec2 dir=vec2(cos(a),sin(a));
-  vec3 delta=viewPoint(vUv+dir*radius*(.22+.11*float(i))/uResolution)-p;
+  vec3 delta=viewPoint(vUv+dir*radius*(.26+.22*float(i))/uResolution)-p;
   float dist=max(.001,length(delta));
   occ+=max(0.,dot(n,delta)/dist-.09)*(1.-smoothstep(.12,1.12,dist));
  }
- return 1.-min(.54,occ*.178)*(1.-smoothstep(65.,140.,-p.z));
+ return 1.-min(.54,occ*.32)*(1.-smoothstep(65.,140.,-p.z));
 }
 // Krzysztof Narkowicz ACES fit
 vec3 aces(vec3 x) {
@@ -97,7 +98,7 @@ vec3 linearToSRGB(vec3 c) {
 
 void main() {
   vec3 hdr = texture2D(tDiffuse, vUv).rgb;
-  if(quality>.5) hdr*=contact();
+  if(quality>.5 && planes.x<3.) hdr*=contact();
   vec2 ray=vUv-.5;
   float speed=motion*smoothstep(.06,.39,dot(ray,ray));
   if(speed>.001 && quality>.5){
@@ -175,6 +176,7 @@ export class ToneMapper {
     );
     quad.frustumCulled = false;
     this.quadScene.add(quad);
+    this.composite=quad.material;
   }
 
   setSize(width, height, pixelRatio = 1) {
@@ -184,7 +186,7 @@ export class ToneMapper {
     this.width = w;
     this.height = h;
     this.target.setSize(w, h);
-    this.blur.forEach(rt=>rt.setSize(Math.ceil(w/3),Math.ceil(h/3)));
+    this.blur.forEach(rt=>rt.setSize(Math.ceil(w/4),Math.ceil(h/4)));
     this.uniforms.uResolution.value.set(w, h);
     return this;
   }
@@ -218,22 +220,25 @@ export class ToneMapper {
 
   /** Tonemap the HDR target onto the canvas. */
   present() {
-    const quad=this.quadScene.children[0], original=quad.material;
+    const quad=this.quadScene.children[0];
     this.uniforms.grainTime.value=(performance.now()*.007)%100;
-    if(this.uniforms.quality.value>0){
-      const u=this.filter.uniforms;
-      quad.material=this.filter;
-      for(let i=0;i<2;i++){
-        const target=this.blur[i];
-        u.source.value=i?this.blur[0].texture:this.target.texture;
-        u.axis.value.set(i?0:1/target.width,i?1/target.height:0);
-        u.threshold.value=i?-.35:(this.target.texture.type===THREE.UnsignedByteType?.68:1.03-.32*this.uniforms.bayNight.value);
-        this.renderer.setRenderTarget(target);
-        this.renderer.render(this.quadScene,this.quadCamera);
+    try {
+      if(this.uniforms.quality.value>0){
+        const u=this.filter.uniforms;
+        quad.material=this.filter;
+        for(let i=0;i<2;i++){
+          const target=this.blur[i];
+          u.source.value=i?this.blur[0].texture:this.target.texture;
+          u.axis.value.set(i?0:1/target.width,i?1/target.height:0);
+          u.threshold.value=i?-.35:(this.target.texture.type===THREE.UnsignedByteType?.68:1.03-.32*this.uniforms.bayNight.value);
+          this.renderer.setRenderTarget(target);
+          this.renderer.render(this.quadScene,this.quadCamera);
+        }
       }
-      quad.material=original;
+    } finally {
+      quad.material=this.composite;
+      this.renderer.setRenderTarget(null);
     }
-    this.renderer.setRenderTarget(null);
     this.renderer.render(this.quadScene, this.quadCamera);
     return this;
   }
