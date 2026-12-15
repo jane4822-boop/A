@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""TIDEBLADE: CLAYSIDE — headless Chromium (WebGL2 / SwiftShader) verification.
+"""[M1 아카이브] TIDEBLADE: CLAYSIDE — 1차 MVP(웨이브 빌드) 검증 스크립트.
+
+2차 마일스톤(M2)은 웨이브 대신 지역 사냥터·상점·택시 구조라 이 스크립트는 현재 빌드에서
+그대로 통과하지 않습니다. M2 검증은 tools/verify-m2.py 를 쓰세요.
+
+Original docstring:
+TIDEBLADE: CLAYSIDE — headless Chromium (WebGL2 / SwiftShader) verification.
 
 Phases (SwiftShader renders this scene slowly, so each phase opens its own page):
   shots   → 01-title / 02-combat / 03-skill-boss, PC keyboard: move, jump,

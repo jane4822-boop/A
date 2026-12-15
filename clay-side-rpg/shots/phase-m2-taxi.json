@@ -1,0 +1,139 @@
+{
+ "checks": [
+  {
+   "name": "clay taxi panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "taxi",
+    "title": "클레이 택시"
+   }
+  },
+  {
+   "name": "unvisited towns are listed but locked",
+   "ok": true,
+   "detail": "3회 이상 탑승하면 단골 10% 할인\n📍\n물결마을\nLv 1–10 · 현재 위치\n25,000\n—\n🔒\n장난감마을\nLv 15–25 · 미방문 잠금\n3,000\n🔒\n🔒\n항구마을\nLv 30–40 · 미방문 잠금\n8,000\n🔒\n🔒\n화산마을\nLv 46–56 · 미방문 잠금\n15,000\n🔒\n🔒\n밤바다마"
+  },
+  {
+   "name": "unvisited town cannot be ridden to",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "reason": "locked"
+   }
+  },
+  {
+   "name": "only visited towns get a ride button",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "town reached by portal gets recorded",
+   "ok": true,
+   "detail": [
+    "tide-village",
+    "toy-village"
+   ]
+  },
+  {
+   "name": "1-step fare is 3,000",
+   "ok": true,
+   "detail": 3000
+  },
+  {
+   "name": "distant town fare is 25,000",
+   "ok": true,
+   "detail": 25000
+  },
+  {
+   "name": "insufficient drops refuse boarding with the shortfall",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "reason": "poor",
+    "fare": 3000,
+    "short": 2000
+   }
+  },
+  {
+   "name": "refused ride does not move the player",
+   "ok": true,
+   "detail": "tide-village"
+  },
+  {
+   "name": "riding deducts the fare",
+   "ok": true,
+   "detail": 2000
+  },
+  {
+   "name": "taxi arrives at the destination town",
+   "ok": true,
+   "detail": "toy-village"
+  },
+  {
+   "name": "ride counter increments for the regular-rider perk",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "0.8 s slide + arrival (overlay armed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "regular rider gets 10 % off",
+   "ok": true,
+   "detail": 2700
+  },
+  {
+   "name": "return taxi from the last town is 5,000",
+   "ok": true,
+   "detail": 5000
+  },
+  {
+   "name": "village portal lists hunting grounds",
+   "ok": true,
+   "detail": "가 본 곳만 열린다 · 마을 간 이동은 클레이 택시\n🔒\n해변 사냥터\nLv 8–18 · 물결마을 권역 · 미방문\n입장\n🔒\n정글 사냥터\nLv 22–"
+  },
+  {
+   "name": "portal panel only lists the 6 hunting grounds (no towns, no taxi)",
+   "ok": true,
+   "detail": [
+    [
+     "해변 사냥터",
+     "정글 사냥터",
+     "얼음동굴",
+     "바람협곡",
+     "심해 사냥터",
+     "마린시티 상층부"
+    ],
+    false
+   ]
+  },
+  {
+   "name": "village portal enters the hunting ground",
+   "ok": true,
+   "detail": "beach-shore"
+  },
+  {
+   "name": "hunting ground portal returns to town",
+   "ok": true,
+   "detail": "tide-village"
+  },
+  {
+   "name": "console errors == 0 (taxi)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [],
+ "console_errors": [],
+ "pageerrors": [],
+ "data": {
+  "fare1": 3000,
+  "fareStar": 25000,
+  "return": 5000,
+  "discount": 2700
+ },
+ "tolerated_softgl": []
+}

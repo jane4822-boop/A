@@ -1,0 +1,456 @@
+{
+ "checks": [
+  {
+   "name": "virtual pad visible at 844×390",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "touch button present: left",
+   "ok": true,
+   "detail": {
+    "x": 12,
+    "y": 322,
+    "width": 58,
+    "height": 58
+   }
+  },
+  {
+   "name": "touch button present: right",
+   "ok": true,
+   "detail": {
+    "x": 80,
+    "y": 322,
+    "width": 58,
+    "height": 58
+   }
+  },
+  {
+   "name": "touch button present: jump",
+   "ok": true,
+   "detail": {
+    "x": 652,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch button present: dash",
+   "ok": true,
+   "detail": {
+    "x": 707,
+    "y": 332,
+    "width": 48,
+    "height": 48
+   }
+  },
+  {
+   "name": "touch button present: attack",
+   "ok": true,
+   "detail": {
+    "x": 762,
+    "y": 310,
+    "width": 70,
+    "height": 70
+   }
+  },
+  {
+   "name": "touch button present: skill1",
+   "ok": true,
+   "detail": {
+    "x": 738,
+    "y": 260,
+    "width": 44,
+    "height": 44
+   }
+  },
+  {
+   "name": "touch button present: skill2",
+   "ok": true,
+   "detail": {
+    "x": 788,
+    "y": 260,
+    "width": 44,
+    "height": 44
+   }
+  },
+  {
+   "name": "quick bar exposes potion/mana/return/shop/taxi",
+   "ok": true,
+   "detail": [
+    {
+     "q": "potion",
+     "w": 34,
+     "h": 30,
+     "x": 329,
+     "y": 356
+    },
+    {
+     "q": "mana",
+     "w": 34,
+     "h": 30,
+     "x": 367,
+     "y": 356
+    },
+    {
+     "q": "return",
+     "w": 34,
+     "h": 30,
+     "x": 405,
+     "y": 356
+    },
+    {
+     "q": "shop",
+     "w": 34,
+     "h": 30,
+     "x": 443,
+     "y": 356
+    },
+    {
+     "q": "taxi",
+     "w": 34,
+     "h": 30,
+     "x": 481,
+     "y": 356
+    }
+   ]
+  },
+  {
+   "name": "quick bar sits inside the 390 px height",
+   "ok": true,
+   "detail": [
+    {
+     "q": "potion",
+     "w": 34,
+     "h": 30,
+     "x": 329,
+     "y": 356
+    },
+    {
+     "q": "mana",
+     "w": 34,
+     "h": 30,
+     "x": 367,
+     "y": 356
+    },
+    {
+     "q": "return",
+     "w": 34,
+     "h": 30,
+     "x": 405,
+     "y": 356
+    },
+    {
+     "q": "shop",
+     "w": 34,
+     "h": 30,
+     "x": 443,
+     "y": 356
+    },
+    {
+     "q": "taxi",
+     "w": 34,
+     "h": 30,
+     "x": 481,
+     "y": 356
+    }
+   ]
+  },
+  {
+   "name": "touch start",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "name": "touch pad moves the hero",
+   "ok": true,
+   "detail": "x -18 -> -11.77"
+  },
+  {
+   "name": "touch attack lands",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "4 touch skill slots render at 3rd advancement",
+   "ok": true,
+   "detail": [
+    4,
+    [
+     {
+      "w": 44,
+      "h": 44,
+      "y": 260
+     },
+     {
+      "w": 44,
+      "h": 44,
+      "y": 260
+     },
+     {
+      "w": 44,
+      "h": 44,
+      "y": 260
+     },
+     {
+      "w": 44,
+      "h": 44,
+      "y": 260
+     }
+    ]
+   ]
+  },
+  {
+   "name": "touch skill buttons are large enough",
+   "ok": true,
+   "detail": [
+    {
+     "w": 44,
+     "h": 44,
+     "y": 260
+    },
+    {
+     "w": 44,
+     "h": 44,
+     "y": 260
+    },
+    {
+     "w": 44,
+     "h": 44,
+     "y": 260
+    },
+    {
+     "w": 44,
+     "h": 44,
+     "y": 260
+    }
+   ]
+  },
+  {
+   "name": "touch skill spends MP",
+   "ok": true,
+   "detail": [
+    336,
+    311
+   ]
+  },
+  {
+   "name": "4th touch skill slot fires",
+   "ok": true,
+   "detail": {
+    "whirl": 3.7
+   }
+  },
+  {
+   "name": "quick bar opens the town menu",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "village",
+    "title": "마을 메뉴"
+   }
+  },
+  {
+   "name": "touch opens the gear shop",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "equip",
+    "title": "장비상점"
+   }
+  },
+  {
+   "name": "touch purchase works",
+   "ok": true,
+   "detail": [
+    300000,
+    170000,
+    1
+   ]
+  },
+  {
+   "name": "shop panel fits 390 px landscape",
+   "ok": true,
+   "detail": {
+    "top": 23,
+    "bottom": 367,
+    "h": 345,
+    "vw": 844,
+    "vh": 390,
+    "overflow": false
+   }
+  },
+  {
+   "name": "touch closes the panel",
+   "ok": true,
+   "detail": {
+    "open": false,
+    "kind": null,
+    "title": "장비상점"
+   }
+  },
+  {
+   "name": "quick bar opens the taxi",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "taxi",
+    "title": "클레이 택시"
+   }
+  },
+  {
+   "name": "taxi panel fits 390 px landscape",
+   "ok": true,
+   "detail": {
+    "bottom": 359,
+    "vh": 390,
+    "overflow": false
+   }
+  },
+  {
+   "name": "console errors == 0 (mobile)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [
+  "shots/m2-mobile.png"
+ ],
+ "console_errors": [],
+ "pageerrors": [],
+ "tolerated_softgl": [],
+ "state": {
+  "phase": "playing",
+  "lang": "ko",
+  "title": "TIDEBLADE: CLAYSIDE",
+  "build": "M2 · 2nd Milestone",
+  "region": "tide-village",
+  "regionName": "물결마을",
+  "band": [
+   1,
+   10
+  ],
+  "kind": "village",
+  "time": "day",
+  "auto": false,
+  "autoDecay": 1,
+  "fps": 10,
+  "frames": 161,
+  "enemies": 0,
+  "monsters": [],
+  "boss": null,
+  "orbs": 0,
+  "drops_ontheground": 0,
+  "panel": null,
+  "profile": {
+   "drops": 170000,
+   "shells": 0,
+   "level": 60,
+   "exp": 6,
+   "expNext": 28517,
+   "job": "tideblade",
+   "jobName": "물결검사",
+   "rank": 3,
+   "attack": 22,
+   "defense": 5,
+   "maxHp": 838,
+   "items": {
+    "hp1": 5,
+    "mp1": 3,
+    "scroll": 10
+   },
+   "equip": {
+    "weapon": {
+     "tier": 1,
+     "tierId": "train",
+     "enh": 0,
+     "atk": 10
+    },
+    "armor": {
+     "tier": 1,
+     "tierId": "train",
+     "enh": 0,
+     "def": 5
+    }
+   },
+   "bag": [
+    {
+     "slot": "weapon",
+     "tier": 6,
+     "enh": 0
+    }
+   ],
+   "warehouse": {
+    "slots": 20,
+    "used": 0,
+    "items": {},
+    "gear": 0
+   },
+   "pet": false,
+   "petFood": 0,
+   "costume": null,
+   "taxiRides": 0,
+   "visited": [
+    "tide-village"
+   ],
+   "freeJobChange": 1,
+   "skills": [
+    "whirl",
+    "wave",
+    "tidalEdge",
+    "tideGuard"
+   ],
+   "cd": {
+    "whirl": 1.39
+   }
+  },
+  "hero": {
+   "x": -14,
+   "y": 0,
+   "hp": 838,
+   "mp": 332,
+   "maxHp": 838,
+   "maxMp": 336,
+   "state": "idle",
+   "facing": 1,
+   "onGround": true,
+   "streak": 0,
+   "kills": 1,
+   "buff": 0
+  },
+  "errors": 0,
+  "consoleErrors": [],
+  "hud": {
+   "drops": "170000",
+   "shells": "0",
+   "region": "물결마을",
+   "job": "물결검사 3차",
+   "lv": "Lv 60",
+   "toast": "물결마을 입장"
+  },
+  "panels": {
+   "open": false,
+   "kind": null,
+   "title": "클레이 택시"
+  },
+  "regionData": {
+   "npcs": [
+    "smith",
+    "herbalist",
+    "assistant",
+    "keeper",
+    "taxi",
+    "job"
+   ],
+   "portals": [
+    "field"
+   ]
+  },
+  "ui": {
+   "skillSlots": 4,
+   "mobileSkillSlots": 4,
+   "pads": true
+  }
+ }
+}

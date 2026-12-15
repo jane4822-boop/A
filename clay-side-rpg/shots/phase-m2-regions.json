@@ -1,0 +1,669 @@
+{
+ "checks": [
+  {
+   "name": "WORLD_REGIONS has 12 entries",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "6 villages + 6 hunting grounds",
+   "ok": true,
+   "detail": [
+    "village",
+    "field",
+    "village",
+    "field",
+    "village",
+    "field",
+    "village",
+    "field",
+    "village",
+    "field",
+    "village",
+    "field"
+   ]
+  },
+  {
+   "name": "region tide-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "tide-village",
+    "kind": "village",
+    "name": "물결마을",
+    "band": [
+     1,
+     10
+    ],
+    "sky": "day",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region beach-shore (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "beach-shore",
+    "kind": "field",
+    "name": "해변 사냥터",
+    "band": [
+     8,
+     18
+    ],
+    "sky": "morning",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 3,
+    "monsterTypes": [
+     "crab",
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 1572
+   }
+  },
+  {
+   "name": "region toy-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "toy-village",
+    "kind": "village",
+    "name": "장난감마을",
+    "band": [
+     15,
+     25
+    ],
+    "sky": "day",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region jungle-field (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "jungle-field",
+    "kind": "field",
+    "name": "정글 사냥터",
+    "band": [
+     22,
+     32
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "goblin",
+     "vine"
+    ],
+    "boss": true,
+    "bossHp": 3996
+   }
+  },
+  {
+   "name": "region harbor-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "harbor-village",
+    "kind": "village",
+    "name": "항구마을",
+    "band": [
+     30,
+     40
+    ],
+    "sky": "morning",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region ice-cave (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "ice-cave",
+    "kind": "field",
+    "name": "얼음동굴",
+    "band": [
+     38,
+     48
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 3,
+    "monsterTypes": [
+     "frost",
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 6288
+   }
+  },
+  {
+   "name": "region volcano-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "volcano-village",
+    "kind": "village",
+    "name": "화산마을",
+    "band": [
+     46,
+     56
+    ],
+    "sky": "sunset",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region wind-canyon (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "wind-canyon",
+    "kind": "field",
+    "name": "바람협곡",
+    "band": [
+     54,
+     64
+    ],
+    "sky": "sunset",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "goblin",
+     "rock"
+    ],
+    "boss": true,
+    "bossHp": 10332
+   }
+  },
+  {
+   "name": "region nightsea-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "nightsea-village",
+    "kind": "village",
+    "name": "밤바다마을",
+    "band": [
+     62,
+     72
+    ],
+    "sky": "night",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region deep-sea (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "deep-sea",
+    "kind": "field",
+    "name": "심해 사냥터",
+    "band": [
+     70,
+     80
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 12144
+   }
+  },
+  {
+   "name": "region star-village (village) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "star-village",
+    "kind": "village",
+    "name": "별빛마을",
+    "band": [
+     78,
+     88
+    ],
+    "sky": "night",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   }
+  },
+  {
+   "name": "region marine-top (field) builds, named, spawned",
+   "ok": true,
+   "detail": {
+    "id": "marine-top",
+    "kind": "field",
+    "name": "마린시티 상층부",
+    "band": [
+     88,
+     100
+    ],
+    "sky": "sunset",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 1,
+    "monsterTypes": [
+     "goblin"
+    ],
+    "boss": true,
+    "bossHp": 18216
+   }
+  },
+  {
+   "name": "sky preset follows the region theme",
+   "ok": true,
+   "detail": "sunset"
+  },
+  {
+   "name": "12 unique region names",
+   "ok": true,
+   "detail": [
+    "물결마을",
+    "해변 사냥터",
+    "장난감마을",
+    "정글 사냥터",
+    "항구마을",
+    "얼음동굴",
+    "화산마을",
+    "바람협곡",
+    "밤바다마을",
+    "심해 사냥터",
+    "별빛마을",
+    "마린시티 상층부"
+   ]
+  },
+  {
+   "name": "every hunting ground reached boss spawn",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "console errors == 0 (regions)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "12 region swaps leave no page exceptions",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [],
+ "console_errors": [],
+ "pageerrors": [],
+ "data": {
+  "regions": [
+   {
+    "id": "tide-village",
+    "kind": "village",
+    "name": "물결마을",
+    "band": [
+     1,
+     10
+    ],
+    "sky": "day",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "beach-shore",
+    "kind": "field",
+    "name": "해변 사냥터",
+    "band": [
+     8,
+     18
+    ],
+    "sky": "morning",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 3,
+    "monsterTypes": [
+     "crab",
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 1572
+   },
+   {
+    "id": "toy-village",
+    "kind": "village",
+    "name": "장난감마을",
+    "band": [
+     15,
+     25
+    ],
+    "sky": "day",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "jungle-field",
+    "kind": "field",
+    "name": "정글 사냥터",
+    "band": [
+     22,
+     32
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "goblin",
+     "vine"
+    ],
+    "boss": true,
+    "bossHp": 3996
+   },
+   {
+    "id": "harbor-village",
+    "kind": "village",
+    "name": "항구마을",
+    "band": [
+     30,
+     40
+    ],
+    "sky": "morning",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "ice-cave",
+    "kind": "field",
+    "name": "얼음동굴",
+    "band": [
+     38,
+     48
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 3,
+    "monsterTypes": [
+     "frost",
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 6288
+   },
+   {
+    "id": "volcano-village",
+    "kind": "village",
+    "name": "화산마을",
+    "band": [
+     46,
+     56
+    ],
+    "sky": "sunset",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "wind-canyon",
+    "kind": "field",
+    "name": "바람협곡",
+    "band": [
+     54,
+     64
+    ],
+    "sky": "sunset",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "goblin",
+     "rock"
+    ],
+    "boss": true,
+    "bossHp": 10332
+   },
+   {
+    "id": "nightsea-village",
+    "kind": "village",
+    "name": "밤바다마을",
+    "band": [
+     62,
+     72
+    ],
+    "sky": "night",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "deep-sea",
+    "kind": "field",
+    "name": "심해 사냥터",
+    "band": [
+     70,
+     80
+    ],
+    "sky": "day",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 2,
+    "monsterTypes": [
+     "slime"
+    ],
+    "boss": true,
+    "bossHp": 12144
+   },
+   {
+    "id": "star-village",
+    "kind": "village",
+    "name": "별빛마을",
+    "band": [
+     78,
+     88
+    ],
+    "sky": "night",
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ],
+    "ok": true,
+    "monsters": 0
+   },
+   {
+    "id": "marine-top",
+    "kind": "field",
+    "name": "마린시티 상층부",
+    "band": [
+     88,
+     100
+    ],
+    "sky": "sunset",
+    "npcs": [],
+    "portals": [
+     "back",
+     "next"
+    ],
+    "ok": true,
+    "monsters": 1,
+    "monsterTypes": [
+     "goblin"
+    ],
+    "boss": true,
+    "bossHp": 18216
+   }
+  ]
+ },
+ "tolerated_softgl": []
+}

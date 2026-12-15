@@ -1,37 +1,24 @@
 /**
- * monsters.js — clay slimes, goblins and the Clay Colossus.
- * Each monster owns its model, a small AI state machine and a hitbox emitter;
- * the game resolves damage between hitboxes and the hero.
+ * monsters.js — clay critters for every region (§6-2) plus the region boss.
+ *
+ * One body shape per family (slime / goblin / colossus) tinted by the region's
+ * monster colour; the stat block is scaled by the region's level band so the
+ * same slime is a level-3 blob on the beach and a level-74 blob in the deep.
  */
 import * as THREE from 'three';
 import { PALETTE, blob, ball, part, clayMaterial, capsule, cylinder, torus, glowMaterial, shadowDisc } from './clay.js';
-import { TUNE } from './config.js';
+import { MONSTERS, CURVE } from './config.js';
 
-const G = TUNE.hero.gravity;
-
-const BASE = {
-  slime: {
-    hp: 58, speed: 2.3, touch: 9, exp: 26, scale: 0.86, height: 1.05, radius: 0.55,
-    drops: 12, shatter: 12, color: PALETTE.slime,
-  },
-  goblin: {
-    hp: 98, speed: 3.1, touch: 12, exp: 44, scale: 0.95, height: 1.75, radius: 0.6,
-    drops: 22, shatter: 16, color: PALETTE.goblin,
-  },
-  boss: {
-    hp: TUNE.boss.hp, speed: 2.15, touch: TUNE.boss.contact, exp: 420, scale: 1.0, height: 4.3, radius: 1.5,
-    drops: 420, shatter: 40, color: PALETTE.boss,
-  },
-};
+const G = 34;
 
 /* ───────────────────────────── models ───────────────────────────── */
 
-function buildSlime() {
+function buildSlime(color, accent) {
   const g = new THREE.Group();
-  const skin = clayMaterial(PALETTE.slime, { rough: 0.55, emissive: 0.2 });
+  const skin = clayMaterial(color, { rough: 0.55, emissive: 0.2 });
   const body = part(ball(0.58, { squash: 0.86, squashZ: 0.95, lump: 0.03, seed: 3 }), skin, { pos: [0, 0.5, 0] });
   g.add(body);
-  const inner = part(ball(0.34, { squash: 0.8, lump: 0.01 }), clayMaterial(0xc8f2dd, { rough: 0.5, emissive: 0.35 }), { pos: [0, 0.36, 0.22] });
+  const inner = part(ball(0.34, { squash: 0.8, lump: 0.01 }), clayMaterial(accent, { rough: 0.5, emissive: 0.35 }), { pos: [0, 0.36, 0.22] });
   inner.material.transparent = true; inner.material.opacity = 0.55; inner.castShadow = false;
   g.add(inner);
   const eyeMat = clayMaterial(0xffffff, { rough: 0.4, emissive: 0.3 });
@@ -48,28 +35,25 @@ function buildSlime() {
   }
   const mouth = part(torus(0.1, 0.026, { tSeg: 5, rSeg: 14, arc: Math.PI }), pupMat, { pos: [0.48, 0.44, 0], rot: [0, Math.PI / 2, Math.PI] });
   g.add(mouth);
-  // little crown of drips
   for (let i = 0; i < 3; i++) {
     g.add(part(ball(0.1, { lump: 0.02 }), skin, { pos: [-0.1 + i * 0.16, 1.0 + (i % 2) * 0.06, 0.08 * (i - 1)] }));
   }
   return { group: g, body, eyes };
 }
 
-function buildGoblin() {
+function buildGoblin(color, accent) {
   const g = new THREE.Group();
-  const skin = clayMaterial(PALETTE.goblin, { rough: 0.72, emissive: 0.12 });
-  const dark = clayMaterial(PALETTE.goblinDark, { rough: 0.76, emissive: 0.08 });
+  const skin = clayMaterial(color, { rough: 0.72, emissive: 0.12 });
+  const dark = clayMaterial(accent, { rough: 0.76, emissive: 0.08 });
   const cloth = clayMaterial(0x8c5a3c, { rough: 0.78, emissive: 0.08 });
   const body = part(blob(0.34, 0.4, 0.28, { p: 2.8, lump: 0.03, seed: 7, uSeg: 16, vSeg: 12 }), skin, { pos: [0, 0.78, 0] });
   g.add(body);
-  // legs
   const legs = [];
   for (const sx of [0.18, -0.18]) {
     const leg = part(capsule(0.1, 0.24, { lump: 0.01 }), dark, { pos: [sx, 0.3, 0] });
     g.add(leg);
     legs.push(leg);
   }
-  // head
   const head = new THREE.Group();
   head.position.set(0, 1.32, 0);
   g.add(head);
@@ -89,7 +73,6 @@ function buildGoblin() {
     const p = part(ball(0.035, { lump: 0 }), pupMat, { pos: [0.31, 0.06, z] });
     head.add(p);
   }
-  // club arm
   const arm = new THREE.Group();
   arm.position.set(-0.34, 1.02, 0);
   g.add(arm);
@@ -101,18 +84,16 @@ function buildGoblin() {
   club.add(part(ball(0.16, { lump: 0.03 }), clayMaterial(0x6c5238, { rough: 0.8 }), { pos: [0, 0.5, 0] }));
   const armL = part(capsule(0.085, 0.26), skin, { pos: [0.34, 0.86, 0], rot: [0, 0, -0.4] });
   g.add(armL);
-  // loincloth
   g.add(part(blob(0.26, 0.18, 0.22, { p: 3.0, lump: 0.02, seed: 13, uSeg: 12, vSeg: 8 }), cloth, { pos: [0, 0.52, 0] }));
   return { group: g, body, head, legs, arm, armL, club };
 }
 
-function buildBoss() {
+function buildBoss(color) {
   const g = new THREE.Group();
-  const stone = clayMaterial(PALETTE.golem, { rough: 0.84, emissive: 0.12 });
-  const stoneDark = clayMaterial(PALETTE.golemDark, { rough: 0.86, emissive: 0.1 });
+  const stone = clayMaterial(color, { rough: 0.84, emissive: 0.12 });
+  const stoneDark = clayMaterial(new THREE.Color(color).multiplyScalar(0.78).getHex(), { rough: 0.86, emissive: 0.1 });
   const moss = clayMaterial(0x7fa35c, { rough: 0.84, emissive: 0.12 });
   const gold = clayMaterial(PALETTE.gold, { rough: 0.5, emissive: 0.25, metal: 0.2 });
-  // stubby legs
   const legs = [];
   for (const z of [0.62, -0.62]) {
     const leg = new THREE.Group();
@@ -122,15 +103,12 @@ function buildBoss() {
     leg.add(part(blob(0.5, 0.22, 0.46, { p: 3.2, lump: 0.05, seed: 41 + z, uSeg: 14, vSeg: 8 }), stone, { pos: [0.08, -0.62, 0] }));
     legs.push(leg);
   }
-  // hips + chest
   g.add(part(blob(0.95, 0.55, 0.8, { p: 3.6, lump: 0.06, seed: 22, uSeg: 18, vSeg: 12 }), stoneDark, { pos: [0, 1.55, 0] }));
   const body = part(blob(1.15, 1.05, 0.95, { p: 3.8, lump: 0.08, freq: 1.5, seed: 21, uSeg: 26, vSeg: 18 }), stone, { pos: [0, 2.55, 0] });
   g.add(body);
-  // chest plate + core
   g.add(part(blob(0.55, 0.5, 0.18, { p: 4.2, lump: 0.03, seed: 24, uSeg: 12, vSeg: 8 }), stoneDark, { pos: [0.92, 2.6, 0] }));
   const core = part(ball(0.22, { lump: 0.01 }), glowMaterial(0xffd27a, 0.9), { pos: [1.05, 2.6, 0], cast: false });
   g.add(core);
-  // head sunk into the shoulders, single glowing visor
   const head = new THREE.Group();
   head.position.set(0.42, 3.95, 0);
   g.add(head);
@@ -140,12 +118,10 @@ function buildBoss() {
   head.add(visor);
   head.add(part(blob(0.3, 0.16, 0.42, { p: 3.4, lump: 0.04, seed: 25, uSeg: 10, vSeg: 8 }), moss, { pos: [-0.15, 0.36, 0] }));
   head.add(part(blob(0.12, 0.16, 0.42, { p: 3.0, lump: 0.03, seed: 26, uSeg: 8, vSeg: 6 }), gold, { pos: [-0.42, 0.02, 0] }));
-  // shoulders with moss cap
   for (const z of [0.95, -0.95]) {
     g.add(part(blob(0.55, 0.44, 0.48, { p: 3.0, lump: 0.1, freq: 2, seed: 27 + z, uSeg: 14, vSeg: 10 }), stoneDark, { pos: [0, 3.15, z] }));
     g.add(part(blob(0.4, 0.16, 0.36, { p: 2.8, lump: 0.1, freq: 2.6, seed: 31 + z, uSeg: 10, vSeg: 8 }), moss, { pos: [0.02, 3.62, z] }));
   }
-  // arms
   const armR = new THREE.Group();
   armR.position.set(-0.08, 2.9, 1.02);
   g.add(armR);
@@ -156,31 +132,52 @@ function buildBoss() {
   g.add(armL);
   armL.add(part(capsule(0.34, 0.75, { lump: 0.03 }), stone, { pos: [0, -0.55, 0] }));
   armL.add(part(ball(0.52, { lump: 0.06, seed: 35 }), stoneDark, { pos: [0.1, -1.2, 0] }));
-  // rune belt
   g.add(part(torus(0.98, 0.12, { tSeg: 8, rSeg: 26 }), gold, { pos: [0, 1.62, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.85] }));
   return { group: g, body, head, armR, armL, legs, core, visor };
 }
 
-/* ───────────────────────────── monster ───────────────────────────── */
+/** 거미줄/덩굴형은 고블린 리그, 게·해파리는 슬라임 리그를 쓴다. */
+const FAMILY = {
+  slime: 'slime', goblin: 'goblin', crab: 'slime', vine: 'goblin',
+  frost: 'slime', rock: 'goblin', jelly: 'slime', boss: 'boss',
+};
 
+/* ───────────────────────────── monster ───────────────────────────── */
 export class Monster {
-  constructor(type, x, z, game) {
+  /**
+   * @param {string} type  MONSTERS 키
+   * @param {object} o     {level, elite, boss}
+   */
+  constructor(type, x, z, game, o = {}) {
     this.type = type;
-    this.base = BASE[type];
+    this.def = MONSTERS[type] || MONSTERS.slime;
     this.game = game;
+    this.level = Math.max(1, Math.round(o.level ?? 1));
+    this.elite = !!o.elite;
+    this.isBoss = type === 'boss';
     this.x = x;
     this.z = z ?? 0;
     this.y = 0;
     this.vx = 0;
     this.vy = 0;
     this.facing = -1;
-    this.maxHp = this.base.hp * (type === 'boss' ? 1 : 1);
+    const hpBase = this.isBoss
+      ? CURVE.monsterHp(this.level) * this.def.hpMul
+      : CURVE.monsterHp(this.level) * this.def.hpMul;
+    this.maxHp = Math.round(hpBase * (this.elite ? 1.9 : 1));
     this.hp = this.maxHp;
+    this.exp = Math.round(CURVE.monsterExp(this.level) * (this.isBoss ? 14 : 1) * (this.elite ? 2.2 : 1));
+    this.dropValue = Math.round(CURVE.monsterDrops(this.level) * (this.isBoss ? 12 : 1) * (this.elite ? 2.4 : 1));
+    this.speed = this.def.speed * (this.elite ? 0.92 : 1);
+    this.touch = Math.round(9 + this.level * 1.1) * (this.def.touchMul || 1);
+    this.height = this.def.height * (this.elite ? 1.22 : 1);
+    this.radius = this.def.radius * (this.elite ? 1.2 : 1);
     this.state = 'spawn';
     this.stateT = 0;
     this.hits = [];
     this.hitFlash = 0;
     this.hitstun = 0;
+    this.slowT = 0;
     this.dead = false;
     this.deadT = 0;
     this.hopT = 0.4 + Math.random() * 0.5;
@@ -188,58 +185,60 @@ export class Monster {
     this.phase = 0;
     this.onGround = true;
 
-    const rig = type === 'slime' ? buildSlime() : type === 'goblin' ? buildGoblin() : buildBoss();
+    const fam = FAMILY[type] || 'slime';
+    const color = this.def.color;
+    const accent = new THREE.Color(color).offsetHSL(0, 0.05, 0.14).getHex();
+    const rig = fam === 'boss' ? buildBoss(color) : fam === 'goblin' ? buildGoblin(color, accent) : buildSlime(color, accent);
     this.rig = rig;
     this.group = rig.group;
     this.group.position.set(x, 0, this.z);
-    this.shadow = shadowDisc(type === 'boss' ? 1.5 : 0.5, 0.24);
+    this.shadow = shadowDisc(this.isBoss ? 1.5 : 0.5, 0.24);
     this.shadow.position.set(x, 0.02, this.z + 0.05);
     this.game.scene.add(this.group);
     this.game.scene.add(this.shadow);
 
-    // per-monster material copies so each one flashes on its own hit
     this.mats = [];
     const seen = new Map();
-    this.group.traverse((o) => {
-      if (!o.isMesh || !o.material || o.material.isMeshBasicMaterial) return;
-      let c = seen.get(o.material);
+    this.group.traverse((o2) => {
+      if (!o2.isMesh || !o2.material || o2.material.isMeshBasicMaterial) return;
+      let c = seen.get(o2.material);
       if (!c) {
-        c = o.material.clone();
+        c = o2.material.clone();
         c.userData.baseEmissive = c.emissive.clone();
-        seen.set(o.material, c);
+        seen.set(o2.material, c);
         this.mats.push(c);
       }
-      o.material = c;
+      o2.material = c;
     });
+    if (this.elite) this.group.scale.setScalar(1.12);
   }
 
-  get hitR() { return this.base.radius; }
-  get centerY() { return this.y + this.base.height * 0.55; }
+  get hitR() { return this.radius; }
+  get centerY() { return this.y + this.height * 0.55; }
   get alive() { return !this.dead; }
 
   emitHit(dmg, reach, h, knock) {
     this.hits.push({
-      x: this.x + this.facing * (reach * 0.5 + this.base.radius * 0.5),
-      y: this.y + this.base.height * 0.45,
+      x: this.x + this.facing * (reach * 0.5 + this.radius * 0.5),
+      y: this.y + this.height * 0.45,
       w: reach, h, dmg, knock,
     });
   }
   consumeHits() { const h = this.hits; this.hits = []; return h; }
 
   takeDamage(dmg, o = {}) {
-    if (this.dead) return 0;
+    if (this.dead) return { dmg: 0, crit: false };
     const crit = o.crit || Math.random() < 0.12;
     const real = Math.round(dmg * (crit ? 1.6 : 1) * (0.92 + Math.random() * 0.16));
     this.hp -= real;
     this.hitFlash = 1;
-    this.hitstun = this.type === 'boss' ? (o.heavy ? 0.22 : 0.08) : (o.heavy ? 0.34 : 0.2);
+    this.hitstun = this.isBoss ? (o.heavy ? 0.22 : 0.08) : (o.heavy ? 0.34 : 0.2);
     const dir = Math.sign(o.dir ?? ((this.x - (o.fromX ?? this.x + 1)) || 1));
-    const kb = (o.knock ?? 2) * (this.type === 'boss' ? 0.16 : 1);
+    const kb = (o.knock ?? 2) * (this.isBoss ? 0.16 : 1);
     this.vx += dir * kb;
-    if (o.heavy && this.type !== 'boss') { this.vy = Math.max(this.vy, 3.4); this.onGround = false; }
-    if (this.hp <= 0) {
-      this.die(dir);
-    } else if (this.state !== 'attack' && !(this.type === 'boss' && !o.heavy)) {
+    if (o.heavy && !this.isBoss) { this.vy = Math.max(this.vy, 3.4); this.onGround = false; }
+    if (this.hp <= 0) this.die(dir);
+    else if (this.state !== 'attack' && !(this.isBoss && !o.heavy)) {
       this.state = 'hitstun';
       this.stateT = 0;
     }
@@ -251,11 +250,13 @@ export class Monster {
     this.deadT = 0;
     this.state = 'dead';
     this.vx = dir * 3.2;
-    this.vy = this.type === 'boss' ? 2 : 5.2;
+    this.vy = this.isBoss ? 2 : 5.2;
     this.game.onMonsterDeath(this, dir);
   }
 
   update(dt, hero, game) {
+    const slowMul = this.slowT > 0 ? 0.45 : 1;
+    this.slowT = Math.max(0, this.slowT - dt);
     this.stateT += dt;
     this.hitFlash = Math.max(0, this.hitFlash - dt * 5.5);
 
@@ -277,7 +278,7 @@ export class Monster {
     const dx = hero.x - this.x;
     const dist = Math.abs(dx);
     const dir = Math.sign(dx) || 1;
-    const reachRange = this.type === 'boss' ? 3.6 : this.type === 'goblin' ? 1.5 : 1.1;
+    const reachRange = this.isBoss ? 3.6 : this.type === 'goblin' || this.type === 'vine' || this.type === 'rock' ? 1.5 : 1.1;
 
     if (this.state === 'spawn') {
       if (this.stateT > 0.5) { this.state = 'idle'; this.stateT = 0; }
@@ -285,36 +286,36 @@ export class Monster {
       this.vx *= 1 - 7 * dt;
       if (this.stateT > this.hitstun) { this.state = 'idle'; this.stateT = 0; }
     } else if (this.state === 'telegraph') {
-      const dur = this.type === 'boss' ? (this.phase === 1 ? 0.5 : 0.72) : 0.42;
+      const dur = this.isBoss ? (this.phase === 1 ? 0.5 : 0.72) : 0.42;
       this.vx *= 1 - 8 * dt;
       this.facing = dir;
       if (this.stateT >= dur) {
         this.state = 'attack';
         this.stateT = 0;
-        this.attackKind = this.type === 'boss' ? (Math.random() < 0.35 || this.phase === 1 ? 'charge' : 'slam') : 'swing';
+        this.attackKind = this.isBoss ? (Math.random() < 0.35 || this.phase === 1 ? 'charge' : 'slam') : 'swing';
         if (this.attackKind === 'charge') this.vx = dir * 11;
         this.didHit = false;
       }
     } else if (this.state === 'attack') {
-      if (this.type === 'boss') {
+      if (this.isBoss) {
         if (this.attackKind === 'slam') {
           this.vx *= 1 - 9 * dt;
           if (!this.didHit && this.stateT > 0.16) {
             this.didHit = true;
-            this.emitHit(TUNE.boss.slam, 3.4, 2.4, 9);
+            this.emitHit(this.touch * 1.6, 3.4, 2.4, 9);
             game.onBossSlam(this);
           }
           if (this.stateT > 0.9) { this.state = 'idle'; this.stateT = 0; this.attackCd = 1.1; }
         } else {
           this.vx *= 1 - 1.2 * dt;
-          if (!this.didHit && this.stateT > 0.1) { this.didHit = true; this.emitHit(TUNE.boss.charge, 2.6, 3.4, 8); }
+          if (!this.didHit && this.stateT > 0.1) { this.didHit = true; this.emitHit(this.touch * 1.35, 2.6, 3.4, 8); }
           if (this.stateT > 0.55) { this.state = 'idle'; this.stateT = 0; this.attackCd = 1.4; }
         }
       } else {
         this.vx *= 1 - 10 * dt;
         if (!this.didHit && this.stateT > 0.12) {
           this.didHit = true;
-          this.emitHit(this.type === 'goblin' ? 11 : this.base.touch, reachRange + 1.1, 1.2, 3);
+          this.emitHit(this.touch, reachRange + 1.1, 1.2, 3);
           game.onMonsterSwing(this);
         }
         if (this.stateT > (this.type === 'goblin' ? 0.6 : 0.45)) {
@@ -322,45 +323,42 @@ export class Monster {
         }
       }
     } else {
-      // idle / chase
       this.attackCd -= dt;
       this.facing = dir;
-      if (this.type === 'slime') {
+      if (this.type === 'slime' || this.type === 'jelly' || this.type === 'frost') {
         this.hopT -= dt;
         if (this.onGround) {
           this.vx *= 1 - 6 * dt;
           if (this.hopT <= 0 && dist < 13) {
-            this.vx = dir * Math.min(4.4, 1.4 + dist * 0.35);
+            this.vx = dir * Math.min(4.4, 1.4 + dist * 0.35) * slowMul;
             this.vy = 6.4;
             this.onGround = false;
             this.hopT = 0.85 + Math.random() * 0.5;
           }
         }
         if (dist < 1.25 && Math.abs(hero.y - this.y) < 1.2 && this.attackCd <= 0) {
-          this.emitHit(this.base.touch, 1.2, 1.1, 4);
+          this.emitHit(this.touch, 1.2, 1.1, 4);
           this.attackCd = 0.9;
         }
-      } else if (this.type === 'goblin') {
-        if (dist > reachRange) this.vx = dir * this.base.speed;
+      } else if (!this.isBoss) {
+        if (dist > reachRange) this.vx = dir * this.speed * slowMul;
         else this.vx *= 1 - 8 * dt;
         if (dist < reachRange + 0.4 && this.attackCd <= 0) {
           this.state = 'telegraph'; this.stateT = 0;
         }
       } else {
-        // boss
         if (this.hp < this.maxHp * 0.66 && this.phase === 0) { this.phase = 1; game.onBossPhase(this, 1); }
-        if (dist > 2.9) this.vx = dir * this.base.speed;
+        if (dist > 2.9) this.vx = dir * this.speed * slowMul;
         else this.vx *= 1 - 5 * dt;
         if (dist < 4.2 && this.attackCd <= 0) { this.state = 'telegraph'; this.stateT = 0; }
       }
     }
 
-    // physics
-    if (this.type === 'slime') {
+    if (this.type === 'slime' || this.type === 'jelly' || this.type === 'frost') {
       this.vy -= G * dt;
       this.y += this.vy * dt;
       if (this.y <= 0) { this.y = 0; this.vy = 0; this.onGround = true; }
-      else { this.onGround = false; }
+      else this.onGround = false;
     } else {
       this.vy -= G * dt;
       this.y = Math.max(0, this.y + this.vy * dt);
@@ -378,13 +376,14 @@ export class Monster {
   _animate(dt, hero) {
     const r = this.rig;
     const t = this.stateT;
-    if (this.type === 'slime') {
+    const fam = FAMILY[this.type];
+    if (fam === 'slime') {
       const hop = Math.max(0, 1 - Math.abs(this.vy) * 0.12);
       const squash = this.onGround ? 1 + Math.sin(performance.now() * 0.006 + this.x) * 0.05 : 0.82;
       r.body.scale.set(1 / Math.max(0.7, squash), squash, 1 / Math.max(0.7, squash));
       r.body.rotation.z = Math.sin(performance.now() * 0.004 + this.x) * 0.06;
       r.body.position.y = 0.5 + hop * 0.02;
-    } else if (this.type === 'goblin') {
+    } else if (fam === 'goblin') {
       const walking = Math.abs(this.vx) > 0.4;
       const ph = performance.now() * 0.011;
       r.group.position.y = walking ? Math.abs(Math.sin(ph)) * 0.06 : 0;
@@ -412,16 +411,16 @@ export class Monster {
         r.armR.rotation.x += (Math.sin(ph * 4) * 0.2 - r.armR.rotation.x) * Math.min(1, dt * 6);
         r.armL.rotation.x += (-Math.sin(ph * 4) * 0.2 - r.armL.rotation.x) * Math.min(1, dt * 6);
       }
-      r.core.material.opacity = 0.55 + Math.sin(performance.now() * 0.004) * 0.2 + this.phase * 0.15;
+      if (r.core) r.core.material.opacity = 0.55 + Math.sin(performance.now() * 0.004) * 0.2 + this.phase * 0.15;
     }
 
-    // spawn pop-in + per-monster hit flash
     if (this.state === 'spawn') {
       const k = Math.min(1, t / 0.42);
       const s = 0.2 + 0.8 * k + Math.sin(k * Math.PI) * 0.14;
       this.group.scale.set(s, s, s);
-    } else if (!this.dead && this.group.scale.x !== 1) {
-      const s = this.group.scale.x + (1 - this.group.scale.x) * Math.min(1, dt * 10);
+    } else if (!this.dead && Math.abs(this.group.scale.x - (this.elite ? 1.12 : 1)) > 0.02) {
+      const target = this.elite ? 1.12 : 1;
+      const s = this.group.scale.x + (target - this.group.scale.x) * Math.min(1, dt * 10);
       this.group.scale.set(s, s, s);
     }
     const f = 1 + this.hitFlash * 3.4;
@@ -437,6 +436,4 @@ export class Monster {
   }
 }
 
-// slime body flash (shared material, damped globally)
-
-export { BASE as MONSTER_BASE };
+export { FAMILY as MONSTER_FAMILY };

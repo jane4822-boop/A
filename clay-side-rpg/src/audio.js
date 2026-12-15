@@ -159,6 +159,13 @@ export class AudioKit {
 
   ui() { if (this.ready) this._tone(880, 0.06, 0.05, 'square', 0, 1180); }
 
+  /** 동전/구매 확인음 (상점·즉시구매) */
+  buy() {
+    if (!this.ready) return;
+    this._tone(1046.5, 0.07, 0.05, 'triangle', 0, 1318.5);
+    this._tone(1568, 0.09, 0.04, 'triangle', 0.06, 1568);
+  }
+
   victory() {
     if (!this.ready) return;
     [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this._tone(f, 0.42, 0.085, 'triangle', i * 0.11));

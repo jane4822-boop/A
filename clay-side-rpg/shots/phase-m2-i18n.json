@@ -1,0 +1,169 @@
+{
+ "checks": [
+  {
+   "name": "i18n ko",
+   "ok": true,
+   "detail": {
+    "region": "물결마을",
+    "shop": "⚒\n장비상점\n🌿\n잡화상점\n🪨\n강화상점\n📦\n창고\n📜\n전직관\n🛺\n클레이 택시\n🌀\n지역 포탈\n🛍\n캐시샵",
+    "cash": "캐시샵",
+    "skill": "회오리"
+   }
+  },
+  {
+   "name": "runtime language switch (key 2 → en)",
+   "ok": true,
+   "detail": "Tide Village"
+  },
+  {
+   "name": "console clean (ko)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "i18n en",
+   "ok": true,
+   "detail": {
+    "region": "Tide Village",
+    "shop": "⚒\nGear Shop\n🌿\nPotion Shop\n🪨\nEnhance Shop\n📦\nWarehouse\n📜\nJob M",
+    "cash": "Cash Shop",
+    "skill": "Whirl"
+   }
+  },
+  {
+   "name": "console clean (en)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "i18n ja",
+   "ok": true,
+   "detail": {
+    "region": "波打ち村",
+    "shop": "⚒\n装備屋\n🌿\n薬屋\n🪨\n強化屋\n📦\n倉庫\n📜\n転職官\n🛺\nクレイタクシー\n🌀\n地域ポータル\n🛍\nキャッシュショップ",
+    "cash": "キャッシュショップ",
+    "skill": "つむじ風"
+   }
+  },
+  {
+   "name": "console clean (ja)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "i18n es",
+   "ok": true,
+   "detail": {
+    "region": "Aldea Marea",
+    "shop": "⚒\nTienda de equipo\n🌿\nTienda de pociones\n🪨\nTienda de mejoras\n",
+    "cash": "Tienda de cash",
+    "skill": "Remolino"
+   }
+  },
+  {
+   "name": "console clean (es)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "i18n pt-BR",
+   "ok": true,
+   "detail": {
+    "region": "Vila Maré",
+    "shop": "⚒\nLoja de equipamentos\n🌿\nLoja de poções\n🪨\nLoja de aprimorame",
+    "cash": "Loja de cash",
+    "skill": "Redemoinho"
+   }
+  },
+  {
+   "name": "console clean (pt-BR)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "langs": {
+  "ko": {
+   "want": {
+    "region": "물결마을",
+    "shop": "장비상점",
+    "cash": "캐시샵",
+    "skill": "회오리"
+   },
+   "got": {
+    "region": "물결마을",
+    "shop": "⚒\n장비상점\n🌿\n잡화상점\n🪨\n강화상점\n📦\n창고\n📜\n전직관\n🛺\n클레이 택시\n🌀\n지역 포탈\n🛍\n캐시샵",
+    "cash": "캐시샵",
+    "skill": "회오리"
+   },
+   "html_lang": "ko",
+   "ok": true
+  },
+  "en": {
+   "want": {
+    "region": "Tide Village",
+    "shop": "Gear Shop",
+    "cash": "Cash Shop",
+    "skill": "Whirl"
+   },
+   "got": {
+    "region": "Tide Village",
+    "shop": "⚒\nGear Shop\n🌿\nPotion Shop\n🪨\nEnhance Shop\n📦\nWarehouse\n📜\nJob M",
+    "cash": "Cash Shop",
+    "skill": "Whirl"
+   },
+   "html_lang": "en",
+   "ok": true
+  },
+  "ja": {
+   "want": {
+    "region": "波打ち村",
+    "shop": "装備屋",
+    "cash": "キャッシュショップ",
+    "skill": "つむじ風"
+   },
+   "got": {
+    "region": "波打ち村",
+    "shop": "⚒\n装備屋\n🌿\n薬屋\n🪨\n強化屋\n📦\n倉庫\n📜\n転職官\n🛺\nクレイタクシー\n🌀\n地域ポータル\n🛍\nキャッシュショップ",
+    "cash": "キャッシュショップ",
+    "skill": "つむじ風"
+   },
+   "html_lang": "ja",
+   "ok": true
+  },
+  "es": {
+   "want": {
+    "region": "Aldea Marea",
+    "shop": "Tienda de equipo",
+    "cash": "Tienda de cash",
+    "skill": "Remolino"
+   },
+   "got": {
+    "region": "Aldea Marea",
+    "shop": "⚒\nTienda de equipo\n🌿\nTienda de pociones\n🪨\nTienda de mejoras\n",
+    "cash": "Tienda de cash",
+    "skill": "Remolino"
+   },
+   "html_lang": "es",
+   "ok": true
+  },
+  "pt-BR": {
+   "want": {
+    "region": "Vila Maré",
+    "shop": "Loja de equipamentos",
+    "cash": "Loja de cash",
+    "skill": "Redemoinho"
+   },
+   "got": {
+    "region": "Vila Maré",
+    "shop": "⚒\nLoja de equipamentos\n🌿\nLoja de poções\n🪨\nLoja de aprimorame",
+    "cash": "Loja de cash",
+    "skill": "Redemoinho"
+   },
+   "html_lang": "pt-BR",
+   "ok": true
+  }
+ },
+ "console_errors": [],
+ "pageerrors": [],
+ "tolerated_softgl": []
+}

@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "name": "shops screenshot posed",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "equip",
+    "title": "장비상점"
+   }
+  },
+  {
+   "name": "console clean (shops shot)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "taxi screenshot posed",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "taxi",
+    "title": "클레이 택시"
+   }
+  },
+  {
+   "name": "console clean (taxi shot)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "jobs screenshot posed in wind canyon as salt mage",
+   "ok": true,
+   "detail": [
+    "wind-canyon",
+    "saltMage"
+   ]
+  },
+  {
+   "name": "four skill slots visible at 3rd advancement",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "monsters are on screen for the job shot",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "name": "console clean (jobs/regions shot)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [
+  "shots/m2-shops.png",
+  "shots/m2-taxi.png",
+  "shots/m2-jobs-regions.png",
+  "shots/m2-mobile.png"
+ ],
+ "console_errors": [],
+ "pageerrors": [],
+ "tolerated_softgl": [],
+ "data": {
+  "job": "saltMage",
+  "rank": 3,
+  "region": "wind-canyon"
+ }
+}

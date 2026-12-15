@@ -1,0 +1,218 @@
+{
+ "checks": [
+  {
+   "name": "starts as 물결검사 rank 1 with 2 skills",
+   "ok": true,
+   "detail": [
+    "whirl",
+    "wave"
+   ]
+  },
+  {
+   "name": "job master panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "jobs",
+    "title": "전직관"
+   }
+  },
+  {
+   "name": "all five original jobs are listed",
+   "ok": true,
+   "detail": "1차 1렙 · 2차 30렙 · 3차 60렙 · 4차 100렙에서 전직한다\n📜\n물결검사 · 1차\n현재 Lv 1 · Lv 30 필요\n전직\n보유 스킬\nK\n회오리\nMP 26 · 쿨 4.2s\nL\n충격파\nMP 34 · 쿨 5.6s\n직업 5종\n⚔\n물결검사\n검+방패 · 근접 탱커\n플레이 중\n🏹\n갈매기 궁수\n활 · 원거리 딜러\n무료 전직\n🪄\n소금 마법사\n스태프 · 광역 딜"
+  },
+  {
+   "name": "first job switch is free",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "job": "gullArcher",
+    "cost": 0
+   }
+  },
+  {
+   "name": "job changes to 갈매기 궁수",
+   "ok": true,
+   "detail": "gullArcher"
+  },
+  {
+   "name": "archer has its own skills",
+   "ok": true,
+   "detail": [
+    "pierceShot",
+    "arrowRain"
+   ]
+  },
+  {
+   "name": "HUD job label follows the job",
+   "ok": true,
+   "detail": "갈매기 궁수 1차"
+  },
+  {
+   "name": "HUD skill slots match the rank (2)",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "archer skill spends MP and starts a cooldown",
+   "ok": true,
+   "detail": [
+    115,
+    94,
+    {
+     "pierceShot": 2.48
+    }
+   ]
+  },
+  {
+   "name": "second job switch needs star shells",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "reason": "poor",
+    "cost": 5,
+    "short": 5
+   }
+  },
+  {
+   "name": "paid switch works with 5 star shells",
+   "ok": true,
+   "detail": [
+    {
+     "ok": true,
+     "job": "saltMage",
+     "cost": 5
+    },
+    5
+   ]
+  },
+  {
+   "name": "mage starts with 2 elemental skills",
+   "ok": true,
+   "detail": [
+    "emberBurst",
+    "frostNova"
+   ]
+  },
+  {
+   "name": "mage nova spends MP",
+   "ok": true,
+   "detail": [
+    145,
+    118
+   ]
+  },
+  {
+   "name": "advancement blocked before Lv 30",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "reason": "level",
+    "need": 30
+   }
+  },
+  {
+   "name": "2nd advancement at Lv 30",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "rank": 2
+   }
+  },
+  {
+   "name": "rank 2 unlocks a 3rd skill",
+   "ok": true,
+   "detail": [
+    "emberBurst",
+    "frostNova",
+    "stormCall"
+   ]
+  },
+  {
+   "name": "3rd skill slot is usable (;) ",
+   "ok": true,
+   "detail": {
+    "pierceShot": 1,
+    "emberBurst": 3.25,
+    "stormCall": 8.49
+   }
+  },
+  {
+   "name": "3rd advancement at Lv 60 unlocks 4 skills",
+   "ok": true,
+   "detail": [
+    {
+     "ok": true,
+     "rank": 3
+    },
+    [
+     "emberBurst",
+     "frostNova",
+     "stormCall",
+     "saltLance"
+    ]
+   ]
+  },
+  {
+   "name": "4th advancement waits for Lv 100",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "reason": "level",
+    "need": 100
+   }
+  },
+  {
+   "name": "4th advancement at Lv 100",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "rank": 4
+   }
+  },
+  {
+   "name": "all four skill slots render",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "can switch back to 물결검사",
+   "ok": true,
+   "detail": [
+    {
+     "ok": true,
+     "job": "tideblade",
+     "cost": 0
+    },
+    "tideblade"
+   ]
+  },
+  {
+   "name": "melee job restores the 3-hit combo skills",
+   "ok": true,
+   "detail": [
+    "whirl",
+    "wave",
+    "tidalEdge",
+    "tideGuard"
+   ]
+  },
+  {
+   "name": "console errors == 0 (jobs)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [],
+ "console_errors": [],
+ "pageerrors": [],
+ "data": {
+  "skillsByRank": {
+   "2": 3,
+   "3": 4,
+   "4": 4
+  }
+ },
+ "tolerated_softgl": []
+}

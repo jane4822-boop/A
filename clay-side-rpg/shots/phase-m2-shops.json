@@ -1,0 +1,307 @@
+{
+ "checks": [
+  {
+   "name": "boot: 12 regions loaded",
+   "ok": true,
+   "detail": {
+    "npcs": [
+     "smith",
+     "herbalist",
+     "assistant",
+     "keeper",
+     "taxi",
+     "job"
+    ],
+    "portals": [
+     "field"
+    ]
+   }
+  },
+  {
+   "name": "game starts in Tide Village",
+   "ok": true,
+   "detail": "tide-village"
+  },
+  {
+   "name": "village has 4 shop NPCs + taxi + job master",
+   "ok": true,
+   "detail": [
+    "smith",
+    "herbalist",
+    "assistant",
+    "keeper",
+    "taxi",
+    "job"
+   ]
+  },
+  {
+   "name": "smith is interactable within range",
+   "ok": true,
+   "detail": {
+    "kind": "npc",
+    "id": "smith",
+    "labelKey": "npc.smith"
+   }
+  },
+  {
+   "name": "gear shop panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "equip",
+    "title": "장비상점"
+   }
+  },
+  {
+   "name": "gear purchase spends 물방울",
+   "ok": true,
+   "detail": 118500
+  },
+  {
+   "name": "bought weapon lands in the bag",
+   "ok": true,
+   "detail": [
+    {
+     "slot": "weapon",
+     "tier": 1,
+     "enh": 0
+    }
+   ]
+  },
+  {
+   "name": "equip swaps the weapon slot",
+   "ok": true,
+   "detail": {
+    "weapon": {
+     "tier": 1,
+     "tierId": "train",
+     "enh": 0,
+     "atk": 10
+    },
+    "armor": {
+     "tier": 1,
+     "tierId": "train",
+     "enh": 0,
+     "def": 5
+    }
+   }
+  },
+  {
+   "name": "selling gear pays back drops",
+   "ok": true,
+   "detail": [
+    118500,
+    119100
+   ]
+  },
+  {
+   "name": "potion shop panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "potion",
+    "title": "잡화상점"
+   }
+  },
+  {
+   "name": "bulk buy 100 potions",
+   "ok": true,
+   "detail": 105
+  },
+  {
+   "name": "bulk buy costs 100 × 300",
+   "ok": true,
+   "detail": [
+    119100,
+    89100
+   ]
+  },
+  {
+   "name": "locked potion can't be bought and its buttons are hidden",
+   "ok": true,
+   "detail": [
+    1,
+    null,
+    true
+   ]
+  },
+  {
+   "name": "return scrolls restock in the shop",
+   "ok": true,
+   "detail": 15
+  },
+  {
+   "name": "enhance shop panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "enhance",
+    "title": "강화상점"
+   }
+  },
+  {
+   "name": "success chance is displayed",
+   "ok": true,
+   "detail": "실패해도 강화 단계가 내려가지 않는다 · 최소 성공률 40%\n강화석 · 보유 0\n🪨\n강화석\n강화 시도 1회 소모\n2,000\n×1\n×10\n강화 시"
+  },
+  {
+   "name": "enhance stones can be bought",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "name": "enhance success raises the level",
+   "ok": true,
+   "detail": {
+    "tier": 1,
+    "tierId": "train",
+    "enh": 1,
+    "atk": 11
+   }
+  },
+  {
+   "name": "failure keeps the level (no downgrade)",
+   "ok": true,
+   "detail": [
+    {
+     "tier": 1,
+     "tierId": "train",
+     "enh": 1,
+     "atk": 11
+    },
+    9,
+    8
+   ]
+  },
+  {
+   "name": "enhancement raises attack power",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "warehouse panel opens",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "warehouse",
+    "title": "창고"
+   }
+  },
+  {
+   "name": "warehouse shows 20 slots",
+   "ok": true,
+   "detail": "창고 0/20칸 사용 중\n창고 확장 (캐시샵)\n가방 → 창고\n🧪\n달콤 물약 (소)\n×105\n보관\n💧\n소금 물약 (소)\n×3\n보관\n📜\n귀환 주문서\n×15\n보관\n🪨\n"
+  },
+  {
+   "name": "items can be stored",
+   "ok": true,
+   "detail": {
+    "slots": 20,
+    "used": 1,
+    "items": {
+     "hp1": 10
+    },
+    "gear": 0
+   }
+  },
+  {
+   "name": "store removes them from the bag",
+   "ok": true,
+   "detail": 95
+  },
+  {
+   "name": "items can be withdrawn",
+   "ok": true,
+   "detail": {
+    "slots": 20,
+    "used": 0,
+    "items": {},
+    "gear": 0
+   }
+  },
+  {
+   "name": "cash shop opens as its own screen",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "kind": "cash",
+    "title": "캐시샵"
+   }
+  },
+  {
+   "name": "cash shop states it is test currency only",
+   "ok": true,
+   "detail": "테스트 재화 전용 · 실제 결제·외부 과금 연동 없음 · 별조개 1개 = 30캐시\n상품\n🐚\n자동 획득 펫\n사거리 3m 드롭 자동 습득 · 30일\n★\n97\n(2,900캐시)\n구매\n🍬\n펫 먹이\n펫 유지 30일 연장\n★\n"
+  },
+  {
+   "name": "odds table is always visible",
+   "ok": true,
+   "detail": "0캐시)\n구매\n📦\n창고 확장\n창고 20칸 → 40칸\n★\n67\n(2,000캐시)\n구매\n🎁\n무지개 상자\n확률형 외형 상자\n★\n20\n(600캐시)\n구매\n무지개 상자 확률표 (상시 공개)\n코스튬 · 오로라\n2%\n코스튬 · 항구\n18%\n펫 먹이 7일\n30%\n강화석 5개\n50%\n합계\n100%\n확률은 게임 내 공지에도 게시되며, 소비 재화는 별조개(테스트 재화)뿐이다."
+  },
+  {
+   "name": "pet costs 97 star shells",
+   "ok": true,
+   "detail": 23
+  },
+  {
+   "name": "auto-collect pet is active",
+   "ok": true,
+   "detail": true
+  },
+  {
+   "name": "insufficient shells are refused",
+   "ok": true,
+   "detail": {
+    "slots": 20,
+    "used": 0,
+    "items": {},
+    "gear": 0
+   }
+  },
+  {
+   "name": "warehouse expansion goes to 40 slots",
+   "ok": true,
+   "detail": 40
+  },
+  {
+   "name": "potions heal on the Q shortcut path",
+   "ok": true,
+   "detail": 130
+  },
+  {
+   "name": "console errors == 0 (shops)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [],
+ "console_errors": [],
+ "pageerrors": [],
+ "data": {
+  "equip": {
+   "weapon": {
+    "tier": 1,
+    "tierId": "train",
+    "enh": 0,
+    "atk": 10
+   },
+   "armor": {
+    "tier": 1,
+    "tierId": "train",
+    "enh": 0,
+    "def": 5
+   }
+  },
+  "enhance": {
+   "tier": 1,
+   "tierId": "train",
+   "enh": 1,
+   "atk": 11
+  },
+  "wallet": {
+   "drops": 65100,
+   "shells": 133
+  }
+ },
+ "tolerated_softgl": []
+}
