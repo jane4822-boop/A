@@ -1,7 +1,7 @@
 {
   "title": "TIDEBLADE: CLAYSIDE",
   "build": "M2 · 2nd Milestone",
-  "time": "2026-12-15 09:03:41",
+  "time": "2026-12-15 09:26:00",
   "phases": {
     "shops": {
       "checks": [
@@ -512,7 +512,7 @@
             115,
             94,
             {
-              "pierceShot": 2.48
+              "pierceShot": 2.49
             }
           ]
         },
@@ -584,9 +584,9 @@
           "name": "3rd skill slot is usable (;) ",
           "ok": true,
           "detail": {
-            "pierceShot": 1,
-            "emberBurst": 3.25,
-            "stormCall": 8.49
+            "pierceShot": 1.02,
+            "emberBurst": 3.34,
+            "stormCall": 8.59
           }
         },
         {
@@ -845,9 +845,8 @@
               "next"
             ],
             "ok": true,
-            "monsters": 3,
+            "monsters": 2,
             "monsterTypes": [
-              "frost",
               "slime"
             ],
             "boss": true,
@@ -899,9 +898,8 @@
               "next"
             ],
             "ok": true,
-            "monsters": 2,
+            "monsters": 1,
             "monsterTypes": [
-              "goblin",
               "rock"
             ],
             "boss": true,
@@ -1188,9 +1186,8 @@
               "next"
             ],
             "ok": true,
-            "monsters": 3,
+            "monsters": 2,
             "monsterTypes": [
-              "frost",
               "slime"
             ],
             "boss": true,
@@ -1234,9 +1231,8 @@
               "next"
             ],
             "ok": true,
-            "monsters": 2,
+            "monsters": 1,
             "monsterTypes": [
-              "goblin",
               "rock"
             ],
             "boss": true,
@@ -1672,7 +1668,7 @@
         {
           "name": "touch pad moves the hero",
           "ok": true,
-          "detail": "x -18 -> -11.77"
+          "detail": "x -18 -> -14.34"
         },
         {
           "name": "touch attack lands",
@@ -1746,7 +1742,7 @@
           "name": "4th touch skill slot fires",
           "ok": true,
           "detail": {
-            "whirl": 3.7
+            "whirl": 3.64
           }
         },
         {
@@ -1843,7 +1839,7 @@
         "auto": false,
         "autoDecay": 1,
         "fps": 10,
-        "frames": 161,
+        "frames": 157,
         "enemies": 0,
         "monsters": [],
         "boss": null,
@@ -1909,14 +1905,14 @@
             "tideGuard"
           ],
           "cd": {
-            "whirl": 1.39
+            "whirl": 0.88
           }
         },
         "hero": {
           "x": -14,
           "y": 0,
           "hp": 838,
-          "mp": 332,
+          "mp": 336,
           "maxHp": 838,
           "maxMp": 336,
           "state": "idle",
@@ -2007,7 +2003,7 @@
         {
           "name": "monsters are on screen for the job shot",
           "ok": true,
-          "detail": 3
+          "detail": 2
         },
         {
           "name": "console clean (jobs/regions shot)",

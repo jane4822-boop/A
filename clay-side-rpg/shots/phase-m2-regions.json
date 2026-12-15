@@ -176,9 +176,8 @@
      "next"
     ],
     "ok": true,
-    "monsters": 3,
+    "monsters": 2,
     "monsterTypes": [
-     "frost",
      "slime"
     ],
     "boss": true,
@@ -230,9 +229,8 @@
      "next"
     ],
     "ok": true,
-    "monsters": 2,
+    "monsters": 1,
     "monsterTypes": [
-     "goblin",
      "rock"
     ],
     "boss": true,
@@ -519,9 +517,8 @@
      "next"
     ],
     "ok": true,
-    "monsters": 3,
+    "monsters": 2,
     "monsterTypes": [
-     "frost",
      "slime"
     ],
     "boss": true,
@@ -565,9 +562,8 @@
      "next"
     ],
     "ok": true,
-    "monsters": 2,
+    "monsters": 1,
     "monsterTypes": [
-     "goblin",
      "rock"
     ],
     "boss": true,

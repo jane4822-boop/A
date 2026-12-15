@@ -60,6 +60,9 @@ class Game {
     this.rp.register(this.hero.group);
     this.hero.x = this.regionDef.kind === 'village' ? -18 : -19.5;
     this.hero._place();
+    // title camera damping needs a finite camX before the first frame
+    this.camX = clamp(this.hero.x, STAGE.cameraMinX, STAGE.cameraMaxX);
+    this.camY = 3.2;
 
     this.fx = new FX(this.scene, this.camera, document.getElementById('popups'));
     this.input = new Input(document.getElementById('hud'));

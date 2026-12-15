@@ -165,7 +165,7 @@
   {
    "name": "touch pad moves the hero",
    "ok": true,
-   "detail": "x -18 -> -11.77"
+   "detail": "x -18 -> -14.34"
   },
   {
    "name": "touch attack lands",
@@ -239,7 +239,7 @@
    "name": "4th touch skill slot fires",
    "ok": true,
    "detail": {
-    "whirl": 3.7
+    "whirl": 3.64
    }
   },
   {
@@ -336,7 +336,7 @@
   "auto": false,
   "autoDecay": 1,
   "fps": 10,
-  "frames": 161,
+  "frames": 157,
   "enemies": 0,
   "monsters": [],
   "boss": null,
@@ -402,14 +402,14 @@
     "tideGuard"
    ],
    "cd": {
-    "whirl": 1.39
+    "whirl": 0.88
    }
   },
   "hero": {
    "x": -14,
    "y": 0,
    "hp": 838,
-   "mp": 332,
+   "mp": 336,
    "maxHp": 838,
    "maxMp": 336,
    "state": "idle",

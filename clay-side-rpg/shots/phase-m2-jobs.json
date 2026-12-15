@@ -61,7 +61,7 @@
     115,
     94,
     {
-     "pierceShot": 2.48
+     "pierceShot": 2.49
     }
    ]
   },
@@ -133,9 +133,9 @@
    "name": "3rd skill slot is usable (;) ",
    "ok": true,
    "detail": {
-    "pierceShot": 1,
-    "emberBurst": 3.25,
-    "stormCall": 8.49
+    "pierceShot": 1.02,
+    "emberBurst": 3.34,
+    "stormCall": 8.59
    }
   },
   {
