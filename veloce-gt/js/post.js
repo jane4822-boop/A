@@ -183,6 +183,7 @@
         renderer.clear();
         renderer.render(scene, camera);
 
+        if(u.uBloom.value>0){
         // bright
         quad.material = brightMat;
         brightMat.uniforms.tDiffuse.value = sceneRT.texture;
@@ -205,6 +206,7 @@
         renderer.clear();
         renderer.render(quadScene, quadCam);
 
+        }
         // composite
         quad.material = compMat;
         renderer.setRenderTarget(null);

@@ -1215,7 +1215,7 @@
     if (lum > 150) pc.multiplyScalar(0.80 + (255 - lum) / 255 * 0.35);
     const paint = new THREE.MeshPhysicalMaterial({
       color: pc, metalness: 0.62, roughness: 0.33,
-      clearcoat: 0.85, clearcoatRoughness: 0.09, envMapIntensity: 1.15,
+      clearcoat: 1, clearcoatRoughness: 0.065, envMapIntensity: 1.42,
       specularIntensity: 0.72
     });
     const accent = new THREE.MeshStandardMaterial({

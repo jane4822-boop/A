@@ -76,10 +76,10 @@
       const circ = 2 * Math.PI * 98;
       el.dialArc.style.strokeDashoffset = (circ * (1 - frac * 0.75)).toFixed(1);
 
-      el.rpmFill.style.width = (VG.clamp(s.rpm, 0, 1) * 100).toFixed(1) + '%';
+      el.rpmFill.style.clipPath = 'inset(0 '+(100-Math.round(VG.clamp(s.rpm,0,1)*16)*6.25)+'% 0 0)';
       el.gearVal.textContent = s.gear;
 
-      const n = VG.clamp(s.nitro / 100, 0, 1);
+      const n = VG.clamp(s.nitro / (s.nitroMax || 100), 0, 1);
       el.nitroFill.style.width = (n * 100).toFixed(1) + '%';
       el.nitroFill.classList.toggle('perfect', !!s.perfect);
       el.nitroStage.textContent = s.boostActive ? (s.perfect ? 'PERFECT!' : 'STAGE II') : 'STAGE I';

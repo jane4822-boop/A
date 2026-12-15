@@ -1,0 +1,220 @@
+{
+  "desktop": {
+    "console": [
+      {
+        "type": "warning",
+        "text": "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost"
+      },
+      {
+        "type": "log",
+        "text": "THREE.WebGLRenderer: Context Lost."
+      },
+      {
+        "type": "log",
+        "text": "THREE.WebGLRenderer: Context Restored."
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      },
+      {
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context"
+      }
+    ],
+    "errors": [],
+    "shots": [
+      "/workspace/browser/veloce_m3_title.png",
+      "/workspace/browser/veloce_m3_garage.png",
+      "/workspace/browser/veloce_m3_race.png",
+      "/workspace/browser/veloce_m3_cam0.png",
+      "/workspace/browser/veloce_m3_cam1.png",
+      "/workspace/browser/veloce_m3_cam2.png",
+      "/workspace/browser/veloce_m3_cam3.png",
+      "/workspace/browser/veloce_m3_nitro.png"
+    ],
+    "steps": {
+      "title": {
+        "screen": [
+          "screen-title"
+        ],
+        "speed": "0",
+        "gear": "1",
+        "lap": "1",
+        "pos": "1",
+        "raceTime": "0:00.000",
+        "credits": "0",
+        "car": "VELOCE 180"
+      },
+      "garage": {
+        "screen": [
+          "screen-garage"
+        ],
+        "speed": "0",
+        "gear": "1",
+        "lap": "1",
+        "pos": "1",
+        "raceTime": "0:00.000",
+        "credits": "0",
+        "car": "VELOCE 180"
+      },
+      "race_start": {
+        "screen": [],
+        "speed": "0",
+        "gear": "1",
+        "lap": "1",
+        "pos": "6",
+        "raceTime": "0:00.000",
+        "credits": "12,000",
+        "car": "VELOCE 180"
+      },
+      "nitro_run": {
+        "screen": [],
+        "speed": "340",
+        "gear": "7",
+        "lap": "1",
+        "pos": "5",
+        "raceTime": "0:18.600",
+        "credits": "12,000",
+        "car": "VELOCE 180"
+      },
+      "after_run": {
+        "screen": [],
+        "speed": "308",
+        "gear": "7",
+        "lap": "1",
+        "pos": "2",
+        "raceTime": "0:21.199",
+        "credits": "12,000",
+        "car": "VELOCE 180"
+      }
+    },
+    "cars": "VELOCE 180",
+    "camera_cycle": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "ui": {
+      "quality": [],
+      "rpm": true,
+      "tower": false,
+      "minimap": true,
+      "hudVisible": true,
+      "audio": true
+    },
+    "errorCount": 0
+  },
+  "mobile": {
+    "console": [],
+    "errors": [],
+    "shots": [
+      "/workspace/browser/veloce_m3_mobile.png"
+    ],
+    "hud": {
+      "screen": [],
+      "speed": "0",
+      "gear": "1",
+      "lap": "1",
+      "pos": "6",
+      "raceTime": "0:00.000",
+      "credits": "12,000",
+      "car": "VELOCE 180"
+    },
+    "overlap": {
+      "n": 59,
+      "overlaps": [
+        [
+          "hud-top",
+          "hud-pos"
+        ],
+        [
+          "hud-top",
+          "pos-big"
+        ],
+        [
+          "hud-top",
+          "posNum"
+        ],
+        [
+          "hud-top",
+          "pos-of"
+        ],
+        [
+          "hud-top",
+          "tower"
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ],
+        [
+          "hud-top",
+          ""
+        ]
+      ]
+    },
+    "errorCount": 0
+  }
+}

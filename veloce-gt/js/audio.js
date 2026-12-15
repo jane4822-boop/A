@@ -57,6 +57,8 @@
       oscA.connect(gA); oscB.connect(gB); oscC.connect(gC);
       gA.connect(engGain); gB.connect(engGain); gC.connect(engGain);
       oscA.frequency.value = 60; oscB.frequency.value = 30; oscC.frequency.value = 90;
+      oscA.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(10),
+        new Float32Array([0,.86,.38,.18,.52,.13,.24,.07,.14,.04])));
       oscA.start(); oscB.start(); oscC.start();
 
       // ---- noise source (shared) ----
@@ -141,7 +143,7 @@
       const on = state.active ? 1 : 0;
 
       n.master.gain.setTargetAtTime(this.muted ? 0 : 0.85 * on, t, 0.12);
-      if (!on) {
+      if (!on) { this.lastBoost=false; this.lastGear=0;
         // silence the engine bus while menus / garage are up
         n.engGain.gain.setTargetAtTime(0, t, 0.08);
         n.windGain.gain.setTargetAtTime(0, t, 0.08);
@@ -157,7 +159,15 @@
       const rpm = VG.clamp(num(state.rpm, 0.2), 0, 1);   // 0..1
       const gear = num(state.gear, 1);
       const load = VG.clamp(num(state.throttle, 1), 0, 1);
-      const base = 34 + rpm * 118 + gear * 4;      // Hz
+      const release=this.lastBoost&&!state.boost;
+      const shift=this.lastGear&&gear>this.lastGear;
+      if(release || shift || (this.lastLoad>.8 && load<.3 && rpm>.58)){
+        this._burst({filterType:'bandpass',f0:release?6100:3800,f1:820,q:1.65,
+          vol:release?.29:.14,dur:release?.46:.19});
+        this.cutUntil=t+.075;
+      }
+      this.lastBoost=state.boost;this.lastGear=gear;this.lastLoad=load;
+      const base = (32 + rpm * 148 + gear * 2)*(t<this.cutUntil?.89:1);      // Hz
       n.oscA.frequency.setTargetAtTime(base, t, 0.035);
       n.oscB.frequency.setTargetAtTime(base * 0.5, t, 0.05);
       n.oscC.frequency.setTargetAtTime(base * 1.5 + (state.boost ? 22 : 0), t, 0.06);
@@ -173,7 +183,7 @@
       n.tireGain.gain.setTargetAtTime(dr * 0.18, t, 0.05);
       n.tireFilter.frequency.setTargetAtTime(1500 + dr * 1500, t, 0.08);
       n.squealGain.gain.setTargetAtTime(dr * 0.045, t, 0.06);
-      n.squealOsc.frequency.setTargetAtTime(760 + dr * 520, t, 0.1);
+      n.squealOsc.frequency.setTargetAtTime(730 + dr * 480 + Math.sin(t*39)*dr*56, t, 0.1);
 
       // --- nitro ---
       const ni = VG.clamp(num(state.nitro, 0), 0, 1);

@@ -135,7 +135,7 @@
         const r = new THREE.Vector3().crossVectors(t, up).normalize();
         if (i > 0) dist += p.distanceTo(prev);
         prev = p;
-        samples.push({ u, p: p.clone(), t: t.clone(), r: r.clone(), dist });
+        samples.push({ idx:i, u, p: p.clone(), t: t.clone(), r: r.clone(), dist });
       }
     }
     const totalLen = samples[samples.length - 1].dist;
@@ -158,6 +158,20 @@
       envMapIntensity: 1.6,
       side: THREE.DoubleSide
     });
+    map.anisotropy=4;
+    roadMat.clearcoatNormalMap=bump;
+    roadMat.clearcoatNormalScale=new THREE.Vector2(.12,.19);
+    // Ribbon UV measures distance in 34 m lamp spans. Offset banks by half a span.
+    roadMat.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        float lane=vMapUv.x/3.0;
+        float phase=fract(vMapUv.y+step(lane,0.5)*0.5+0.5)-0.5;
+        float edge=abs(lane-0.5)-0.38;
+        float glint=exp(-edge*edge*76.0-phase*phase*22.0);
+        float grazing=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.0);
+        outgoingLight+=vec3(.68,.84,1.)*glint*(.06+grazing*.55)*(1.0-roughnessFactor);
+        #include <opaque_fragment>`);
+    };
     const roadGeo = ribbon(curve, count, width, 0, 1 / 34);
     const road = new THREE.Mesh(roadGeo, roadMat);
     road.receiveShadow = true;
@@ -173,17 +187,21 @@
     group.add(shoulder);
 
     // curbs
-    const curbMat = new THREE.MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.5, metalness: 0.2, emissive: 0x101418 });
+    const curbMat = new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide, color: 0xb8bcc4, roughness: 0.5, metalness: 0.2, emissive: 0x101418 });
     for (const side of [-1, 1]) {
-      const cg = ribbon(curve, count, 1.5, 0.035, 1 / 10);
+      const cg = ribbon(curve, count*4, 1.5, 0.035, 1 / 10);
       // offset the ribbon: shift to side
-      const pos = cg.attributes.position;
+      const pos = cg.attributes.position, colors=[];
       for (let i = 0; i < pos.count; i++) {
         const idx2 = Math.floor(i / 2);
-        const s2 = samples[idx2 % count];
+        const s2={r:new THREE.Vector3().crossVectors(curve.getTangentAt(idx2/(count*4)),new THREE.Vector3(0,1,0)).normalize()};
+        pos.setY(i,pos.getY(i)+[0,.045,.058,.045][idx2%4]);
+        colors.push(...(idx2%8<4?[1,.025,.04]:[1,1,1]));
         pos.setX(i, pos.getX(i) + s2.r.x * side * (width / 2 + 0.75));
         pos.setZ(i, pos.getZ(i) + s2.r.z * side * (width / 2 + 0.75));
       }
+      cg.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+      cg.computeVertexNormals();
       const cm = new THREE.Mesh(cg, curbMat);
       cm.receiveShadow = true;
       group.add(cm);
@@ -259,7 +277,10 @@
     const poleGeo = new THREE.CylinderGeometry(0.09, 0.13, 8.5, 6);
     const lampGeo = new THREE.PlaneGeometry(5.4, 3.0);
     const lampEvery = 34;
-    const lampN = Math.floor(totalLen / lampEvery) * 2;
+    const lampN = Math.ceil(totalLen / lampEvery) * 2;
+    const banks=new THREE.InstancedMesh(new THREE.BoxGeometry(4,.76,.22),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,4,5)}),lampN);
+    group.add(banks);
     const poles = new THREE.InstancedMesh(poleGeo, poleMat, lampN);
     let pi = 0;
     for (let d = 0; d < totalLen; d += lampEvery) {
@@ -276,6 +297,8 @@
         }));
         glowM.position.set(px + s2.r.x * -side * 2.2, s2.p.y + 7.0, pz + s2.r.z * -side * 2.2);
         glowM.lookAt(s2.p.x, s2.p.y + 2, s2.p.z);
+        glowM.updateMatrix();
+        banks.setMatrixAt(pi-1,glowM.matrix);
         group.add(glowM);
       }
     }
@@ -501,7 +524,7 @@
     const gateTex = VG.bannerTexture('VELOCE GT', 'START / FINISH');
     const gMat = new THREE.MeshBasicMaterial({ map: gateTex, side: THREE.DoubleSide });
     const banner = new THREE.Mesh(new THREE.PlaneGeometry(width + 4, 3.2), gMat);
-    banner.position.y = 8.4;
+    banner.rotation.y=Math.PI; banner.position.y = 8.4;
     gate.add(banner);
     const gPoleMat = new THREE.MeshStandardMaterial({ color: 0x22262f, roughness: 0.4, metalness: 0.9 });
     for (const sx of [-1, 1]) {

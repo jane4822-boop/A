@@ -85,6 +85,15 @@ window.VG = window.VG || {};
       }
       g.stroke();
     }
+    for(let i=0;i<5;i++){
+      const x=65+rnd()*310,y=rnd()*220, bend=rnd()*110-55;
+      for(const offset of [0,74]){
+        const fade=g.createLinearGradient(0,y,0,y+262);
+        fade.addColorStop(0,'transparent');fade.addColorStop(.42,'rgba(0,0,0,.78)');fade.addColorStop(1,'transparent');
+        g.strokeStyle=fade;g.lineWidth=10;g.beginPath();g.moveTo(x+offset,y);
+        g.quadraticCurveTo(x+offset+bend,y+150,x+offset+bend*.65,y+262);g.stroke();
+      }
+    }
     return VG.tex(c, { repeat: [10, 4], srgb: true });
   };
 

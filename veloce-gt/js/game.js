@@ -146,10 +146,21 @@
   let envTarget = null;
   function setupEnvironment(def) {
     const sky = makeSky(def);
+    if(scene.background?.isTexture)scene.background.dispose();
     scene.background = sky;
     const pmrem = new THREE.PMREMGenerator(renderer);
-    pmrem.compileEquirectangularShader();
-    const rt = pmrem.fromEquirectangular(sky);
+    const rig=new THREE.Scene();
+    rig.background=sky;
+    const panel=new THREE.BoxGeometry(6,.82,.12);
+    const lights=[new THREE.MeshBasicMaterial({color:new THREE.Color(6,8,11)}),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(10,7,5)})];
+    for(let i=0;i<12;i++){
+      const a=i*PI/6,bank=new THREE.Mesh(panel,lights[i%2]);
+      bank.position.set(Math.sin(a)*22,6+(i%3)*2,Math.cos(a)*22);
+      bank.lookAt(0,0,0);rig.add(bank);
+    }
+    const rt=pmrem.fromScene(rig,0,.1,100);
+    panel.dispose();lights.forEach(m=>m.dispose());
     if (envTarget) envTarget.dispose();
     envTarget = rt;
     scene.environment = rt.texture;
@@ -255,7 +266,7 @@
       if (o.geometry) o.geometry.dispose && o.geometry.dispose();
       if (o.material) {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
-        mats.forEach((m) => { if (m.map && m.map.dispose) m.map.dispose(); if (m.dispose) m.dispose(); });
+        mats.forEach((m) => { for(const tex of new Set([m.map,m.normalMap,m.roughnessMap]))tex?.dispose(); if (m.dispose) m.dispose(); });
       }
     });
     while (S.world.children.length) S.world.remove(S.world.children[0]);
@@ -273,6 +284,88 @@
       grip: def.stats.grip + t.tires * 0.05,
       nitro: def.stats.nitro + t.nitro * 0.06
     };
+  }
+
+  const el=id=>document.getElementById(id);
+  const views=['CHASE','BUMPER','COCKPIT','HELI'];
+  const grades=['LQ','MQ','HQ','ULTRA'];
+  let view=0,manual=-1,grade=lowQ?1:2,elapsed=0,frames=0,good=0;
+  function cycleView(){
+    if(S.mode!=='race')return;
+    view=(view+1)%4;
+    el('camView').textContent='V · '+views[view];
+    el('cabin').hidden=view!==2;
+    el('camView').blur();
+  }
+  el('cabin').hidden=true;
+  el('camView').onclick=cycleView;
+  el('detail').onclick=()=>{
+    manual=manual===-1?3:manual-1;
+    grade=manual===-1?(lowQ?1:2):manual;
+    elapsed=frames=good=0;
+    resize();el('detail').blur();
+  };
+  function adapt(dt){
+    if(manual!==-1||dt<=0||document.hidden)return;
+    elapsed+=dt;frames++;
+    if(elapsed<2.5)return;
+    const fps=frames/elapsed;
+    elapsed=frames=0;
+    good=fps>57?good+1:0;
+    if(fps<47&&grade>0){grade--;resize();}
+    else if(good>=3&&grade<(lowQ?1:3)){grade++;good=0;resize();}
+  }
+
+  // Sample elapsed times at 5 m gates. Compare consecutive cars at the same gate.
+  const rows=Array.from({length:6},()=>{
+    const node=document.createElement('div');
+    node.innerHTML='<b></b><strong></strong><span></span>';
+    el('tower').append(node);return node;
+  });
+  function telemetry(){
+    const len=S.track.totalLen;
+    const grid=[{car:P,name:'YOU',d:P.lap*len+P.s,alive:true},
+      ...S.rivals.map(r=>({car:r,name:r.def.name.slice(0,3),d:r.progress,alive:r.alive}))];
+    for(const {car,d,alive} of grid){
+      if(!alive)continue;
+      const gate=Math.floor(d/5);
+      if(car.gate!==gate){
+        car.gate=gate;
+        car.times??=new Map();
+        car.times.set(gate,P.time);
+      }
+    }
+    if(S.race.nextTower>P.time)return;
+    S.race.nextTower=P.time+.10;
+    grid.sort((a,b)=>Number(b.alive)-Number(a.alive)||b.d-a.d);
+    grid.forEach(({car,name,d,alive},i)=>{
+      const node=rows[i],front=grid[i-1];
+      let interval='LEADER';
+      if(!alive)interval='OUT';
+      else if(front){
+        const stamp=front.car.times?.get(car.gate);
+        const gap=!stamp||front.car.gate===car.gate?(front.d-d)/Math.max(25,front.car.speed):car.times.get(car.gate)-stamp;
+        interval='+'+Math.max(0,gap).toFixed(2)+'s';
+      }
+      node.classList.toggle('me',car===P);
+      node.children[0].textContent=i+1;
+      node.children[1].textContent=name;
+      node.children[2].textContent=interval;
+    });
+    const split=el('split'),r=S.race;
+    if(r.until>P.time){
+      split.textContent=r.split;split.style.color=r.color;
+    }else{
+      split.textContent='S'+(r.sector+1)+' · '+VG.fmtTime(P.time-r.sectorStart)+'  Δ —';
+      split.style.color='#b6e5ff';
+    }
+  }
+  function sectorEnd(){
+    const r=S.race,i=r.sector,t=P.time-r.sectorStart,b=r.pb[i];
+    r.split='S'+(i+1)+' · '+VG.fmtTime(t)+'  Δ '+(b?(t>=b?'+':'')+(t-b).toFixed(3):'—');
+    r.color=!b||t<b?'#52ffbd':'#ffc25d';
+    r.until=P.time+4;r.pb[i]=Math.min(b||Infinity,t);
+    r.sectorStart=P.time;r.sector=(i+1)%3;
   }
 
   function startRace() {
@@ -297,11 +390,11 @@
     P.model.add(head);
     P.model.add(head.target);
     P.headLight = head;
-    const hero = new THREE.PointLight(0x9fd4ff, 240, 32, 2);
+    const hero = new THREE.PointLight(0x9fd4ff, 68, 32, 2);
     hero.position.set(0, 4.6, 1.2);
     P.model.add(hero);
-    const heroTail = new THREE.PointLight(0xff3355, 16, 12, 2);
-    heroTail.position.set(0, 0.9, -2.6);
+    const heroTail = new THREE.PointLight(0xff3355, 2.8, 12, 2);
+    heroTail.position.set(0, 1.3, -3.2);
     P.model.add(heroTail);
     P.nitroMax = 100 + (stats.nitro - 0.5) * 24;
     P.nitro = P.nitroMax * 0.55;
@@ -316,12 +409,17 @@
     P.pos.copy(startSample.p);
     P.yaw = Math.atan2(startSample.t.x, startSample.t.z);
     P.speed = 0; P.velLat = 0; P.vy = 0; P.airY = 0; P.airborne = false;
-    P.lastIdx = S.track.count - 8; P.s = P.lastIdx * (total / S.track.count); P.prevS = P.s;
+    P.lastIdx = startSample.idx; P.lastInfo=S.track.infoAt(P.pos,P.lastIdx); P.s = startSample.dist; P.prevS = P.s;
     P.lap = 0; P.finished = false; P.time = 0; P.lapStart = 0; P.bestLap = 0;
     P.takedowns = 0; P.perfects = 0; P.topKmh = 0; P.destroyed = 0;
     P.boosting = false; P.holding = false; P.chargeT = 0; P.boostI = 0; P.perfectTimer = 0;
     P.drifting = false; P.driftAmt = 0; P.spinRot = 0; P.spinning = false; P.spinAngle = 0;
     P.gear = 1; P.rpm = 0.2;
+    P.times=new Map();P.gate=null;P.dive=0;
+    P.model.rotation.order='YXZ';
+    P.model.rotation.y=P.yaw;
+    camState.pos.copy(P.pos).addScaledVector(startSample.t,-6);camState.pos.y+=2.2;
+    camState.look.copy(P.pos).addScaledVector(startSample.t,11);
     P.model.position.copy(P.pos);
     P.model.visible = true;
 
@@ -339,7 +437,7 @@
       const base = 40 + rdef.stats.top * 26 + i * 1.6;
       S.rivals.push({
         def: rdef, model, s: rs, lap: 0, lat: rlat, targetLat: rlat,
-        speed: base, base, alive: true, respawn: 0, progress: rs,
+        speed: 0, base, alive: true, respawn: 0, progress: rs,
         trailA: i * 1, wobble: Math.random() * 6.28
       });
       const info = S.track.sAt(rs);
@@ -347,7 +445,7 @@
       model.rotation.y = Math.atan2(info.t.x, info.t.z);
     }
 
-    S.race = { startTime: performance.now(), laps: S.laps, countdown: 3.6, finished: false };
+    S.race = { sector:0,sectorStart:0,pb:[],startTime: performance.now(), laps: S.laps, countdown: 3.6, finished: false };
     S.mode = 'race';
     P.time = 0;
     VG.HUD.setPlay(true);
@@ -513,12 +611,15 @@
       P.offTime = 0;
     }
 
+    if(P.lap>0&&S.race.sector<2&&P.s>=track.totalLen*(S.race.sector+1)/3)sectorEnd();
     // ---- lap logic ----
     if (P.prevS > track.totalLen * 0.75 && P.s < track.totalLen * 0.25) {
       P.lap++;
       const lt = P.time - P.lapStart;
       P.lapStart = P.time;
-      if (P.lap >= 1) {
+      if(P.lap===1){S.race.sectorStart=P.time;S.race.sector=0;}
+      if (P.lap > 1 && S.race.sector===2) {
+        sectorEnd();
         if (!P.bestLap || lt < P.bestLap) { P.bestLap = lt; VG.HUD.toast('BEST LAP ' + VG.fmtTime(lt), '#ffd34d'); }
       }
       if (P.lap > S.race.laps && !P.finished) finishRace();
@@ -599,6 +700,8 @@
       P.model.rotation.x = VG.damp(P.model.rotation.x, 0, 6, dt);
     }
     // wheel spin + steer
+    P.dive=VG.damp(P.dive,input.brake&&!P.airborne?Math.min(1,P.speed/18):0,10,dt);
+    P.model.rotation.x+=P.dive*.045;
     const ud = P.model.userData;
     const wheelSpin = P.speed * dt / 0.36;
     ud.wheels.forEach((w) => {
@@ -615,7 +718,8 @@
     P.topKmh = Math.max(P.topKmh, kmh);
     P.gear = VG.clamp(1 + Math.floor(VG.clamp(P.speed / P.baseMax, 0, 1) * 6.4), 1, 7);
     const gearPitch = P.baseMax / 6.4;
-    P.rpm = 0.16 + ((P.speed % gearPitch) / gearPitch) * 0.84;
+    P.rpm=P.gear===7?VG.clamp(.68+(P.speed/gearPitch-6)*.65,.68,1):
+      VG.lerp(P.gear===1?.16:.58,1,(P.speed%gearPitch)/gearPitch);
     if (P.boosting) P.rpm = Math.min(1, P.rpm + 0.12);
 
     // ---- drift smoke / skid marks ----
@@ -692,7 +796,7 @@
       rpm: P.rpm, gear: P.gear,
       throttle: input.brake ? 0.1 : 1,
       speedRatio: P.speed / 85,
-      drift: P.driftAmt,
+      drift: Math.max(P.driftAmt,Math.min(.72,Math.abs(P.velLat)*.055)*Math.min(1,P.speed/40)),
       nitro: P.boostI,
       boost: P.boosting,
       perfect: P.perfectTimer > 0
@@ -737,7 +841,7 @@
           r.alive = true;
           r.model.visible = true;
           r.speed = r.base * 0.9;
-          r.lap = P.lap;
+          r.lap = P.lap-(P.s<70?1:0);r.progress=r.lap*track.totalLen+back;
           effects.ring(r.model.position.clone(), 0x66ddff, 8);
         }
         continue;
@@ -819,7 +923,21 @@
     camera.rotateZ(VG.damp(camState.roll, roll, 6, dt));
     camState.roll = roll;
 
-    const targetFov = 62 + speedRatio * 9 + P.boostI * 13 + (P.perfectTimer > 0 ? 7 : 0);
+    const vibration=(Math.max(0,speedRatio-.88)*2+P.boostI)*.012;
+    if(view===1||view===2){
+      camera.position.copy(P.pos).addScaledVector(fwd,view===1?2.42:.22);
+      camera.position.y+=(view===1?.54:1.12)-P.dive*.07;
+      const aim=camera.position.clone().addScaledVector(fwd,30);
+      aim.y-=.6+P.dive*1.5;
+      camera.lookAt(aim);camera.rotateZ(VG.clamp(drift*.1,-.055,.055));
+      el('rim').style.transform='translateX(-50%) rotate('+((+input.left-input.right)*-40)+'deg)';
+    }else if(view===3){
+      camera.position.copy(P.pos).addScaledVector(fwd,-22).addScaledVector(right,14*Math.sin(t*.18));
+      camera.position.y+=32;
+      camera.lookAt(P.pos.clone().addScaledVector(fwd,8));
+    }else camera.rotateX(-P.dive*.027);
+    camera.translateY(vibration*Math.sin(t*103));camera.rotateZ(vibration*.12*Math.cos(t*84));
+    const targetFov = [62,72,68,44][view] + speedRatio * 9 + P.boostI * 13 + (P.perfectTimer > 0 ? 7 : 0);
     camState.fov = VG.damp(camState.fov, targetFov, 5, dt);
     camera.fov = camState.fov;
     camera.updateProjectionMatrix();
@@ -1010,6 +1128,7 @@
         case 'ArrowUp': case 'KeyW': break;
         case 'ShiftLeft': case 'ShiftRight': input.drift = true; break;
         case 'Space': input.nitro = true; e.preventDefault(); break;
+        case 'KeyV': cycleView(); break;
         case 'KeyQ': input.spin = true; spinRequest = true; break;
         case 'Enter':
           if (S.mode === 'title') { VG.Audio.resume(); goGarage(); }
@@ -1106,7 +1225,7 @@
     return {
       pos: rankOfPlayer(), total: S.rivals.length + 1,
       lap: Math.max(1, P.lap), laps: S.race ? S.race.laps : S.laps,
-      time: P.time, best: P.bestLap,
+      time: P.time-P.lapStart, best: P.bestLap,
       credits: S.save.credits + Math.floor(P.time * 0), takedowns: P.takedowns,
       kmh: P.speed * 3.6, maxKmh: 340,
       nitro: P.nitro, nitroMax: P.nitroMax,
@@ -1135,7 +1254,7 @@
       } else {
         VG.Audio.update({ active: true, rpm: 0.2, gear: 1, throttle: 0, speedRatio: 0, drift: 0, nitro: 0 }, dt);
       }
-      updateRivals(dt);
+      if(racing)updateRivals(dt);
       updateCamera(dt);
     } else if (S.mode === 'garage' || S.mode === 'title') {
       // showroom camera orbit
@@ -1170,6 +1289,8 @@
     const speedRatio = VG.clamp(P.speed / (P.baseMax || 70), 0, 1.4);
     const boosting = P.boostI || 0;
     const blur = (S.mode === 'race' ? (speedRatio * 0.32 + boosting * 0.9 + (P.perfectTimer > 0 ? 0.35 : 0)) : 0.12 + S.mode === 'garage' ? 0 : 0);
+    const inside=(view===1||view===2)&&P.model&&S.world.visible;
+    if(inside)P.model.traverse(o=>{if(o.isMesh||o.isSprite)o.layers.disable(0);});
     post.render(scene, camera, {
       time: S.clock,
       blur: S.mode === 'race' ? blur : 0.08,
@@ -1177,9 +1298,10 @@
       perfect: P.perfectTimer > 0 ? VG.clamp(P.perfectTimer, 0, 1) : 0,
       flash: S.flash,
       exposure: 1.22,
-      bloom: 0.62,
+      bloom: [0,.34,.56,.72][grade],
       vignette: 0.92
     });
+    if(inside)P.model.traverse(o=>{if(o.isMesh||o.isSprite)o.layers.enable(0);});
   }
 
   let last = performance.now();
@@ -1204,6 +1326,7 @@
     if (steps === 10) acc = 0;
 
     if (S.mode === 'race') {
+      telemetry();adapt(dtReal);
       VG.HUD.update(hudState());
       VG.HUD.drawMinimap(
         { x: P.pos.x, z: P.pos.z, yaw: P.yaw },
@@ -1224,7 +1347,16 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const pr = lowQ ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, w > 1400 ? 1.5 : 2);
+    const pr=Math.min([.68,.9,1.35,2][grade],(devicePixelRatio||1)*[.68,.9,1,1.25][grade]);
+    el('detail').textContent=(manual<0?'AUTO · ':'')+grades[grade];
+    renderer.shadowMap.enabled=grade>0;
+    const size=[256,512,1024,2048][grade];
+    if(moon.shadow.mapSize.x!==size){
+      moon.shadow.map?.dispose();moon.shadow.map=null;
+      moon.shadow.mapSize.set(size,size);
+    }
+    const samples=grade>=2?4:0;
+    if(post.sceneRT.samples!==samples){post.sceneRT.dispose();post.sceneRT.samples=samples;}
     renderer.setPixelRatio(pr);
     post.setSize(w, h, pr);
   }
