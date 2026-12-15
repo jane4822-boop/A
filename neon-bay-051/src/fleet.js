@@ -64,6 +64,16 @@ function vehicle(type) {
     box(chrome, 0, belt - 0.14, 0, w + 0.025, 0.23, length);
   }
   const wheels = [];
+  /* driver door (left side) — swings open for the boarding transition */
+  let door = null;
+  if (!bus) {
+    door = new T.Group();
+    door.position.set(-w / 2 - 0.005, belt * 0.6, length * 0.2);
+    root.add(door);
+    part(door, body, 0, 0.01, -length * 0.15, 0.05, (height - belt) * 0.9, length * 0.29);
+    part(door, glass, 0, (height - belt) * 0.44, -length * 0.16, 0.045, (height - belt) * 0.4, length * 0.23);
+    part(door, dark, 0, -0.02, -length * 0.29, 0.055, (height - belt) * 0.18, 0.05);
+  }
   for (const side of [-1, 1]) {
     box(
       lamp,
@@ -114,6 +124,9 @@ function vehicle(type) {
     tail,
     wheels,
     r,
+    door,
+    doorOpen: 0,
+    doorTarget: 0,
   };
 }
 
@@ -222,6 +235,12 @@ export function fleet(scene, data, p) {
       c.root.visible = own
         ? p.camMode !== 'first'
         : c.root.position.distanceToSquared(p.position) < 230 ** 2;
+      if (c.door) {
+        const goal = c.doorTarget ? 1 : 0;
+        c.doorOpen += (goal - c.doorOpen) * Math.min(1, dt * 9);
+        if (!c.doorTarget && c.doorOpen < 0.01) c.doorOpen = 0;
+        c.door.rotation.y = c.doorOpen * 1.05;
+      }
       if (!c.root.visible) continue;
       c.lamp.emissiveIntensity = 0.72 + night * 4;
       c.tail.emissiveIntensity = own && p.moveInput.fwd < 0 ? 8 : 1 + night;

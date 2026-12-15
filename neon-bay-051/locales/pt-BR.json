@@ -1,12 +1,12 @@
 {
-  "ui.tagline": "Mundo aberto de Busan · M3",
+  "ui.tagline": "Mundo aberto de Busan · M4",
   "ui.loading": "Carregando dados do mundo…",
   "ui.loading.hint": "Gwangalli · Millak · Marine City · Haeundae · estrada Sanbok",
   "ui.attribution": "Dados de mapa © OpenStreetMap contributors (ODbL 1.0) · edifícios VWorld",
   "ui.start": "Clique para começar",
   "ui.lang": "Idioma",
   "ui.help": "Controles (H)",
-  "ui.help.body": "WASD / setas: mover · Shift: correr · V: andar↔dirigir · C: câmera · 1–5: hora do dia · T: tonemapping · H: ajuda · Mouse: olhar (clique para travar) · Q Trocar · Clique para atacar · Clique do meio para mirar · Role para zoom · V perto do veículo para entrar/sair",
+  "ui.help.body": "WASD / setas: mover · Shift: correr · Space: pular · V: andar↔dirigir (a porta abre) · C: câmera · 1–5: hora do dia · T: tonemapping · H: ajuda · Mouse: olhar (clique para travar) · Q Trocar · Clique esquerdo para atacar (combo de 3) · Clique do meio para mirar · Role para zoom · Celular: alavanca à esquerda para mover, botões à direita (atacar / correr / pular / entrar), arraste o resto para olhar",
   "ui.close": "Fechar",
   "hud.mode.walk": "A pé",
   "hud.mode.car": "Carro",
@@ -39,5 +39,10 @@
   "m2.car2": "SUV",
   "m2.car3": "Táxi de Busan",
   "m2.car4": "Ônibus",
-  "hud.time.blue": "Hora azul"
+  "hud.time.blue": "Hora azul",
+  "m4.attack": "Atacar",
+  "m4.run": "Correr",
+  "m4.jump": "Pular",
+  "m4.board": "Entrar",
+  "m4.stick": "Alavanca"
 }

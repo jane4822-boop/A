@@ -1,0 +1,44 @@
+{
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost"
+    },
+    {
+      "type": "log",
+      "text": "THREE.WebGLRenderer: Context Lost."
+    },
+    {
+      "type": "log",
+      "text": "THREE.WebGLRenderer: Context Restored."
+    }
+  ],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m4_run.png",
+    "/workspace/browser/neon_bay_m4_punch.png",
+    "/workspace/browser/neon_bay_m4_jump.png",
+    "/workspace/browser/neon_bay_m4_board.png",
+    "/workspace/browser/neon_bay_m4_seated.png",
+    "/workspace/browser/neon_bay_m4_night_car.png",
+    "/workspace/browser/neon_bay_m4_night.png",
+    "/workspace/browser/neon_bay_m4_aerial.png"
+  ],
+  "checks": {
+    "runSpeed": 10.5,
+    "punch": {
+      "kind": 2,
+      "shoulder": 0.51
+    },
+    "jump": false,
+    "board": {
+      "transition": {
+        "phase": "enter",
+        "t": 0.27
+      },
+      "door": 0.83
+    },
+    "nightDriveKmh": 115.9
+  },
+  "errorCount": 0
+}

@@ -1,0 +1,151 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [],
+  "checks": {
+    "move": {
+      "walk": {
+        "speed": 4.8,
+        "moved": 4.44,
+        "facingFollowsMove": 0.0
+      },
+      "run": {
+        "speed": 10.5,
+        "running": true
+      },
+      "gait": {
+        "hipSwing": 1.413,
+        "legsOpposed": true,
+        "kneeBend": 1.45,
+        "armSwing": 1.58,
+        "torsoLean": -0.28,
+        "hipBob": 0.067
+      },
+      "strafe": {
+        "facing": -3.008,
+        "cameraYaw": -1.437,
+        "rigYaw": -3.008,
+        "delta": 1.57
+      }
+    },
+    "actions": {
+      "jump": {
+        "jumpY": 0.84,
+        "grounded": false,
+        "kneeAir": -1.329,
+        "feetY": 1.26,
+        "landed": true
+      },
+      "mouseLook": {
+        "deltaYaw": -0.528,
+        "pitch": -0.158
+      },
+      "combo": [
+        {
+          "chain": 0,
+          "kind": 0,
+          "attacks": 1,
+          "shoulderX": 1.48,
+          "twist": 0.51
+        },
+        {
+          "chain": 1,
+          "kind": 1,
+          "attacks": 2,
+          "shoulderX": 1.48,
+          "twist": -0.51
+        },
+        {
+          "chain": 2,
+          "kind": 2,
+          "attacks": 3,
+          "shoulderX": 1.96,
+          "twist": 0.68
+        }
+      ],
+      "wheel": {
+        "from": 1,
+        "to": 1.33,
+        "camDistance": 5.52
+      }
+    },
+    "vehicle": {
+      "nearCar": {
+        "type": 0,
+        "d": 2
+      },
+      "board": {
+        "midTransition": {
+          "phase": "enter",
+          "t": 0.16
+        },
+        "doorOpenMid": 0.65,
+        "camBlendMid": 0.01,
+        "mode": "car",
+        "camBlend": 1,
+        "doorClosed": 0.01
+      },
+      "drive": {
+        "kmh": 68.4,
+        "mode": "car"
+      },
+      "exit": {
+        "midTransition": {
+          "phase": "exit",
+          "t": 0.33
+        },
+        "mode": "walk",
+        "camBlend": 0
+      }
+    },
+    "ui": {
+      "title": "NEON BAY 051 — Busan Open World · M4",
+      "tagline": "NEON BAY 051 — Busan Open World · M4",
+      "padDesktop": false,
+      "webgl2": true,
+      "locales": [
+        {
+          "locale": "en",
+          "attack": "Attack",
+          "board": "Board",
+          "help": "WASD / arrows: move · Shift: run · Space"
+        },
+        {
+          "locale": "ja",
+          "attack": "攻撃",
+          "board": "乗車",
+          "help": "WASD / 矢印: 移動 · Shift: 走る · Space: ジャンプ "
+        },
+        {
+          "locale": "es",
+          "attack": "Atacar",
+          "board": "Subir",
+          "help": "WASD / flechas: mover · Shift: correr · "
+        },
+        {
+          "locale": "pt-BR",
+          "attack": "Atacar",
+          "board": "Entrar",
+          "help": "WASD / setas: mover · Shift: correr · Sp"
+        },
+        {
+          "locale": "ko",
+          "attack": "공격",
+          "board": "탑승",
+          "help": "WASD / 방향키: 이동 · Shift: 달리기 · Space: 점프 "
+        }
+      ],
+      "helpSheet": {
+        "opened": true,
+        "closed": true
+      }
+    }
+  },
+  "blocks": {
+    "move": "ok",
+    "actions": "ok",
+    "vehicle": "ok",
+    "ui": "ok"
+  },
+  "errorCount": 0
+}

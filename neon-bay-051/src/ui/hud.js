@@ -55,11 +55,8 @@ export class Hud {
       <div class="help-sheet" id="help-sheet" hidden>
         <h3 data-i18n="ui.help"></h3>
         <p data-i18n="ui.help.body"></p>
+        <p class="help-attrib" data-i18n="ui.attribution"></p>
         <button class="hud-chip" id="help-close" data-i18n="ui.close"></button>
-      </div>
-      <div class="touch-hint" id="touch-hint">
-        <div class="stick-zone"></div>
-        <div class="look-zone"></div>
       </div>
     `;
 

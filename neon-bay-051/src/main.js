@@ -10,6 +10,7 @@ import { initI18n, t, getLocale, setLocale, nextLocale } from './i18n.js';
 import { loadWorldData, buildWorld } from './world/osm-world.js';
 import { Player } from './controls.js';
 import { Hud } from './ui/hud.js';
+import { TouchPad } from './ui/touch.js';
 import { RenderPipeline, TIME_ORDER, TONEMAP_ORDER } from '../render-pipeline/index.js';
 
 /* -------- title constant → every title / meta tag ------------------------ */
@@ -91,6 +92,7 @@ async function boot() {
   });
 
   let freeCam = false;
+  let paused = false;
   const groundNear=camera.near;
   function resetView(){
     camera.updateProjectionMatrix();
@@ -115,6 +117,8 @@ async function boot() {
   });
 
   player.city = new City(player,scene,data,pipeline,hud);
+  const pad = new TouchPad({ player, city: player.city, hud });
+  player.city.pad = pad;
   const setTime = (name) => {
     pipeline.setPreset(name);
     hud.refresh();
@@ -154,6 +158,52 @@ async function boot() {
   window.addEventListener('resize', resize);
 
   /* debug surface used by the headless verification harness */
+  const rot = (g) => ({
+    x: +g.rotation.x.toFixed(3),
+    y: +g.rotation.y.toFixed(3),
+    z: +g.rotation.z.toFixed(3),
+  });
+  function rigState() {
+    const a = player.city?.actor;
+    if (!a) return null;
+    return {
+      visible: a.root.visible,
+      feetY: +a.root.position.y.toFixed(2),
+      yaw: +a.root.rotation.y.toFixed(3),
+      hipsY: +a.hips.position.y.toFixed(3),
+      hips: rot(a.hips),
+      torso: rot(a.torso),
+      head: rot(a.head),
+      gun: a.gun.visible,
+      arms: a.arms.map((v) => ({ shoulder: rot(v.shoulder), elbow: rot(v.elbow) })),
+      legs: a.legs.map((v) => ({
+        hip: rot(v.hip),
+        knee: rot(v.knee),
+        ankle: rot(v.ankle),
+      })),
+    };
+  }
+  function padState() {
+    if (!pad) return null;
+    const box = (el) => {
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+    };
+    return {
+      visible: pad.visible,
+      mobile: player.mobile,
+      stick: box(pad.el.stick),
+      knob: pad.el.knob.style.transform,
+      buttons: [...pad.root.querySelectorAll('.tbtn')].map((b) => ({
+        id: b.id,
+        label: b.textContent.trim(),
+        on: b.classList.contains('on'),
+        near: b.classList.contains('near'),
+        box: box(b),
+      })),
+    };
+  }
+
   const debug = {
     ready: true,
     state: () => ({
@@ -167,6 +217,12 @@ async function boot() {
       iblGenerations: pipeline.stats.generations,
       iblLastMs: pipeline.stats.lastGenerationMs,
       player: player.state(),
+      rig: rigState(),
+      car: player.ride ? player.ride.type : null,
+      nearCar: player.city?.nearCar
+        ? { type: player.city.nearCar.car?.type ?? null, d: +(player.city.nearCar.d ?? 99).toFixed(1) }
+        : null,
+      attacks: player.city?.attacks ?? 0,
       world: world.stats,
       drawCalls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
@@ -178,6 +234,17 @@ async function boot() {
     placeAt: (x, z, yaw) => { player.teleport(x, z, yaw); return player.state(); },
     mode: (m) => { player.setMode(m); hud.refresh(); return player.mode; },
     camera: (m) => { player.camMode = m; return player.camMode; },
+    /* ---- M4 hooks ---- */
+    jump: () => player.jump(),
+    run: (on) => player.setRun(on),
+    attack: (id = 99) => { player.city.beginAttack(id); return player.city.chain; },
+    arm: (on) => { const c = player.city; c.armed = on ?? !c.armed; if (!c.armed) player.ads = false; return c.armed; },
+    board: () => player.city.board(),
+    rig: () => rigState(),
+    pad: () => padState(),
+    layout: () => ({ w: innerWidth, h: innerHeight, touch: pad.visible }),
+    orbit: (o) => { player.orbit = o || null; return !!player.orbit; },
+    lock: (on = true) => { player.pointerLocked = !!on; return player.pointerLocked; },
     lang: async (l) => { await setLocale(l); applyTitle(); hud.refresh(); return getLocale(); },
     aerial: (opts = {}) => {
       freeCam = true;
@@ -201,12 +268,14 @@ async function boot() {
     press: (keys) => { keys.forEach((k) => player.keys.add(k)); return [...player.keys]; },
     release: (keys) => { keys.forEach((k) => player.keys.delete(k)); return [...player.keys]; },
     step: (dt) => { player.update(dt); return player.state(); },
+    pause: (v = true) => { paused = !!v; return paused; },
+    hudSync: (dt = 0.6) => { hud.update(dt); pad.update(); return document.getElementById('hud-speed').textContent; },
     frames: () => frames,
     fps: () => hud.fps,
     helpVisible: () => !hud.el.sheet.hidden,
   };
 
-  window.NB051 = { THREE, renderer, scene, camera, pipeline, player, world, hud, debug, GAME_TITLE, TIME_ORDER, TONEMAP_ORDER };
+  window.NB051 = { THREE, renderer, scene, camera, pipeline, player, world, hud, debug, pad, GAME_TITLE, TIME_ORDER, TONEMAP_ORDER };
 
   if (boot) {
     boot.classList.add('done');
@@ -215,18 +284,23 @@ async function boot() {
 
   function frame() {
     const dt = Math.min(0.05, clock.getDelta());
-    elapsed += dt;
-    if (!freeCam) player.update(dt);
-    world.setSeaTime(elapsed);
-    pipeline.update(dt);
-    adapt(dt);
+    if (!paused) {
+      elapsed += dt;
+      if (!freeCam) player.update(dt);
+      world.setSeaTime(elapsed);
+      pipeline.update(dt);
+      adapt(dt);
+    }
     const u=pipeline.tonemap.uniforms;
     u.planes.value.set(camera.near,camera.far);
     u.focal.value=pipeline.tonemap.height*.5*camera.projectionMatrix.elements[5];
     u.motion.value=player.mode==='car'&&!freeCam?THREE.MathUtils.smoothstep(Math.abs(player.speed),10,36):0;
     coast.draw(level);
     pipeline.render();
-    hud.update(dt);
+    if (!paused) {
+      hud.update(dt);
+      pad.update();
+    }
     frames++;
     requestAnimationFrame(frame);
   }

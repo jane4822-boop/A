@@ -1,0 +1,368 @@
+{
+  "console": [],
+  "errors": [],
+  "shots": [
+    "/workspace/browser/neon_bay_m4_mobile_controls.png",
+    "/workspace/browser/neon_bay_m4_mobile_night.png"
+  ],
+  "checks": {
+    "padVisible": true,
+    "buttons": [
+      "t-swap",
+      "t-aim",
+      "t-run",
+      "t-jump",
+      "t-board",
+      "t-attack"
+    ],
+    "labels": {
+      "t-swap": "Swap",
+      "t-aim": "Aim",
+      "t-run": "Run",
+      "t-jump": "Jump",
+      "t-board": "Board",
+      "t-attack": "Attack"
+    },
+    "stick": {
+      "during": {
+        "vx": 0,
+        "vy": 1,
+        "knob": "translate(-50%, -50%) translate(0px, -46px)"
+      },
+      "speed": 4.8,
+      "moved": 4.44,
+      "release": {
+        "active": false,
+        "knob": "translate(-50%, -50%) translate(0px, 0px)"
+      }
+    },
+    "btnJump": {
+      "before": 0,
+      "after": 0.72,
+      "pressedClass": true
+    },
+    "btnAttack": {
+      "before": 0,
+      "after": 1,
+      "kind": 0
+    },
+    "btnRun": {
+      "before": false,
+      "after": true,
+      "onClass": true
+    },
+    "sprint": {
+      "speed": 10.5,
+      "running": true
+    },
+    "framesBefore": 79,
+    "stickHeld": {
+      "stick": {
+        "active": true,
+        "id": 9,
+        "vx": 0,
+        "vy": 0.92
+      },
+      "knob": "translate(-50%, -50%) translate(0px, -42px)"
+    },
+    "rigAtShot": [
+      -0.61,
+      0.61
+    ],
+    "framesAfter": 81,
+    "lookDrag": {
+      "yaw0": -1.437,
+      "yaw1": -1.789,
+      "delta": -0.352,
+      "pitch": -0.09
+    },
+    "btnBoard": {
+      "near": true,
+      "label": "Board",
+      "labelNow": "Exit",
+      "mode": "car",
+      "camBlend": 1
+    },
+    "layout": {
+      "boxes": {
+        "t-stick": {
+          "x": 18,
+          "y": 238,
+          "w": 136,
+          "h": 136
+        },
+        "t-run": {
+          "x": 690,
+          "y": 238,
+          "w": 64,
+          "h": 64
+        },
+        "t-jump": {
+          "x": 764,
+          "y": 238,
+          "w": 64,
+          "h": 64
+        },
+        "t-board": {
+          "x": 690,
+          "y": 312,
+          "w": 64,
+          "h": 64
+        },
+        "t-attack": {
+          "x": 764,
+          "y": 312,
+          "w": 64,
+          "h": 64
+        },
+        "t-swap": {
+          "x": 730,
+          "y": 200,
+          "w": 48,
+          "h": 30
+        },
+        "t-aim": {
+          "x": 784,
+          "y": 200,
+          "w": 44,
+          "h": 30
+        }
+      },
+      "overlaps": [],
+      "overflow": [],
+      "w": 844,
+      "h": 390
+    }
+  },
+  "boot": {
+    "quality": "low",
+    "title": "NEON BAY 051 — Busan Open World · M4",
+    "locale": "en",
+    "time": "day",
+    "tonemap": "ACES",
+    "exposure": 1.1,
+    "sunDir": {
+      "x": 0.017,
+      "y": 0.875,
+      "z": 0.485
+    },
+    "iblGenerations": 1,
+    "iblLastMs": 41,
+    "player": {
+      "mode": "walk",
+      "camMode": "third",
+      "pos": {
+        "x": -1860,
+        "y": 2.1,
+        "z": 120
+      },
+      "yaw": -1.35,
+      "facing": -1.35,
+      "pitch": -0.09,
+      "speed": 0,
+      "kmh": 0,
+      "jumpY": 0,
+      "grounded": true,
+      "running": false,
+      "ads": false,
+      "camBlend": 0,
+      "transition": null,
+      "pointerLocked": false,
+      "mobile": true
+    },
+    "rig": {
+      "visible": true,
+      "feetY": 0.42,
+      "yaw": -1.35,
+      "hipsY": 0.967,
+      "hips": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "torso": {
+        "x": -0.02,
+        "y": 0,
+        "z": 0
+      },
+      "head": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "gun": false,
+      "arms": [
+        {
+          "shoulder": {
+            "x": -0.04,
+            "y": -0.11,
+            "z": -0.1
+          },
+          "elbow": {
+            "x": 0.26,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "shoulder": {
+            "x": -0.04,
+            "y": 0.11,
+            "z": 0.1
+          },
+          "elbow": {
+            "x": 0.26,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "legs": [
+        {
+          "hip": {
+            "x": 0,
+            "y": 0,
+            "z": -0.025
+          },
+          "knee": {
+            "x": -0.05,
+            "y": 0,
+            "z": 0
+          },
+          "ankle": {
+            "x": 0.05,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "hip": {
+            "x": 0,
+            "y": 0,
+            "z": 0.025
+          },
+          "knee": {
+            "x": -0.05,
+            "y": 0,
+            "z": 0
+          },
+          "ankle": {
+            "x": 0.05,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "car": null,
+    "nearCar": {
+      "type": 0,
+      "d": 3.7
+    },
+    "attacks": 0,
+    "world": {
+      "buildings": 29346,
+      "roads": 5543,
+      "coastSegments": 27,
+      "bridges": 18,
+      "terrainVerts": 38809,
+      "bridgeInfo": {
+        "name": "광안대로",
+        "length": 3605,
+        "towers": 2,
+        "cables": 16,
+        "edgeLights": 2
+      },
+      "drawCalls": 5
+    },
+    "drawCalls": 1,
+    "triangles": 2,
+    "frames": 33
+  },
+  "pad": {
+    "visible": true,
+    "mobile": true,
+    "stick": {
+      "x": 18,
+      "y": 238,
+      "w": 136,
+      "h": 136
+    },
+    "knob": "",
+    "buttons": [
+      {
+        "id": "t-swap",
+        "label": "Swap",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 730,
+          "y": 200,
+          "w": 48,
+          "h": 30
+        }
+      },
+      {
+        "id": "t-aim",
+        "label": "Aim",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 784,
+          "y": 200,
+          "w": 44,
+          "h": 30
+        }
+      },
+      {
+        "id": "t-run",
+        "label": "Run",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 690,
+          "y": 238,
+          "w": 64,
+          "h": 64
+        }
+      },
+      {
+        "id": "t-jump",
+        "label": "Jump",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 764,
+          "y": 238,
+          "w": 64,
+          "h": 64
+        }
+      },
+      {
+        "id": "t-board",
+        "label": "Board",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 690,
+          "y": 312,
+          "w": 64,
+          "h": 64
+        }
+      },
+      {
+        "id": "t-attack",
+        "label": "Attack",
+        "on": false,
+        "near": false,
+        "box": {
+          "x": 764,
+          "y": 312,
+          "w": 64,
+          "h": 64
+        }
+      }
+    ]
+  },
+  "errorCount": 0
+}
