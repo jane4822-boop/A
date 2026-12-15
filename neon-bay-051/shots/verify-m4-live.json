@@ -1,0 +1,39 @@
+{
+  "live": "https://jane4822-boop.github.io/A/neon-bay-051/",
+  "title": "NEON BAY 051 — Busan Open World · M4",
+  "padDesktop": false,
+  "version": "NEON BAY 051 — Busan Open World · M4",
+  "liveRun": {
+    "speed": 10.43,
+    "grounded": true
+  },
+  "pad": {
+    "visible": true,
+    "buttons": [
+      "Swap",
+      "Aim",
+      "Run",
+      "Jump",
+      "Board",
+      "Attack"
+    ],
+    "stick": {
+      "x": 18,
+      "y": 238,
+      "w": 136,
+      "h": 136
+    }
+  },
+  "liveMobile": {
+    "speed": 4.71,
+    "moved2d": null,
+    "knob": "translate(-50%, -50%) translate(0px, -46px)",
+    "stick": {
+      "active": false,
+      "id": null,
+      "vx": 0,
+      "vy": 0
+    }
+  },
+  "errors": []
+}
