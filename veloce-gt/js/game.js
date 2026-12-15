@@ -780,8 +780,8 @@
     const right = new V3(Math.cos(P.yaw), 0, -Math.sin(P.yaw));
     const speedRatio = VG.clamp(P.speed / P.baseMax, 0, 1.4);
     const drift = P.velLat * 0.06;
-    const dist = 7.4 + speedRatio * 1.7 + P.boostI * 1.0;
-    const height = 2.55 + speedRatio * 0.25 + P.airY * 0.15;
+    const dist = 5.75 + speedRatio * 1.35 + P.boostI * 0.85;
+    const height = 2.12 + speedRatio * 0.22 + P.airY * 0.15;
 
     const want = new V3(
       P.pos.x - fwd.x * dist + right.x * (drift * 3.4 + (input.left ? 0.5 : 0) - (input.right ? 0.5 : 0)),
@@ -794,9 +794,9 @@
     camState.pos.z = VG.damp(camState.pos.z, want.z, lambda, dt);
 
     const lookAt = new V3(
-      P.pos.x + fwd.x * 15 + right.x * drift * 5,
-      P.pos.y + 1.3 + P.airY * 0.2,
-      P.pos.z + fwd.z * 15 + right.z * drift * 5
+      P.pos.x + fwd.x * 11.2 + right.x * drift * 5,
+      P.pos.y + 1.18 + P.airY * 0.2,
+      P.pos.z + fwd.z * 11.2 + right.z * drift * 5
     );
     camState.look.lerp(lookAt, 1 - Math.exp(-9 * dt));
 
@@ -1140,6 +1140,7 @@
     } else if (S.mode === 'garage' || S.mode === 'title') {
       // showroom camera orbit
       const t = S.clock;
+      if (S.pinCam) { /* verification camera holds the shot */ } else {
       const r = S.mode === 'garage' ? 9.6 : 11.5;
       camera.position.set(Math.sin(t * 0.16) * r, 3.4 + Math.sin(t * 0.3) * 0.3, Math.cos(t * 0.16) * r);
       camera.fov = 42;
@@ -1147,6 +1148,8 @@
       camera.up.set(0, 1, 0);
       camera.lookAt(0, 1.0, 0);
       if (S.showroomCar) S.showroomCar.rotation.y = 0.6 + Math.sin(t * 0.25) * 0.5;
+      }
+      if (S.showroomCar && S.pinCam) S.showroomCar.rotation.y = S.pinYaw || 0;
       moon.position.set(8, 16, 10);
       moon.target.position.set(0, 0.6, 0);
       moon.target.updateMatrixWorld();
@@ -1301,6 +1304,26 @@
       return this.state();
     },
     goGarage() { goGarage(); },
+    showCar(id) {
+      const i = VG.CARS.findIndex((c) => c.id === id);
+      if (i >= 0) { S.carIndex = i; if (!S.save.owned.includes(id)) S.save.owned.push(id); }
+      if (S.showroom) setShowroomCar(carDefCurrent());
+      if (S.hudRefresh) S.hudRefresh();
+      return carDefCurrent().id;
+    },
+    cam(az, el, dist, lookY, yaw) {
+      const a = (az || 0) * PI / 180, e = (el || 8) * PI / 180;
+      const d = dist || 8.4, ly = lookY == null ? 0.75 : lookY;
+      camera.position.set(Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d + ly, Math.cos(a) * Math.cos(e) * d);
+      camera.lookAt(0, ly, 0);
+      camera.fov = 34;
+      camera.updateProjectionMatrix();
+      S.pinCam = true;
+      S.pinYaw = (yaw || 0) * PI / 180;
+      if (S.showroomCar) S.showroomCar.rotation.y = S.pinYaw;
+      return { az, el, dist: d, cam: camera.position.toArray() };
+    },
+    unpin() { S.pinCam = false; },
     skipCountdown() { if (S.race) S.race.countdown = 0.5; },
     placeAt(progress, speed) {
       if (!S.track) return null;
