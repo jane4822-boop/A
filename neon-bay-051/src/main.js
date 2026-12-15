@@ -1,7 +1,8 @@
+import {Coast} from '../render-pipeline/coast.js';
 import {City} from './city.js';
 /**
  * NEON BAY 051 — boot.
- * Real Busan coordinates (OSM ODbL) + VWorld 건물 실측 + render-pipeline M1.
+ * Real Busan coordinates (OSM ODbL) + VWorld 건물 실측 + render-pipeline M3.
  */
 import * as THREE from 'three';
 import { GAME_TITLE, SUBTITLE, WORLD, RENDER } from './config.js';
@@ -64,6 +65,20 @@ async function boot() {
   const world = buildWorld(data, { extent: WORLD.extent, terrainSegments: WORLD.grid });
   scene.add(world.root);
   pipeline.register(world.root);
+  const coast=new Coast(world,pipeline);
+  const mobile=matchMedia('(pointer: coarse)').matches;
+  const preset=new URLSearchParams(location.search).get('quality');
+  const requested=['low','medium','high'].indexOf(preset);
+  let level=requested>=0?requested:mobile?1:2;
+  let count=0,total=0,slow=0;
+  function adapt(dt){
+    if(requested>=0||!level||document.hidden||frames<35)return;
+    total+=dt;
+    if(++count<75)return;
+    slow=total/count>.0205?slow+1:0;
+    count=total=0;
+    if(slow>=2){level--;slow=0;resize();}
+  }
   pipeline.onUpdate((p) => world.setEmissive(p.emissive));
 
   const player = new Player({
@@ -96,6 +111,7 @@ async function boot() {
       case 'Digit1': setTime('morning'); break;
       case 'Digit2': setTime('day'); break;
       case 'Digit3': setTime('sunset'); break;
+      case 'Digit5': setTime('blue'); break;
       case 'Digit4': setTime('night'); break;
       case 'KeyV': player.toggleMode(); hud.refresh(); break;
       case 'KeyC': player.toggleCamera(); break;
@@ -109,18 +125,22 @@ async function boot() {
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, RENDER.pixelRatioCap));
+    const cap=[.78,1.05,RENDER.pixelRatioCap][level];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap,Math.sqrt([440000,980000,2800000][level]/(w*h))));
+    pipeline.tonemap.uniforms.quality.value=level;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     pipeline.setSize(w, h, renderer.getPixelRatio());
   }
+  resize();
   window.addEventListener('resize', resize);
 
   /* debug surface used by the headless verification harness */
   const debug = {
     ready: true,
     state: () => ({
+      quality:['low','medium','high'][level],
       title: document.title,
       locale: getLocale(),
       time: pipeline.presetName,
@@ -179,6 +199,12 @@ async function boot() {
     if (!freeCam) player.update(dt);
     world.setSeaTime(elapsed);
     pipeline.update(dt);
+    adapt(dt);
+    const u=pipeline.tonemap.uniforms;
+    u.planes.value.set(camera.near,camera.far);
+    u.focal.value=pipeline.tonemap.height*.5*camera.projectionMatrix.elements[5];
+    u.motion.value=player.mode==='car'&&!freeCam?THREE.MathUtils.smoothstep(Math.abs(player.speed),10,36):0;
+    coast.draw(level);
     pipeline.render();
     hud.update(dt);
     frames++;

@@ -246,3 +246,9 @@ body.locked #view { cursor: none; }
   .ads #aim,.m2 button:active{color:#05202a;background:var(--neon)}
   .driving nav{grid-template-columns:80px}
 }
+@media (max-height:500px) and (orientation:landscape),(max-width:960px){
+ .hud-time span,.hud-title{display:none}
+ .hud-time{min-width:32px;padding:5px}
+ .hud-time em{font-size:12px;color:inherit}
+ .hud-top{justify-content:center}
+}

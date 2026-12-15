@@ -153,7 +153,7 @@ export class RenderPipeline {
     this.clouds.followCamera(this.camera);
     this.fog.setCamera(this.camera);
     this._syncFromSun();
-    if (this.ibl.update(dt, this.sky)) this.stats.generations = this.ibl.generations;
+    if (this.sun.isSettled && this.ibl.update(dt, this.sky)) this.stats.generations = this.ibl.generations;
     this.stats.lastGenerationMs = this.ibl.lastGenerationMs;
     return this;
   }

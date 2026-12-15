@@ -26,4 +26,4 @@ export { ProceduralIBL } from './env.js';
 export { ToneMapper, TonemapMode, TONEMAP_ORDER } from './tonemap.js';
 export { RenderPipeline } from './pipeline.js';
 
-export const PIPELINE_VERSION = '1.0.0-M1';
+export const PIPELINE_VERSION = '3.0.0-M3';

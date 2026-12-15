@@ -10,6 +10,7 @@ const TIME_KEYS = [
   ['day', '2'],
   ['sunset', '3'],
   ['night', '4'],
+  ['blue', '5'],
 ];
 
 export class Hud {
@@ -101,6 +102,7 @@ export class Hud {
   refresh() {
     this.root.querySelectorAll('[data-i18n]').forEach((el) => {
       el.textContent = t(el.dataset.i18n);
+      if(el.parentElement.dataset.time) el.parentElement.title=el.textContent;
     });
     this.el.title.textContent = window.__GAME_TITLE__ ?? '';
     this.el.lang.textContent = getLocale();

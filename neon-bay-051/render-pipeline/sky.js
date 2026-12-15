@@ -1,3 +1,4 @@
+import {air} from './coast.js';
 /**
  * render-pipeline / sky.js — procedural atmospheric sky (M1)
  *
@@ -59,6 +60,7 @@ uniform vec3  uNightHorizon;
 uniform vec3  uAmbient;
 uniform vec3  uGroundColor;
 uniform float uGain;
+${air}
 
 const vec3  BETA_R = vec3(5.8e-6, 13.5e-6, 33.1e-6);
 const float BETA_M = 2.5e-8;
@@ -126,8 +128,9 @@ void main() {
   // below the horizon: the dome blends into the ground/sea colour so the
   // horizon line is never a hard seam under the fog
   vec3 below = mix(uGroundColor, uNightHorizon, uNightMix);
-  color = mix(color, below, smoothstep(0.004, -0.08, up));
+  color = mix(color, below, 1.0-smoothstep(-0.08, 0.004, up));
 
+  color=mix(airLight(dir,uSunDir,uSunColor,uNightMix),color,.72*smoothstep(.0,.32,abs(dir.y))+.25*pow(max(dot(dir,uSunDir),0.),512.));
   gl_FragColor = vec4(max(color, vec3(0.0)) * uExposure, 1.0);
 }
 `;

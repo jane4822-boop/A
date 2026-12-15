@@ -1,3 +1,4 @@
+import {air} from './coast.js';
 /**
  * render-pipeline / fog.js — height fog (M1)
  *
@@ -45,6 +46,8 @@ uniform float uRPFogFalloff;
 uniform float uRPFogBase;
 uniform float uRPFogMax;
 uniform float uRPFogSunPower;
+uniform float bayNight,bayLights,bayWet;
+${air}
 
 vec3 rpApplyHeightFog(vec3 color, vec3 worldPos) {
   vec3  toP   = worldPos - uRPFogCamPos;
@@ -64,7 +67,7 @@ vec3 rpApplyHeightFog(vec3 color, vec3 worldPos) {
   // forward scattering: fog lit by the sun when looking toward it
   vec3  viewDir = -toP / max(dist, 0.0001);
   float mu      = max(dot(viewDir, uRPFogSunDir), 0.0);
-  vec3  fogCol  = mix(uRPFogColor, uRPFogSunColor, pow(mu, 6.0) * uRPFogSunPower);
+  vec3  fogCol = airLight(-viewDir,uRPFogSunDir,uRPFogSunColor,bayNight);
   return mix(color, fogCol, f);
 }
 `;
@@ -140,6 +143,7 @@ export class HeightFog {
     const prev = material.onBeforeCompile;
     material.onBeforeCompile = function (shader, renderer) {
       if (prev) prev.call(this, shader, renderer);
+      Object.assign(shader.uniforms,uniforms);
       shader.uniforms.uRPFogCamPos = uniforms.uRPFogCamPos;
       shader.uniforms.uRPFogColor = uniforms.uRPFogColor;
       shader.uniforms.uRPFogSunColor = uniforms.uRPFogSunColor;

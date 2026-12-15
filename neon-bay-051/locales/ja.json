@@ -1,12 +1,12 @@
 {
-  "ui.tagline": "釜山オープンワールド · M2",
+  "ui.tagline": "釜山オープンワールド · M3",
   "ui.loading": "ワールドデータを読み込み中…",
   "ui.loading.hint": "広安里 · 民楽 · マリンシティ · 海雲台 · 山腹道路",
   "ui.attribution": "地図データ © OpenStreetMap contributors (ODbL 1.0) · 建物実測 VWorld",
   "ui.start": "クリックして開始",
   "ui.lang": "言語",
   "ui.help": "操作方法 (H)",
-  "ui.help.body": "WASD / 矢印: 移動 · Shift: 走る · V: 徒歩↔車両 · C: 視点 · 1〜4: 時間帯 · T: トーンマップ · H: ヘルプ · マウス: 視点（クリックで固定） · Q 切替 · クリックで攻撃 · ホイール押下で照準 · スクロールでズーム · 車の近くでVで乗降",
+  "ui.help.body": "WASD / 矢印: 移動 · Shift: 走る · V: 徒歩↔車両 · C: 視点 · 1〜5: 時間帯 · T: トーンマップ · H: ヘルプ · マウス: 視点（クリックで固定） · Q 切替 · クリックで攻撃 · ホイール押下で照準 · スクロールでズーム · 車の近くでVで乗降",
   "ui.close": "閉じる",
   "hud.mode.walk": "徒歩",
   "hud.mode.car": "車両",
@@ -38,5 +38,6 @@
   "m2.car1": "セダン",
   "m2.car2": "SUV",
   "m2.car3": "釜山タクシー",
-  "m2.car4": "市内バス"
+  "m2.car4": "市内バス",
+  "hud.time.blue": "ブルーアワー"
 }

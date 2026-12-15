@@ -74,7 +74,14 @@ export const TIME_PRESETS = {
   },
 };
 
-export const TIME_ORDER = ['morning', 'day', 'sunset', 'night'];
+TIME_PRESETS.blue={
+ ...TIME_PRESETS.sunset,label:'blue',az:268,el:-4,nightMix:.68,starIntensity:.45,
+ ambient:0x243965,sunColor:0xff9872,sunIntensity:.37,lightIntensity:.62,
+ lightColor:0x9fbaff,hemiSky:0x678fea,hemiIntensity:.68,exposure:1.29,
+ cloudSun:0xfa8871,cloudSky:0x425b96,cloudShadow:0x273253,cloudOpacity:.66,
+ fogDensity:.00029,emissive:1.38
+};
+export const TIME_ORDER = ['morning', 'day', 'sunset', 'blue', 'night'];
 
 const NUMERIC = [
   'az', 'el', 'sunIntensity', 'rayleigh', 'turbidity', 'mieG', 'nightMix',

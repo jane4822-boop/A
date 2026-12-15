@@ -1,12 +1,12 @@
 {
-  "ui.tagline": "부산 오픈월드 · M2",
+  "ui.tagline": "부산 오픈월드 · M3",
   "ui.loading": "월드 데이터 불러오는 중…",
   "ui.loading.hint": "광안리 · 민락 · 마린시티 · 해운대 · 산복도로",
   "ui.attribution": "지도 데이터 © OpenStreetMap contributors (ODbL 1.0) · 건물 실측 VWorld",
   "ui.start": "클릭해서 시작",
   "ui.lang": "언어",
   "ui.help": "조작법 (H)",
-  "ui.help.body": "WASD / 방향키: 이동 · Shift: 달리기 · V: 도보↔차량 · C: 시점 전환 · 1~4: 시간대 · T: 톤매핑 · H: 도움말 · 마우스: 시점(클릭하여 고정) · Q 전환 · 클릭 공격 · 휠 클릭 조준 · 스크롤 줌 · V 차량 근처에서 탑승/하차",
+  "ui.help.body": "WASD / 방향키: 이동 · Shift: 달리기 · V: 도보↔차량 · C: 시점 전환 · 1~5: 시간대 · T: 톤매핑 · H: 도움말 · 마우스: 시점(클릭하여 고정) · Q 전환 · 클릭 공격 · 휠 클릭 조준 · 스크롤 줌 · V 차량 근처에서 탑승/하차",
   "ui.close": "닫기",
   "hud.mode.walk": "도보",
   "hud.mode.car": "차량",
@@ -38,5 +38,6 @@
   "m2.car1": "세단",
   "m2.car2": "SUV",
   "m2.car3": "부산택시",
-  "m2.car4": "시내버스"
+  "m2.car4": "시내버스",
+  "hud.time.blue": "블루아워"
 }

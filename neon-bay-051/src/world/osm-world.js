@@ -10,126 +10,6 @@
 import * as THREE from 'three';
 import { Terrain } from './terrain.js';
 
-const smoothstep = (x) => {
-  const t = Math.min(1, Math.max(0, x));
-  return t * t * (3 - 2 * t);
-};
-
-/* ---------------------------------------------------------------- textures */
-
-function canvasTexture(size, draw, { wrapS = THREE.RepeatWrapping, wrapT = THREE.RepeatWrapping } = {}) {
-  const cv = document.createElement('canvas');
-  cv.width = size;
-  cv.height = size;
-  const ctx = cv.getContext('2d');
-  draw(ctx, size);
-  const tex = new THREE.CanvasTexture(cv);
-  tex.wrapS = wrapS;
-  tex.wrapT = wrapT;
-  tex.anisotropy = 4;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-function asphaltTexture() {
-  return canvasTexture(128, (ctx, s) => {
-    ctx.fillStyle = '#6d7178';
-    ctx.fillRect(0, 0, s, s);
-    const img = ctx.getImageData(0, 0, s, s);
-    for (let i = 0; i < img.data.length; i += 4) {
-      const n = 18 * (Math.random() - 0.5);
-      img.data[i] += n;
-      img.data[i + 1] += n;
-      img.data[i + 2] += n;
-    }
-    ctx.putImageData(img, 0, 0);
-    // edge lines
-    ctx.fillStyle = 'rgba(226,226,214,0.85)';
-    ctx.fillRect(4, 0, 3, s);
-    ctx.fillRect(s - 7, 0, 3, s);
-    // dashed centre line
-    ctx.fillStyle = 'rgba(240,226,170,0.8)';
-    for (let y = 0; y < s; y += 42) ctx.fillRect(s / 2 - 2, y, 4, 24);
-  });
-}
-
-function facadeTexture() {
-  return canvasTexture(64, (ctx, s) => {
-    ctx.fillStyle = '#e6e9ed';
-    ctx.fillRect(0, 0, s, s);
-    ctx.fillStyle = 'rgba(108,120,134,0.6)';
-    const cols = 4;
-    const rows = 5;
-    const w = s / cols;
-    const h = s / rows;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        ctx.fillRect(c * w + w * 0.18, r * h + h * 0.22, w * 0.64, h * 0.5);
-      }
-    }
-  });
-}
-
-function windowEmissiveTexture() {
-  return canvasTexture(64, (ctx, s) => {
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, s, s);
-    const cols = 4;
-    const rows = 5;
-    const w = s / cols;
-    const h = s / rows;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const lit = Math.random() < 0.62;
-        if (!lit) continue;
-        const warm = Math.random();
-        ctx.fillStyle = warm > 0.72 ? 'rgba(150,235,255,1)' : `rgba(255,${200 + Math.floor(30 * warm)},${150 + Math.floor(70 * warm)},1)`;
-        ctx.fillRect(c * w + w * 0.18, r * h + h * 0.22, w * 0.64, h * 0.5);
-      }
-    }
-  });
-}
-
-function waterNormalTexture() {
-  const s = 128;
-  const cv = document.createElement('canvas');
-  cv.width = s;
-  cv.height = s;
-  const ctx = cv.getContext('2d');
-  const height = new Float32Array(s * s);
-  for (let y = 0; y < s; y++) {
-    for (let x = 0; x < s; x++) {
-      height[y * s + x] =
-        0.6 * Math.sin((x / s) * Math.PI * 8 + Math.sin((y / s) * Math.PI * 4) * 2.0) +
-        0.4 * Math.sin((y / s) * Math.PI * 10 + Math.cos((x / s) * Math.PI * 6) * 1.5) +
-        0.25 * (Math.random() - 0.5);
-    }
-  }
-  const img = ctx.createImageData(s, s);
-  const at = (x, y) => height[((y + s) % s) * s + ((x + s) % s)];
-  for (let y = 0; y < s; y++) {
-    for (let x = 0; x < s; x++) {
-      const dx = (at(x + 1, y) - at(x - 1, y)) * 0.5;
-      const dy = (at(x, y + 1) - at(x, y - 1)) * 0.5;
-      const nx = -dx * 1.6;
-      const ny = -dy * 1.6;
-      const nz = 1.0;
-      const len = Math.hypot(nx, ny, nz);
-      const i = (y * s + x) * 4;
-      img.data[i] = ((nx / len) * 0.5 + 0.5) * 255;
-      img.data[i + 1] = ((ny / len) * 0.5 + 0.5) * 255;
-      img.data[i + 2] = ((nz / len) * 0.5 + 0.5) * 255;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(cv);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(420, 420);
-  return tex;
-}
-
 /* ------------------------------------------------------------------ roads */
 
 function buildRoads(roads, terrain) {
@@ -202,7 +82,6 @@ function buildRoads(roads, terrain) {
   geo.setIndex(indices);
   geo.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({
-    map: asphaltTexture(),
     vertexColors: true,
     roughness: 0.52,
     metalness: 0.02,
@@ -223,9 +102,6 @@ function buildBuildings(list, terrain) {
   const geo = new THREE.BoxGeometry(1, 1, 1);
   geo.translate(0, 0.5, 0);
   const mat = new THREE.MeshStandardMaterial({
-    map: facadeTexture(),
-    emissiveMap: windowEmissiveTexture(),
-    emissive: new THREE.Color(0xffffff),
     emissiveIntensity: 0,
     roughness: 0.8,
     metalness: 0.08,
@@ -406,7 +282,7 @@ function buildSea() {
     roughness: 0.17,
     metalness: 0.0,
     envMapIntensity: 0.85,
-    normalMap: waterNormalTexture(),
+
     normalScale: new THREE.Vector2(0.18, 0.18),
     transparent: true,
     opacity: 0.96,
@@ -475,11 +351,7 @@ export function buildWorld(data, opts = {}) {
       }
     },
     setSeaTime(t) {
-      const nm = sea.material.normalMap;
-      if (nm) {
-        nm.offset.x = t * 0.012;
-        nm.offset.y = t * 0.008;
-      }
+      if (sea.material.uniforms?.seconds) sea.material.uniforms.seconds.value = t;
     },
   };
 }
