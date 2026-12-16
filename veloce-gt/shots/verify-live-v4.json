@@ -1,0 +1,60 @@
+{
+  "url": "https://jane4822-boop.github.io/A/veloce-gt/index.html",
+  "checked_at": "2026-12-16 09:55~10:25 KST",
+  "environment": "headless Chromium (Playwright) · SwiftShader WebGL2 · GPU 없음",
+  "note": "각 항목은 같은 날 실행한 verify_live_*.py 스크립트의 콘솔 출력값을 그대로 옮겨 적었다. 스크립트는 이 폴더에 함께 있다.",
+  "deploy": {
+    "repo": "jane4822-boop/A",
+    "commit": "764711c",
+    "author": "NEON BAY <neonbay@users.noreply.github.com>",
+    "files_live": 13,
+    "sha256_match_local": "13/13 (index.html, css/hud.css, js x10, vendor/three.min.js)"
+  },
+  "desktop_1280x720": {
+    "load_s": 3.69,
+    "track_cards": ["neon-harbor", "midnight-tunnel", "downtown-grid", "sky-bridge", "neon-crossing", "canyon-run"],
+    "car_catalogue": [
+      ["VELOCE 180", "스타터 스포츠 쿠페"],
+      ["AURELIO V12", "이탈리아 V12 미드십"],
+      ["KÖNIG 6RS", "독일 리어엔진 스포츠"],
+      ["GODAI VRX", "일본 AWD GT 쿠페"],
+      ["MERIDIAN GT", "독일 프론트엔진 GT"],
+      ["TESSERACT S", "전기 하이퍼카"],
+      ["KRONOS V4 APEX", "독일 프론트엔진 트윈포드 쿠페"],
+      ["STUTTGART 91R RS", "리어엔진 트랙 머신"]
+    ],
+    "garage_labels": {
+      "KRONOS V4 APEX": "KRONOS V4 APEX / 독일 프론트엔진 트윈포드 쿠페",
+      "STUTTGART 91R RS": "STUTTGART 91R RS / 리어엔진 트랙 머신"
+    },
+    "drive_real_keys": {"kmh": 236, "gear": 6, "lap": 1, "rank": 6, "track": "neon-harbor", "mode": "race"},
+    "nitro_real_space": {"kmh_boosting": 292, "boosting": true, "boostI": 1.0, "fov": 83.5, "kmh_after": 327},
+    "drift_real_shift": {"stage": 3, "charge": 2.09, "boost_after_release_s": 1.77, "input_drift_seen": true},
+    "item": {"box_pickup": {"index": 0, "pending": "shield"}, "held_after_roulette": "shield",
+             "use_by_F_key": {"itemsUsed": 1, "shieldT": 4.27}},
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "context_lost": false
+  },
+  "tracks_all_six": {
+    "neon-harbor":    {"kmh": 262, "boxes": 21, "obstacles": 26, "console_errors": []},
+    "midnight-tunnel":{"kmh": 145, "boxes": 15, "obstacles": 26, "console_errors": []},
+    "downtown-grid":  {"kmh": 260, "boxes": 18, "obstacles": 26, "console_errors": []},
+    "sky-bridge":     {"kmh": 262, "boxes": 24, "obstacles": 26, "console_errors": []},
+    "neon-crossing":  {"kmh": 260, "boxes": 15, "obstacles": 26, "console_errors": []},
+    "canyon-run":     {"kmh": 262, "boxes": 25, "obstacles": 26, "console_errors": []}
+  },
+  "mobile_844x390": {
+    "touch": true,
+    "kmh": 83,
+    "steer_kmh": 85.27,
+    "item_tap": {"items_used": 1, "boost_s": 2.52},
+    "nitro_hold": {"kmh": 318, "boosting": true, "fov": 84.4},
+    "portrait_notice_display": "flex",
+    "circuit_list": {"scrollable": true, "client_px": 164, "scroll_px": 270, "panel_overflow": false, "start_button_top_px": 265},
+    "last_card_tap": {"id": "canyon-run", "selected": true, "race_started": "canyon-run"},
+    "console_errors": [],
+    "request_failed": []
+  }
+}
