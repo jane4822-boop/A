@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "shots")
 PORT = 8153
 os.makedirs(SHOTS, exist_ok=True)
-CARS = ["starter", "aurelia", "konig", "godai", "meridian", "tesseract"]
+CARS = ["starter", "aurelio", "konig", "godai", "meridian", "tesseract", "kronos-v4", "stuttgart-91r"]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

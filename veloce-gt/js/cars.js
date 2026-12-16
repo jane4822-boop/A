@@ -15,7 +15,7 @@
       desc: '가볍고 다루기 쉬운 2.0L 터보 쿠페. 드리프트 입문용.'
     },
     {
-      id: 'aurelia', name: 'AURELIO V12', tag: '이탈리아 V12 미드십', price: 42000,
+      id: 'aurelio', name: 'AURELIO V12', tag: '이탈리아 V12 미드십', price: 42000,
       color: 0xd81f2a, accent: 0xffd166, cls: 'super',
       stats: { top: 0.93, accel: 0.90, grip: 0.80, nitro: 0.86 },
       desc: '이탈리아 V12 슈퍼카 스타일. 최고속과 가속이 폭발적이지만 접지력은 까다롭다.'
@@ -342,7 +342,7 @@
     },
 
     /* ---------------- AURELIO V12 — Italian mid-engine --------------- */
-    aurelia: {
+    aurelio: {
       L: 4.72, wheelR: 0.348, tireF: 0.300, tireR: 0.340,
       axF: 1.415, axR: -1.400, trackF: 0.808, trackR: 0.848,
       px: 0.60, py: 1.72, tuck: 0.085, uSh: 0.52,

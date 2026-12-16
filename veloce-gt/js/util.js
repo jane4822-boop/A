@@ -474,15 +474,13 @@ window.VG = window.VG || {};
       const raw = localStorage.getItem(KEY);
       if (!raw) return VG.defaultSave();
       const s = JSON.parse(raw);
-      /* v4 uses fictional marques — carry a garage saved under the old car ids */
-      const LEGACY = { 'bmw-m4': 'kronos-v4', 'porsche-911': 'stuttgart-91r' };
-      if (Array.isArray(s.owned)) s.owned = Array.from(new Set(s.owned.map((id) => LEGACY[id] || id)));
-      if (s.tuning) {
-        for (const oldId of Object.keys(LEGACY)) {
-          if (!s.tuning[oldId]) continue;
-          if (!s.tuning[LEGACY[oldId]]) s.tuning[LEGACY[oldId]] = s.tuning[oldId];
-          delete s.tuning[oldId];
-        }
+      /* id renamed when the car became AURELIO V12 — keep a garage bought on this origin */
+      if (Array.isArray(s.owned)) {
+        s.owned = Array.from(new Set(s.owned.map((id) => (id === 'aurelia' ? 'aurelio' : id))));
+      }
+      if (s.tuning && s.tuning.aurelia && !s.tuning.aurelio) {
+        s.tuning.aurelio = s.tuning.aurelia;
+        delete s.tuning.aurelia;
       }
       const d = VG.defaultSave();
       return Object.assign(d, s, { settings: Object.assign(d.settings, s.settings || {}) });
