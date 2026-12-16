@@ -95,7 +95,7 @@
         this.pos[i3 + 3] = B.x; this.pos[i3 + 4] = B.y; this.pos[i3 + 5] = B.z;
         const alive = active && i < this.filled;
         const f = alive ? VG.clamp(1 - i / this.segs, 0, 1) : 0;
-        const fade = f * f * 0.4;
+        const fade = f * f * 0.30;
         col[i3] = this.color.r * fade; col[i3 + 1] = this.color.g * fade; col[i3 + 2] = this.color.b * fade;
         col[i3 + 3] = this.color.r * fade; col[i3 + 4] = this.color.g * fade; col[i3 + 5] = this.color.b * fade;
       }

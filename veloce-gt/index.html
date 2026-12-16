@@ -17,9 +17,7 @@
       <div class="pos-big"><span id="posNum">1</span><span class="pos-of">/<span id="posTot">6</span></span></div>
       <div class="pos-label">POSITION</div>
     </div>
-    <div id="tower"></div>
     <div class="hud-lap">
-      <div id="split">S1 · Δ —</div>
       <div class="lap-line"><span id="lapNum">1</span>/<span id="lapTot">3</span> LAP</div>
       <div class="lap-time" id="raceTime">0:00.000</div>
       <div class="lap-best" id="bestLap">BEST —</div>
@@ -31,25 +29,37 @@
     </div>
   </div>
 
-  <div id="director"><button id="camView">V · CHASE</button><button id="detail">AUTO</button></div>
-  <div id="cabin"><div id="rim"></div></div>
   <div class="hud-center">
     <div id="toast" class="toast"></div>
     <div id="combo" class="combo"></div>
   </div>
 
   <div class="hud-bottom">
-    <div class="nitro-block">
-      <div class="nitro-head">
-        <span class="nitro-title">DRS / NITRO</span>
-        <span class="nitro-stage" id="nitroStage">STAGE I</span>
+    <div class="hud-left-stack">
+      <div class="item-block">
+        <div class="item-slot" id="itemSlot">
+          <span class="item-icon" id="itemIcon">—</span>
+          <span class="item-key">F</span>
+        </div>
+        <div class="item-name" id="itemName">NO ITEM</div>
       </div>
-      <div class="nitro-bar" id="nitroBar">
-        <div class="nitro-fill" id="nitroFill"></div>
-        <div class="nitro-perfect" id="nitroPerfect"></div>
-        <div class="nitro-ticks"></div>
+      <div class="nitro-block">
+        <div class="nitro-head">
+          <span class="nitro-title">NITRO</span>
+          <span class="nitro-stage" id="nitroStage">STAGE I</span>
+        </div>
+        <div class="nitro-bar" id="nitroBar">
+          <div class="nitro-fill" id="nitroFill"></div>
+          <div class="nitro-perfect" id="nitroPerfect"></div>
+          <div class="nitro-ticks"></div>
+        </div>
+        <div class="nitro-hint" id="nitroHint">SPACE / NITRO 버튼</div>
+        <div class="drift-row">
+          <span class="drift-label">DRIFT</span>
+          <span class="drift-pips" id="driftPips"><i></i><i></i><i></i></span>
+          <span class="drift-charge"><i id="driftFill"></i></span>
+        </div>
       </div>
-      <div class="nitro-hint" id="nitroHint">SPACE / NITRO 버튼</div>
     </div>
 
     <div class="speedo">
@@ -86,6 +96,7 @@
   </div>
   <div class="tc-right">
     <div class="tc-btn small" id="btnSpin">360°</div>
+    <div class="tc-btn item" id="btnItem">ITEM</div>
     <div class="tc-btn small" id="btnDrift">DRIFT</div>
     <div class="tc-btn nitro" id="btnNitro">NITRO</div>
   </div>
@@ -100,8 +111,8 @@
     <div class="tagline">NEON ASPHALT RACING</div>
     <div class="title-hint" id="titleHint">PRESS ENTER · TAP TO START</div>
     <div class="title-keys">
-      <span><b>↑ / W</b> 가속</span><span><b>← →</b> 조향</span><span><b>Shift</b> 드리프트</span>
-      <span><b>Space</b> 니트로</span><span><b>Q</b> 360° 스핀</span><span><b>V</b> 카메라</span>
+      <span><b>← →</b> 조향</span><span><b>Shift</b> 드리프트</span>
+      <span><b>Space</b> 니트로</span><span><b>F</b> 아이템</span><span><b>Q</b> 360°</span><span><b>V</b> 카메라</span>
     </div>
   </div>
 </div>
@@ -192,7 +203,9 @@
 <script src="js/util.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/cars.js"></script>
+<script src="js/city.js"></script>
 <script src="js/track.js"></script>
+<script src="js/items.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/post.js"></script>
 <script src="js/hud.js"></script>

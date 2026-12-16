@@ -1,0 +1,235 @@
+{
+ "url": "http://127.0.0.1:8161/index.html",
+ "desktop": {
+  "load_s": 5.16,
+  "track_cards": [
+   "neon-harbor",
+   "midnight-tunnel",
+   "downtown-grid",
+   "sky-bridge",
+   "neon-crossing",
+   "canyon-run"
+  ],
+  "tracks": {
+   "neon-harbor": {
+    "track": "neon-harbor",
+    "kmh": 236,
+    "lap": 1,
+    "itemBoxes": 21,
+    "obstacles": 26,
+    "pos": {
+     "x": 58.09071926777132,
+     "y": 1.0049202285035657,
+     "z": -1.009514195963662
+    },
+    "rank": 6
+   },
+   "midnight-tunnel": {
+    "track": "midnight-tunnel",
+    "kmh": 115,
+    "lap": 0,
+    "itemBoxes": 15,
+    "obstacles": 26,
+    "pos": {
+     "x": 9.816778910896103,
+     "y": -0.046419502601797745,
+     "z": -7.200523133262608
+    },
+    "rank": 6
+   },
+   "downtown-grid": {
+    "track": "downtown-grid",
+    "kmh": 236,
+    "lap": 1,
+    "itemBoxes": 18,
+    "obstacles": 26,
+    "pos": {
+     "x": 60.29651734646071,
+     "y": -0.08449016162871821,
+     "z": 1.7498004255783914
+    },
+    "rank": 6
+   },
+   "sky-bridge": {
+    "track": "sky-bridge",
+    "kmh": 236,
+    "lap": 1,
+    "itemBoxes": 24,
+    "obstacles": 26,
+    "pos": {
+     "x": 59.08298845311247,
+     "y": 13.486974812389663,
+     "z": -2.753629670635152
+    },
+    "rank": 6
+   },
+   "neon-crossing": {
+    "track": "neon-crossing",
+    "kmh": 236,
+    "lap": 1,
+    "itemBoxes": 15,
+    "obstacles": 26,
+    "pos": {
+     "x": 60.04785525885792,
+     "y": -0.04335484655919665,
+     "z": -0.3633801829450949
+    },
+    "rank": 6
+   },
+   "canyon-run": {
+    "track": "canyon-run",
+    "kmh": 236,
+    "lap": 1,
+    "itemBoxes": 24,
+    "obstacles": 26,
+    "pos": {
+     "x": 59.02944966128628,
+     "y": 1.0687281024464124,
+     "z": -2.4320700621340077
+    },
+    "rank": 6
+   }
+  },
+  "drift": {
+   "stage": 3,
+   "charge": 2.27,
+   "afterRelease": 1.78,
+   "kmh": 102
+  },
+  "items": {
+   "pickup": {
+    "box_before": 21,
+    "pending": "turbo",
+    "held": {
+     "item": "turbo",
+     "boxes": 18
+    }
+   },
+   "rocket": {
+    "itemBefore": "rocket",
+    "itemAfter": null,
+    "rockets": 1,
+    "shocks": 0,
+    "traps": 0,
+    "shieldT": 0,
+    "itemBoostT": 0,
+    "used": 1
+   },
+   "emp": {
+    "itemBefore": "emp",
+    "itemAfter": null,
+    "rockets": 1,
+    "shocks": 1,
+    "traps": 0,
+    "shieldT": 0,
+    "itemBoostT": 0,
+    "used": 2
+   },
+   "shield": {
+    "itemBefore": "shield",
+    "itemAfter": null,
+    "rockets": 1,
+    "shocks": 1,
+    "traps": 0,
+    "shieldT": 4.45,
+    "itemBoostT": 0,
+    "used": 3
+   },
+   "turbo": {
+    "itemBefore": "turbo",
+    "itemAfter": null,
+    "rockets": 0,
+    "shocks": 0,
+    "traps": 0,
+    "shieldT": 3.58,
+    "itemBoostT": 2.75,
+    "used": 4
+   },
+   "banana": {
+    "itemBefore": "banana",
+    "itemAfter": null,
+    "rockets": 0,
+    "shocks": 0,
+    "traps": 1,
+    "shieldT": 2.7,
+    "itemBoostT": 1.87,
+    "used": 5
+   },
+   "rocket_flight": {
+    "rockets": 0,
+    "rivalSpinVisible": true
+   },
+   "rival_hit": true,
+   "player_hit": {
+    "spinOutT": 0.8,
+    "hitT": 1.8
+   },
+   "shield_block": {
+    "shieldBefore": 4.45,
+    "shieldAfter": 0,
+    "spin": 0
+   }
+  },
+  "cams": [
+   {
+    "view": "CHASE",
+    "fov": 69.5,
+    "cam": {
+     "x": 192.8919441966429,
+     "y": 2.730727936707557,
+     "z": 30.400694766115098
+    }
+   },
+   {
+    "view": "BUMPER",
+    "fov": 68.2,
+    "cam": {
+     "x": 135.06612197847218,
+     "y": 1.964631020863456,
+     "z": 165.37102116028026
+    }
+   },
+   {
+    "view": "HOOD",
+    "fov": 69.4,
+    "cam": {
+     "x": 25.941701401677047,
+     "y": 8.482042523923802,
+     "z": 227.84994482447416
+    }
+   },
+   {
+    "view": "HELI",
+    "fov": 67.9,
+    "cam": {
+     "x": -37.916186805420026,
+     "y": 31.945028756119452,
+     "z": 161.53044380392078
+    }
+   }
+  ],
+  "resultVisible": true,
+  "console_errors": [
+   {
+    "type": "error",
+    "text": "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+   },
+   {
+    "type": "error",
+    "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+   }
+  ],
+  "page_errors": [],
+  "request_failed": []
+ },
+ "mobile": {
+  "touch": true,
+  "nitroBoost": true,
+  "itemUsed": 1,
+  "itemBoostT": 2.62,
+  "kmh": 111,
+  "console_errors": [],
+  "page_errors": [],
+  "rotateNotice": "flex"
+ }
+}

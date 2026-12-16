@@ -15,7 +15,8 @@
         'screen-title', 'screen-garage', 'screen-result', 'screen-pause', 'loading', 'rotate',
         'garageCredits', 'garageTakedowns', 'carName', 'carTag', 'carDesc', 'carStats',
         'tuneEngine', 'tuneTires', 'tuneNitro', 'carBuy', 'carOwned', 'trackList', 'startRace',
-        'carPrev', 'carNext', 'resTitle', 'resPos', 'resGrid', 'dialTicks', 'speedoDigital'];
+        'carPrev', 'carNext', 'resTitle', 'resPos', 'resGrid', 'dialTicks', 'speedoDigital',
+        'itemSlot', 'itemIcon', 'itemName', 'driftPips', 'driftFill', 'btnItem'];
       ids.forEach((i) => { this.el[i] = $(i); });
       this.buildDial();
       this.el['loading'].style.opacity = '0';
@@ -76,10 +77,10 @@
       const circ = 2 * Math.PI * 98;
       el.dialArc.style.strokeDashoffset = (circ * (1 - frac * 0.75)).toFixed(1);
 
-      el.rpmFill.style.clipPath = 'inset(0 '+(100-Math.round(VG.clamp(s.rpm,0,1)*16)*6.25)+'% 0 0)';
+      el.rpmFill.style.width = (VG.clamp(s.rpm, 0, 1) * 100).toFixed(1) + '%';
       el.gearVal.textContent = s.gear;
 
-      const n = VG.clamp(s.nitro / (s.nitroMax || 100), 0, 1);
+      const n = VG.clamp(s.nitro / 100, 0, 1);
       el.nitroFill.style.width = (n * 100).toFixed(1) + '%';
       el.nitroFill.classList.toggle('perfect', !!s.perfect);
       el.nitroStage.textContent = s.boostActive ? (s.perfect ? 'PERFECT!' : 'STAGE II') : 'STAGE I';
@@ -91,6 +92,45 @@
       if (s.heldNitro !== undefined) {
         el.nitroHint.textContent = s.heldNitro ? 'HOLD… RELEASE IN THE BAND' : 'SPACE / NITRO 버튼';
         el.nitroHint.style.color = s.heldNitro ? '#ffd34d' : '#6d88a4';
+      }
+
+      /* item slot + roulette */
+      if (el.itemIcon) {
+        const DEFS = VG.ITEMS.DEFS;
+        if (s.itemPending) {
+          const keys = Object.keys(DEFS);
+          const idx = Math.floor(performance.now() / 55) % keys.length;
+          el.itemIcon.textContent = DEFS[keys[idx]].icon;
+          el.itemName.textContent = 'ROLLING…';
+          el.itemSlot.classList.add('rolling');
+          el.itemSlot.style.setProperty('--item-col', DEFS[keys[idx]].color);
+        } else if (s.item) {
+          const d = DEFS[s.item];
+          el.itemIcon.textContent = d.icon;
+          el.itemName.textContent = d.ko + ' · F';
+          el.itemSlot.classList.remove('rolling');
+          el.itemSlot.style.setProperty('--item-col', d.color);
+          el.itemSlot.classList.toggle('ready', true);
+        } else {
+          el.itemIcon.textContent = '—';
+          el.itemName.textContent = 'NO ITEM';
+          el.itemSlot.classList.remove('rolling');
+          el.itemSlot.classList.toggle('ready', false);
+          el.itemSlot.style.setProperty('--item-col', '#5f7c95');
+        }
+        el.itemSlot.classList.toggle('shield', (s.shieldT || 0) > 0);
+      }
+
+      /* drift mini-turbo stage */
+      if (el.driftPips) {
+        const st = s.driftStage || 0;
+        const pips = el.driftPips.children;
+        for (let i = 0; i < pips.length; i++) {
+          pips[i].className = i < st ? ('on s' + (i + 1)) : '';
+        }
+        const ch = VG.clamp((s.driftCharge || 0) / 1.85, 0, 1);
+        el.driftFill.style.width = (ch * 100).toFixed(0) + '%';
+        el.driftFill.className = st >= 3 ? 's3' : st === 2 ? 's2' : st === 1 ? 's1' : '';
       }
     },
 
@@ -244,6 +284,8 @@
         ['TAKEDOWNS', r.takedowns],
         ['TOP SPEED', Math.round(r.topKmh) + ' km/h'],
         ['PERFECT NITRO', r.perfects],
+        ['ITEMS USED', r.itemsUsed == null ? 0 : r.itemsUsed],
+        ['ITEMS HIT BY', r.itemsTaken == null ? 0 : r.itemsTaken],
         ['CREDITS EARNED', '+' + VG.fmtNum(r.credits)],
         ['TOTAL CREDITS', VG.fmtNum(r.totalCredits)]
       ];

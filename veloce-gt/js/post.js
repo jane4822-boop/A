@@ -7,11 +7,12 @@
     void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
   const brightFrag = `
-    uniform sampler2D tDiffuse; uniform float uThreshold; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float uThreshold; uniform float uKnee; varying vec2 vUv;
     void main(){
       vec3 c = texture2D(tDiffuse, vUv).rgb;
-      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      float k = smoothstep(uThreshold, uThreshold + 0.65, l);
+      // peak-channel mask: saturated red/blue LEDs never reach a luminance threshold
+      float peak = max(c.r, max(c.g, c.b));
+      float k = smoothstep(uThreshold, uThreshold + uKnee, peak);
       gl_FragColor = vec4(c * k, 1.0);
     }`;
 
@@ -128,7 +129,7 @@
     quadScene.add(quad);
 
     const brightMat = new THREE.ShaderMaterial({
-      uniforms: { tDiffuse: { value: sceneRT.texture }, uThreshold: { value: 1.05 } },
+      uniforms: { tDiffuse: { value: sceneRT.texture }, uThreshold: { value: 1.35 }, uKnee: { value: 0.25 } },
       vertexShader: quadVert, fragmentShader: brightFrag, depthTest: false, depthWrite: false
     });
     const blurMat = new THREE.ShaderMaterial({
@@ -142,9 +143,9 @@
         uTime: { value: 0 },
         uBlur: { value: 0 },
         uStreak: { value: 0 },
-        uExposure: { value: 1.05 },
-        uBloom: { value: 0.55 },
-        uVignette: { value: 0.9 },
+        uExposure: { value: 1.22 },
+        uBloom: { value: 0.30 },
+        uVignette: { value: 0.62 },
         uPerfect: { value: 0 },
         uShake: { value: 0 },
         uFlash: { value: 0 },
@@ -183,7 +184,6 @@
         renderer.clear();
         renderer.render(scene, camera);
 
-        if(u.uBloom.value>0){
         // bright
         quad.material = brightMat;
         brightMat.uniforms.tDiffuse.value = sceneRT.texture;
@@ -206,7 +206,6 @@
         renderer.clear();
         renderer.render(quadScene, quadCam);
 
-        }
         // composite
         quad.material = compMat;
         renderer.setRenderTarget(null);

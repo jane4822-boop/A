@@ -79,8 +79,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05060a;colo
 .buy{background:linear-gradient(100deg,#ffd34d,#ff8a3d);border:0;color:#1a1206;cursor:pointer}
 .buy:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
 .owned{background:rgba(74,255,190,.14);border:1px solid rgba(74,255,190,.5);color:#7dffd4}
-.tracks{display:grid;gap:7px;margin-bottom:12px}
-.track-card{border:1px solid rgba(120,200,255,.2);border-radius:10px;padding:8px 10px;cursor:pointer;
+.tracks{display:grid;gap:6px;margin-bottom:10px;max-height:min(42vh,300px);overflow-y:auto;padding-right:2px;
+  scrollbar-width:thin;scrollbar-color:rgba(120,220,255,.4) transparent}
+.tracks::-webkit-scrollbar{width:5px}
+.tracks::-webkit-scrollbar-thumb{background:rgba(120,220,255,.35);border-radius:3px}
+.track-card{border:1px solid rgba(120,200,255,.2);border-radius:10px;padding:6px 9px;cursor:pointer;
   background:rgba(255,255,255,.03);transition:.15s}
 .track-card:hover{background:rgba(80,200,255,.1)}
 .track-card.active{background:linear-gradient(100deg,rgba(34,232,255,.22),rgba(255,47,208,.18));
@@ -135,7 +138,33 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05060a;colo
 
 .hud-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
   padding:0 20px 16px}
-.nitro-block{width:min(34vw,330px);margin-bottom:6px}
+.hud-left-stack{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:min(34vw,330px)}
+
+/* ---------- item slot (Mario Kart style) ---------- */
+.item-block{display:flex;align-items:center;gap:9px}
+.item-slot{position:relative;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--item-col,#4c6478);background:radial-gradient(circle at 50% 40%,rgba(24,34,52,.92),rgba(5,8,14,.85));
+  box-shadow:0 0 20px -6px var(--item-col,#4c6478),inset 0 0 16px rgba(255,255,255,.05);transition:border-color .18s,box-shadow .18s}
+.item-slot .item-icon{font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(0,0,0,.6))}
+.item-slot .item-key{position:absolute;right:4px;bottom:1px;font-size:8px;letter-spacing:.08em;color:#9fd8f2;opacity:.85}
+.item-slot.ready{box-shadow:0 0 26px -2px var(--item-col,#4c6478),inset 0 0 18px rgba(255,255,255,.10)}
+.item-slot.rolling{animation:itemRollPulse .28s linear infinite}
+@keyframes itemRollPulse{0%{transform:scale(1)}50%{transform:scale(1.06) rotate(-3deg)}100%{transform:scale(1)}}
+.item-slot.shield{border-color:#7dffd4;box-shadow:0 0 24px -2px #7dffd4}
+.item-name{font-size:9px;letter-spacing:.16em;color:#cfe9ff;white-space:nowrap}
+
+.nitro-block{width:100%;margin-bottom:2px}
+.drift-row{display:flex;align-items:center;gap:7px;margin-top:5px}
+.drift-label{font-size:8px;letter-spacing:.2em;color:#7f97b0}
+.drift-pips{display:flex;gap:3px}
+.drift-pips i{width:11px;height:5px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .1s}
+.drift-pips i.on.s1{background:#22caff;box-shadow:0 0 6px #22caff}
+.drift-pips i.on.s2{background:#ff861a;box-shadow:0 0 6px #ff861a}
+.drift-pips i.on.s3{background:#c13cff;box-shadow:0 0 9px #c13cff}
+.drift-charge{flex:1;max-width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.drift-charge i{display:block;height:100%;width:0;background:#22caff}
+.drift-charge i.s2{background:#ff861a}
+.drift-charge i.s3{background:#c13cff}
 .nitro-head{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}
 .nitro-title{font-size:11px;font-weight:900;font-style:italic;letter-spacing:.3em;color:#9be6ff}
 .nitro-stage{font-size:10px;letter-spacing:.16em;color:#7f93b0}
@@ -191,6 +220,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05060a;colo
   background:radial-gradient(circle at 40% 35%,rgba(255,90,220,.35),rgba(20,6,30,.7));
   border-color:rgba(255,120,230,.6);color:#ffd9ff}
 .tc-btn.press{transform:scale(.93);background:radial-gradient(circle at 40% 35%,rgba(160,240,255,.55),rgba(10,30,50,.8))}
+.tc-btn.item{width:clamp(52px,10.5vh,70px);height:clamp(52px,10.5vh,70px);font-size:11px;letter-spacing:.06em;
+  border-radius:16px;border-color:rgba(255,211,77,.65);color:#ffe9b0;
+  background:radial-gradient(circle at 40% 35%,rgba(255,190,60,.32),rgba(24,14,4,.72))}
 .tc-btn.nitro.press{background:radial-gradient(circle at 40% 35%,rgba(255,150,240,.7),rgba(50,10,60,.85))}
 
 /* rotate notice */
@@ -250,6 +282,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05060a;colo
   #gearVal{font-size:11px}
   .speed-unit{font-size:7px}
   .nitro-block{width:30vw;margin-bottom:0;position:absolute;left:12px;bottom:calc(clamp(56px,12vh,78px) + 14px)}
+  .item-block{position:absolute;left:12px;bottom:calc(clamp(56px,12vh,78px) + 78px);gap:6px}
+  .item-slot{width:40px;height:40px;border-radius:10px}
+  .item-slot .item-icon{font-size:18px}
+  .item-name{font-size:7.5px;letter-spacing:.1em}
+  .drift-row{margin-top:3px}
+  .drift-label{font-size:6.5px;letter-spacing:.14em}
+  .drift-pips i{width:8px;height:4px}
+  .drift-charge{height:3px;max-width:74px}
   .speedo{margin-left:auto;margin-bottom:calc(clamp(52px,12vh,72px) + 6px)}
   .nitro-title{font-size:9px;letter-spacing:.2em}
   .nitro-stage{font-size:8px}
@@ -262,43 +302,4 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05060a;colo
   .tc-left,.tc-right{padding:8px 10px}
   .toast{font-size:clamp(14px,3.6vh,22px)}
   .hud-center{top:16%}
-}
-
-/* M3 race broadcast */
-.hud-lap,#tower,#director button,.nitro-block,.hud-pos{
- background:linear-gradient(115deg,#081323eb,#10172ca6);
- border:1px solid #c3ecff36;backdrop-filter:blur(12px);border-radius:9px;
- box-shadow:0 5px 24px #01051242}
-.hud-lap{position:absolute;left:50%;transform:translateX(-50%);padding:6px 18px;border-top:2px solid var(--cyan)}
-#split{font:700 11px/1.5 monospace;white-space:nowrap;color:#abf5ff}
-.hud-pos{padding:7px 12px;border-left:3px solid var(--cyan)}
-#tower{position:absolute;top:100px;left:18px;width:156px;overflow:hidden;font:600 13px/26px monospace}
-#tower div{display:grid;grid-template-columns:22px 1fr auto;padding:0 9px;border-bottom:1px solid #ffffff16}
-#tower b{color:#99aec8}
-#tower .me,#tower .me b{background:#55f7e8;color:#051325;text-shadow:none}
-#director{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
-#director button{cursor:pointer;color:#fff;padding:9px 12px;font:800 11px system-ui;white-space:nowrap;touch-action:manipulation}
-#director button:active{background:#08768c}
-.nitro-block{padding:10px}
-.rpm-strip{left:50%;right:auto;bottom:15px;transform:translateX(-50%);width:min(25vw,290px);height:10px;background:#364352;mask:repeating-linear-gradient(90deg,black 0 5%,transparent 5% 6.25%)}
-.rpm-fill{background:linear-gradient(90deg,#2af398 0 50%,#ffdb36 50% 75%,#ff3353 75%);width:100%!important}
-#cabin{position:absolute;inset:0;z-index:-1;overflow:hidden;
- background:linear-gradient(59deg,transparent 16%,#080d16 16.4% 19%,transparent 19.4%),linear-gradient(-59deg,transparent 16%,#080d16 16.4% 19%,transparent 19.4%)}
-#cabin:before{content:"";position:absolute;inset:78% -5% -20%;border-radius:50% 50% 0 0;border-top:4px solid #384d60;background:repeating-linear-gradient(40deg,#0b1018 0 2px,#111723 2px 4px)}
-#rim{position:absolute;left:50%;top:73%;width:56vh;height:56vh;border-radius:50%;border:4vh solid #080912;box-shadow:0 -3px #607182,inset 0 3px #364560;transition:transform .15s}
-#rim:before{content:"";position:absolute;left:48%;top:-4vh;height:4vh;width:4%;background:#24e8ea}
-@media(pointer:coarse),(max-height:620px),(max-width:900px){
- #tower{top:58px;left:12px;width:107px;font:600 10px/16px monospace}
- #tower div{grid-template-columns:15px 1fr auto;padding:0 5px}
- .hud-pos{padding:3px 7px}.pos-big{font-size:23px}.pos-label{display:none}
- #director{bottom:24px}#director button{padding:8px;font-size:10px}
- .rpm-strip{bottom:9px;height:7px}
- .hud-lap{padding:2px 10px}#split{font-size:9px}.nitro-block{padding:4px}
- .hud-center{top:31%}
-}
-@media(pointer:coarse) and (min-height:521px){
- .hud-bottom{bottom:105px}.speedo{width:140px;height:140px}
-}
-@media(max-height:350px){
- #tower{top:44px;line-height:14px}.nitro-hint{display:none}
 }
