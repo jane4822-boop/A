@@ -652,7 +652,7 @@ auto();
 
 var cards=document.querySelectorAll('.card'),count=document.getElementById('count'),empty=document.getElementById('empty');
 function apply(f){var n=0;
-  cards.forEach(function(c){var v=(f==='all'||c.dataset.cat===f);c.style.display=v?'':'none';if(v)n++;});
+  cards.forEach(function(c){var v=(f==='all'||c.dataset.cat===f||(f==='soon'&&c.classList.contains('soon')));c.style.display=v?'':'none';if(v)n++;});
   count.textContent=n+'개 게임';empty.style.display=n?'none':'block';}
 document.getElementById('menu').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
